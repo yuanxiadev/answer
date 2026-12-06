@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第15周数学周末作业答案</title>
+<title>第15周周末作业答案</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
   :root{
@@ -36,7 +36,7 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ===== 顶部 ===== */
+  /* ===== 顶部区域：标题、副标题与概览标签 ===== */
   .hero{
     max-width:940px;
     margin:0 auto;
@@ -62,7 +62,7 @@
   }
   .stat b{color:var(--accent);font-weight:700;}
 
-  /* ===== 导航（吸顶） ===== */
+  /* ===== 顶部导航栏：滚动时吸附于视口顶端 ===== */
   .navwrap{
     position:sticky;top:0;z-index:20;
     background:rgba(247,245,240,.92);
@@ -96,7 +96,7 @@
   body.quiz .quizbtn{background:var(--gold);border-color:var(--gold);color:#fff;}
   body.quiz .quizbtn::before{content:"◌ ";}
 
-  /* ===== 内容 ===== */
+  /* ===== 主体内容区：课时视图与题目卡片 ===== */
   main{max-width:940px;margin:0 auto;padding:26px 24px 70px;}
   .lesson{display:none;}
   .lesson.on{display:block;animation:fade .28s ease;}
@@ -170,12 +170,12 @@
     display:block;margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.03em;
   }
 
-  /* ===== 数学排版 ===== */
+  /* ===== 数学符号排版：分式、根式与方程组的专用样式 ===== */
   .m{
     font-family:"Times New Roman","Noto Serif SC",serif;
     font-style:normal;white-space:nowrap;
   }
-  .m.v{font-style:italic;letter-spacing:.02em;} /* 变量斜体 */
+  .m.v{font-style:italic;letter-spacing:.02em;} /* 变量字母采用斜体，以符合数学字母的排版惯例 */
   sup{font-size:.72em;line-height:0;position:relative;top:-.42em;}
   .rad{border-top:1px solid currentColor;padding:0 2px;}
   .f{
@@ -197,7 +197,64 @@
   .sys span.r{grid-column:2;display:block;}
   .sys span.r:first-of-type{margin-bottom:2px;}
 
-  /* ===== 页脚 ===== */
+  /* ===== 英语答案区：选项标签、词汇填空与书面表达范文的样式 ===== */
+  .subkey{margin:0 0 14px;}
+  .subkey:last-child{margin-bottom:0;}
+  .subkey .lbl{
+    display:block;font-size:11.5px;letter-spacing:.14em;
+    color:var(--accent);font-weight:700;margin-bottom:8px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:#fbfaf6;border:1px solid var(--line);border-radius:8px;
+    padding:4px 11px 4px 7px;
+  }
+  .chip .qn{
+    flex:none;min-width:1.5em;text-align:right;
+    font-size:11px;color:var(--ink-3);
+  }
+  .chip b{
+    font-family:"Times New Roman","Noto Serif SC",serif;
+    font-size:16px;line-height:1.4;color:var(--ans-fg);letter-spacing:.06em;
+  }
+  .fills{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:8px 22px;margin:0;
+  }
+  .fill{display:flex;align-items:baseline;gap:9px;font-size:15px;line-height:1.7;}
+  .fill .qn{flex:none;min-width:1.6em;font-size:11.5px;color:var(--ink-3);}
+  .fill .wd{
+    color:var(--ans-fg);font-weight:600;letter-spacing:.02em;
+    font-family:"Times New Roman","Noto Sans SC",serif;
+  }
+  .tipbar{
+    margin-top:12px;background:var(--warn-bg);color:var(--warn-fg);
+    border-radius:8px;padding:7px 12px;font-size:13px;line-height:1.75;
+  }
+  .wr{
+    border-left:2px solid var(--accent-2);
+    padding:2px 0 2px 16px;
+    font-family:"Times New Roman","Georgia",serif;
+    font-size:16px;line-height:1.95;color:var(--ink);
+  }
+  .wr p{margin:0 0 16px;}
+  .wr p:last-child{margin-bottom:0;}
+  .wr .tip{
+    display:block;margin-top:6px;
+    font-family:"Noto Sans SC",sans-serif;font-size:12.5px;line-height:1.75;
+    color:var(--warn-fg);background:var(--warn-bg);
+    border-radius:6px;padding:5px 10px;letter-spacing:.01em;
+  }
+  .keyhide{display:none;}
+  body.quiz .keywrap{display:none;}
+  body.quiz .keyhide{
+    display:block;margin:0;padding:16px 18px;
+    background:var(--warn-bg);color:var(--warn-fg);
+    border-radius:12px;font-size:14px;line-height:1.8;
+  }
+
+  /* ===== 页脚信息 ===== */
   footer{
     max-width:940px;margin:0 auto;padding:0 24px 60px;
     color:var(--ink-3);font-size:13px;line-height:1.9;
@@ -205,7 +262,7 @@
   }
   footer b{color:var(--ink-2);font-weight:600;}
 
-  /* ===== 打印 ===== */
+  /* ===== 打印样式：输出纸稿时展开全部内容，并隐藏导航与交互按钮 ===== */
   @media print{
     body{background:#fff;font-size:11.5pt;}
     .navwrap,.quizbtn,.hero .stats{display:none;}
@@ -214,6 +271,8 @@
     .lesson{display:block!important;}
     .q{break-inside:avoid;box-shadow:none;border-color:#ccc;}
     body.quiz .ans,body.quiz .sol{display:block;}
+    body.quiz .keywrap{display:block;}
+    body.quiz .keyhide{display:none;}
   }
   @media (max-width:640px){
     .hero{padding:34px 18px 18px;}
@@ -222,30 +281,36 @@
     .stem{font-size:15px;}
     .stem .opts span{min-width:48%;}
     .tab{padding:6px 10px;font-size:13px;}
+    .fills{grid-template-columns:1fr 1fr;gap:6px 14px;}
+    .fill{font-size:14.5px;}
+    .chip{padding:3px 9px 3px 5px;}
+    .wr{font-size:15.5px;line-height:1.9;}
   }
 </style>
 </head>
 <body>
 
-<!-- ===== 顶部标题 ===== -->
+<!-- ===== 页面顶部：标题、副标题与概览标签 ===== -->
 <header class="hero">
-  <div class="kicker">第15周数学周末作业答案</div>
-  <h1>一次函数与二元一次方程组
-    <small>三课时 31 道题 · 逐题给出答案与详细解析</small>
+  <div class="kicker">第15周周末作业答案</div>
+  <h1>作业答案，应有尽有
+    <small>周末作业答案逐题给出答案与详细解析</small>
   </h1>
   <div class="stats">
-    <span class="stat">第 10 课时 ·《一次函数》单元复习 <b>13 题</b></span>
-    <span class="stat">第 2 课时 · 二元一次方程组解法（一）代入消元 <b>9 题</b></span>
-    <span class="stat">第 3 课时 · 二元一次方程组解法（二）加减消元 <b>9 题</b></span>
+    <span class="stat">各科作业，清单列出 <b>作业清单</b></span>
+    <span class="stat">答案解析，应有尽有 <b>答案解析</b></span>
+    <span class="stat">英语作业，答案齐全 <b>Unit 5</b></span>
+    <span class="stat">细心制作，耗时30min <b>匠心打造</b></span>
   </div>
 </header>
 
-<!-- ===== 导航 ===== -->
+<!-- ===== 视图切换导航栏 ===== -->
 <div class="navwrap">
   <nav class="nav">
     <button class="tab on" data-go="l1">一次函数复习<span class="n">13</span></button>
     <button class="tab" data-go="l2">二元一次方程组解法（一）<span class="n">9</span></button>
     <button class="tab" data-go="l3">二元一次方程组解法（二）<span class="n">9</span></button>
+    <button class="tab" data-go="l4">英语答案<span class="n">Unit 5</span></button>
     <span class="spacer"></span>
     <button class="quizbtn" id="quizBtn">自测模式</button>
   </nav>
@@ -253,7 +318,7 @@
 
 <main>
 
-<!-- ================= 视图：第10课时 ================= -->
+<!-- ================= 视图一：第 10 课时《一次函数》单元复习 ================= -->
 <section class="lesson on" id="l1">
   <div class="lesson-head">
     <h2>第 10 课时　《一次函数》单元复习</h2>
@@ -430,7 +495,7 @@
   </article>
 </section>
 
-<!-- ================= 视图：第2课时 ================= -->
+<!-- ================= 视图二：第 2 课时　二元一次方程组的解法（一） ================= -->
 <section class="lesson" id="l2">
   <div class="lesson-head">
     <h2>第 2 课时　二元一次方程组的解法（一）</h2>
@@ -543,7 +608,7 @@
   </article>
 </section>
 
-<!-- ================= 视图：第3课时 ================= -->
+<!-- ================= 视图三：第 3 课时　二元一次方程组的解法（二） ================= -->
 <section class="lesson" id="l3">
   <div class="lesson-head">
     <h2>第 3 课时　二元一次方程组的解法（二）</h2>
@@ -671,6 +736,169 @@
   </article>
 </section>
 
+<!-- ================= 视图四：Unit 5 核心素养评价参考答案 ================= -->
+<section class="lesson" id="l4">
+  <div class="lesson-head">
+    <h2>Unit 5　核心素养评价　参考答案</h2>
+    <p>客观题按题号列出所选项，词汇运用与书面表达分块呈现，范文附可借鉴的句型提示。</p>
+  </div>
+
+  <p class="keyhide">自测模式已开启，答案暂不显示。点击导航栏右侧的“显示答案”按钮，即可查看 Unit 5 参考答案。</p>
+
+  <div class="keywrap">
+
+    <!-- 客观题：第 1—5 题 -->
+    <article class="q">
+      <div class="q-head"><span class="no">Ⅰ</span><span class="type">1—5</span></div>
+      <div class="chips">
+        <span class="chip"><span class="qn">1</span><b>B</b></span>
+        <span class="chip"><span class="qn">2</span><b>B</b></span>
+        <span class="chip"><span class="qn">3</span><b>A</b></span>
+        <span class="chip"><span class="qn">4</span><b>A</b></span>
+        <span class="chip"><span class="qn">5</span><b>A</b></span>
+      </div>
+    </article>
+
+    <!-- 客观题：第 6—15 题 -->
+    <article class="q">
+      <div class="q-head"><span class="no">Ⅱ</span><span class="type">6—15</span></div>
+      <div class="chips">
+        <span class="chip"><span class="qn">6</span><b>D</b></span>
+        <span class="chip"><span class="qn">7</span><b>B</b></span>
+        <span class="chip"><span class="qn">8</span><b>C</b></span>
+        <span class="chip"><span class="qn">9</span><b>B</b></span>
+        <span class="chip"><span class="qn">10</span><b>C</b></span>
+        <span class="chip"><span class="qn">11</span><b>C</b></span>
+        <span class="chip"><span class="qn">12</span><b>B</b></span>
+        <span class="chip"><span class="qn">13</span><b>D</b></span>
+        <span class="chip"><span class="qn">14</span><b>D</b></span>
+        <span class="chip"><span class="qn">15</span><b>A</b></span>
+      </div>
+    </article>
+
+    <!-- 客观题：第 16—25 题，分 A、B 两组 -->
+    <article class="q">
+      <div class="q-head"><span class="no">Ⅲ</span><span class="type">16—25</span></div>
+      <div class="subkey">
+        <span class="lbl">A　16—20</span>
+        <div class="chips">
+          <span class="chip"><span class="qn">16</span><b>B</b></span>
+          <span class="chip"><span class="qn">17</span><b>B</b></span>
+          <span class="chip"><span class="qn">18</span><b>C</b></span>
+          <span class="chip"><span class="qn">19</span><b>D</b></span>
+          <span class="chip"><span class="qn">20</span><b>D</b></span>
+        </div>
+      </div>
+      <div class="subkey">
+        <span class="lbl">B　21—25</span>
+        <div class="chips">
+          <span class="chip"><span class="qn">21</span><b>C</b></span>
+          <span class="chip"><span class="qn">22</span><b>B</b></span>
+          <span class="chip"><span class="qn">23</span><b>A</b></span>
+          <span class="chip"><span class="qn">24</span><b>A</b></span>
+          <span class="chip"><span class="qn">25</span><b>D</b></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 客观题：第 26—30 题 -->
+    <article class="q">
+      <div class="q-head"><span class="no">Ⅳ</span><span class="type">26—30</span></div>
+      <div class="chips">
+        <span class="chip"><span class="qn">26</span><b>B</b></span>
+        <span class="chip"><span class="qn">27</span><b>C</b></span>
+        <span class="chip"><span class="qn">28</span><b>A</b></span>
+        <span class="chip"><span class="qn">29</span><b>E</b></span>
+        <span class="chip"><span class="qn">30</span><b>D</b></span>
+      </div>
+    </article>
+
+    <!-- 客观题：第 31—35 题 -->
+    <article class="q">
+      <div class="q-head"><span class="no">Ⅴ</span><span class="type">31—35</span></div>
+      <div class="chips">
+        <span class="chip"><span class="qn">31</span><b>D</b></span>
+        <span class="chip"><span class="qn">32</span><b>C</b></span>
+        <span class="chip"><span class="qn">33</span><b>B</b></span>
+        <span class="chip"><span class="qn">34</span><b>F</b></span>
+        <span class="chip"><span class="qn">35</span><b>E</b></span>
+      </div>
+    </article>
+
+    <!-- 词汇运用：第 36—45 题 -->
+    <article class="q">
+      <div class="q-head"><span class="no">Ⅵ</span><span class="type">36—45</span></div>
+      <div class="fills">
+        <div class="fill"><span class="qn">36</span><span class="wd">myself</span></div>
+        <div class="fill"><span class="qn">37</span><span class="wd">to go</span></div>
+        <div class="fill"><span class="qn">38</span><span class="wd">bored</span></div>
+        <div class="fill"><span class="qn">39</span><span class="wd">with</span></div>
+        <div class="fill"><span class="qn">40</span><span class="wd">a</span></div>
+        <div class="fill"><span class="qn">41</span><span class="wd">to make</span></div>
+        <div class="fill"><span class="qn">42</span><span class="wd">handed</span></div>
+        <div class="fill"><span class="qn">43</span><span class="wd">but</span></div>
+        <div class="fill"><span class="qn">44</span><span class="wd">quickly</span></div>
+        <div class="fill"><span class="qn">45</span><span class="wd">the happiest</span></div>
+      </div>
+    </article>
+
+    <!-- 短语填空：第 46—50 题 -->
+    <article class="q">
+      <div class="q-head"><span class="no">Ⅶ</span><span class="type">46—50</span></div>
+      <div class="fills">
+        <div class="fill"><span class="qn">46</span><span class="wd">deal with</span></div>
+        <div class="fill"><span class="qn">47</span><span class="wd">put; back</span></div>
+        <div class="fill"><span class="qn">48</span><span class="wd">along with</span></div>
+        <div class="fill"><span class="qn">49</span><span class="wd">fill; with</span></div>
+        <div class="fill"><span class="qn">50</span><span class="wd">warm up</span></div>
+      </div>
+      <div class="tipbar">分号表示该题含两个空格，前后分别为两空所填的短语。</div>
+    </article>
+
+    <!-- 词汇拼写：第 51—60 题，分（A）（B）两部分 -->
+    <article class="q">
+      <div class="q-head"><span class="no">Ⅷ</span><span class="type">51—60</span></div>
+      <div class="subkey">
+        <span class="lbl">（A）　51—55</span>
+        <div class="fills">
+          <div class="fill"><span class="qn">51</span><span class="wd">mix</span></div>
+          <div class="fill"><span class="qn">52</span><span class="wd">bowl</span></div>
+          <div class="fill"><span class="qn">53</span><span class="wd">secret</span></div>
+          <div class="fill"><span class="qn">54</span><span class="wd">island</span></div>
+          <div class="fill"><span class="qn">55</span><span class="wd">mess</span></div>
+        </div>
+      </div>
+      <div class="subkey">
+        <span class="lbl">（B）　56—60</span>
+        <div class="fills">
+          <div class="fill"><span class="qn">56</span><span class="wd">boating</span></div>
+          <div class="fill"><span class="qn">57</span><span class="wd">hostess</span></div>
+          <div class="fill"><span class="qn">58</span><span class="wd">mixture</span></div>
+          <div class="fill"><span class="qn">59</span><span class="wd">sweetness</span></div>
+          <div class="fill"><span class="qn">60</span><span class="wd">instructions</span></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 书面表达：One possible version -->
+    <article class="q">
+      <div class="q-head"><span class="no">Ⅸ</span><span class="type">书面表达 · One possible version</span></div>
+      <div class="wr">
+        <p>Everyone has his or her favourite food. As for me, my favourite food is stir-fried potatoes.
+          <span class="tip">用 as for 引出自己最喜欢的一道菜。</span>
+        </p>
+        <p>Let me share my way to cook it with you. To begin with, prepare two or three potatoes and wash them. Then, cut them into shreds. Next, heat the pot for half a minute and pour some oil into the pot. After that, put the potatoes in and stir-fry them. At the same time, I would like to add some peppers. In fact, it's up to you whether you add peppers or not. And then add some salt to the potatoes. Finally, put the potatoes on a plate.
+          <span class="tip">表示顺序的词 to begin with、then、next、after that 与 finally 使步骤层次清晰；it's up to you whether ... 为亮点句型。</span>
+        </p>
+        <p>Now it's time to enjoy the delicious stir-fried potatoes.
+          <span class="tip">it's time to do sth 属高分表达。</span>
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -679,7 +907,7 @@
 </footer>
 
 <script>
-  // ===== 视图切换 =====
+  // ===== 视图切换：按页签的标识显示对应的课时内容，并同步导航栏的高亮状态 =====
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const views = Array.from(document.querySelectorAll('.lesson'));
 
@@ -692,11 +920,11 @@
 
   tabs.forEach(t => t.addEventListener('click', () => go(t.dataset.go, true)));
 
-  // 首屏按 hash 定位
+  // 页面首次载入时，依据地址栏中的锚点定位到对应的课时视图
   const hash = (location.hash || '').replace('#', '');
   if (hash && document.getElementById(hash)) go(hash, false);
 
-  // ===== 自测模式 =====
+  // ===== 自测模式：隐藏全部答案与解析，便于先独立作答再核对 =====
   const btn = document.getElementById('quizBtn');
   btn.addEventListener('click', () => {
     const on = document.body.classList.toggle('quiz');
@@ -704,12 +932,13 @@
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
 
-  // 键盘：数字键 1/2/3 切换课时
+  // 键盘快捷操作：数字键 1 至 4 依次切换到对应的课时视图
   document.addEventListener('keydown', e => {
     if (e.target.matches('input, textarea')) return;
     if (e.key === '1') go('l1', true);
     if (e.key === '2') go('l2', true);
     if (e.key === '3') go('l3', true);
+    if (e.key === '4') go('l4', true);
   });
 </script>
 </body>
