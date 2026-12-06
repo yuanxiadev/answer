@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第15周数学周末作业答案</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#f7f5f0;
+    --card:#ffffff;
+    --ink:#1d2330;
+    --ink-2:#4a5262;
+    --ink-3:#7b8496;
+    --line:#e5e1d6;
+    --accent:#2f5d62;
+    --accent-2:#cfe3df;
+    --gold:#a8742c;
+    --ans-bg:#e9f3ec;
+    --ans-fg:#1f6b45;
+    --warn-bg:#fdf4e3;
+    --warn-fg:#8a6122;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(0deg, rgba(255,255,255,.55), rgba(255,255,255,.55)),
+      repeating-linear-gradient(90deg, transparent 0 31px, rgba(47,93,98,.045) 31px 32px),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== 顶部 ===== */
+  .hero{
+    max-width:940px;
+    margin:0 auto;
+    padding:52px 28px 26px;
+  }
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;letter-spacing:.18em;color:var(--accent);
+    text-transform:uppercase;
+  }
+  .kicker::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block;}
+  h1{
+    font-family:"Noto Serif SC","Songti SC",serif;
+    font-size:clamp(26px,4.4vw,40px);
+    font-weight:900;line-height:1.3;
+    margin:12px 0 8px;letter-spacing:.01em;
+  }
+  h1 small{display:block;font-size:15px;font-weight:400;color:var(--ink-3);letter-spacing:.04em;margin-top:10px;font-family:"Noto Sans SC",sans-serif;}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  .stat{
+    background:rgba(255,255,255,.75);border:1px solid var(--line);
+    border-radius:999px;padding:5px 14px;font-size:13px;color:var(--ink-2);
+  }
+  .stat b{color:var(--accent);font-weight:700;}
+
+  /* ===== 导航（吸顶） ===== */
+  .navwrap{
+    position:sticky;top:0;z-index:20;
+    background:rgba(247,245,240,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:940px;margin:0 auto;padding:10px 20px;
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  }
+  .tab{
+    appearance:none;border:1px solid transparent;background:transparent;
+    font-family:inherit;font-size:14px;color:var(--ink-2);
+    padding:7px 14px;border-radius:999px;cursor:pointer;
+    transition:.18s;white-space:nowrap;
+  }
+  .tab:hover{background:rgba(47,93,98,.08);color:var(--accent);}
+  .tab.on{
+    background:var(--accent);color:#fff;border-color:var(--accent);
+    box-shadow:0 2px 8px rgba(47,93,98,.25);
+  }
+  .tab .n{font-size:11px;opacity:.75;margin-left:5px;}
+  .spacer{flex:1;}
+  .quizbtn{
+    appearance:none;font-family:inherit;font-size:13px;cursor:pointer;
+    border:1px dashed var(--accent);color:var(--accent);background:rgba(255,255,255,.7);
+    padding:7px 13px;border-radius:8px;transition:.18s;
+  }
+  .quizbtn:hover{background:var(--accent);color:#fff;}
+  .quizbtn::before{content:"◉ ";}
+  body.quiz .quizbtn{background:var(--gold);border-color:var(--gold);color:#fff;}
+  body.quiz .quizbtn::before{content:"◌ ";}
+
+  /* ===== 内容 ===== */
+  main{max-width:940px;margin:0 auto;padding:26px 24px 70px;}
+  .lesson{display:none;}
+  .lesson.on{display:block;animation:fade .28s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .lesson-head{margin:6px 0 22px;padding-left:16px;border-left:4px solid var(--accent);}
+  .lesson-head h2{
+    font-family:"Noto Serif SC","Songti SC",serif;
+    font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:.02em;
+  }
+  .lesson-head p{margin:0;font-size:13.5px;color:var(--ink-3);}
+
+  .q{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px 18px;
+    margin:0 0 16px;
+    box-shadow:0 1px 2px rgba(29,35,48,.04),0 8px 24px -18px rgba(29,35,48,.25);
+    transition:.2s;
+  }
+  .q:hover{box-shadow:0 2px 4px rgba(29,35,48,.05),0 14px 28px -18px rgba(29,35,48,.3);}
+  .q-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .no{
+    flex:none;width:30px;height:30px;border-radius:50%;
+    background:var(--accent);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:600;letter-spacing:0;
+  }
+  .type{
+    font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);
+    padding:2px 8px;border-radius:4px;letter-spacing:.05em;
+  }
+  .stem{margin:0 0 12px;font-size:15.8px;line-height:1.85;}
+  .stem .opts{margin-top:8px;color:var(--ink-2);font-size:15px;line-height:2;}
+  .stem .opts span{display:inline-block;min-width:32%;}
+
+  .ans{
+    display:flex;align-items:flex-start;gap:10px;
+    background:var(--ans-bg);border-left:3px solid var(--ans-fg);
+    border-radius:0 8px 8px 0;padding:8px 14px;margin:0 0 12px;
+    font-size:15px;color:var(--ans-fg);
+  }
+  .ans .k{
+    flex:none;font-size:11.5px;letter-spacing:.14em;opacity:.85;
+    padding-top:2px;font-weight:600;
+  }
+  .ans .v{font-weight:600;}
+  .ans .v .sub{font-weight:400;color:var(--ink-2);}
+
+  .sol{
+    border-left:2px solid var(--accent-2);
+    padding:2px 0 2px 16px;
+    color:var(--ink-2);font-size:15px;
+  }
+  .sol p{margin:0 0 8px;}
+  .sol p:last-child{margin-bottom:0;}
+  .sol .lead{
+    display:inline-block;font-size:11.5px;letter-spacing:.16em;
+    color:var(--accent);font-weight:700;margin-bottom:2px;
+  }
+  .note{
+    margin-top:10px;background:var(--warn-bg);color:var(--warn-fg);
+    border-radius:8px;padding:8px 12px;font-size:13.5px;
+  }
+  .note b{font-weight:600;}
+  body.quiz .ans,body.quiz .sol,body.quiz .note{display:none;}
+  body.quiz .q{padding-bottom:20px;}
+  body.quiz .stem::after{
+    content:"（自测模式：点击顶部按钮显示答案）";
+    display:block;margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.03em;
+  }
+
+  /* ===== 数学排版 ===== */
+  .m{
+    font-family:"Times New Roman","Noto Serif SC",serif;
+    font-style:normal;white-space:nowrap;
+  }
+  .m.v{font-style:italic;letter-spacing:.02em;} /* 变量斜体 */
+  sup{font-size:.72em;line-height:0;position:relative;top:-.42em;}
+  .rad{border-top:1px solid currentColor;padding:0 2px;}
+  .f{
+    display:inline-flex;flex-direction:column;vertical-align:-.5em;
+    text-align:center;font-size:.8em;line-height:1.15;margin:0 .12em;
+  }
+  .f i{font-style:normal;padding:0 4px;}
+  .f b{font-weight:400;border-top:1px solid currentColor;padding:0 4px;}
+  .sys{
+    display:inline-grid;grid-template-columns:auto auto;
+    align-items:center;column-gap:.4em;vertical-align:middle;
+    margin:0 .1em;
+  }
+  .sys .br{
+    grid-row:1 / span 2;font-family:"Noto Serif SC",serif;
+    font-size:2.9em;line-height:.82;color:var(--ink);
+    transform:scaleX(.78);transform-origin:left center;
+  }
+  .sys span.r{grid-column:2;display:block;}
+  .sys span.r:first-of-type{margin-bottom:2px;}
+
+  /* ===== 页脚 ===== */
+  footer{
+    max-width:940px;margin:0 auto;padding:0 24px 60px;
+    color:var(--ink-3);font-size:13px;line-height:1.9;
+    border-top:1px solid var(--line);padding-top:22px;
+  }
+  footer b{color:var(--ink-2);font-weight:600;}
+
+  /* ===== 打印 ===== */
+  @media print{
+    body{background:#fff;font-size:11.5pt;}
+    .navwrap,.quizbtn,.hero .stats{display:none;}
+    .hero{padding:0 0 12px;}
+    main{padding:0;max-width:none;}
+    .lesson{display:block!important;}
+    .q{break-inside:avoid;box-shadow:none;border-color:#ccc;}
+    body.quiz .ans,body.quiz .sol{display:block;}
+  }
+  @media (max-width:640px){
+    .hero{padding:34px 18px 18px;}
+    main{padding:18px 14px 50px;}
+    .q{padding:16px 15px;}
+    .stem{font-size:15px;}
+    .stem .opts span{min-width:48%;}
+    .tab{padding:6px 10px;font-size:13px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部标题 ===== -->
+<header class="hero">
+  <div class="kicker">第15周数学周末作业答案</div>
+  <h1>一次函数与二元一次方程组
+    <small>三课时 31 道题 · 逐题给出答案与详细解析</small>
+  </h1>
+  <div class="stats">
+    <span class="stat">第 10 课时 ·《一次函数》单元复习 <b>13 题</b></span>
+    <span class="stat">第 2 课时 · 二元一次方程组解法（一）代入消元 <b>9 题</b></span>
+    <span class="stat">第 3 课时 · 二元一次方程组解法（二）加减消元 <b>9 题</b></span>
+  </div>
+</header>
+
+<!-- ===== 导航 ===== -->
+<div class="navwrap">
+  <nav class="nav">
+    <button class="tab on" data-go="l1">一次函数复习<span class="n">13</span></button>
+    <button class="tab" data-go="l2">二元一次方程组解法（一）<span class="n">9</span></button>
+    <button class="tab" data-go="l3">二元一次方程组解法（二）<span class="n">9</span></button>
+    <span class="spacer"></span>
+    <button class="quizbtn" id="quizBtn">自测模式</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ================= 视图：第10课时 ================= -->
+<section class="lesson on" id="l1">
+  <div class="lesson-head">
+    <h2>第 10 课时　《一次函数》单元复习</h2>
+    <p>重点：解析式的确定、图象与性质、与方程和不等式的联系、面积与动点问题。</p>
+  </div>
+
+  <article class="q">
+    <div class="q-head"><span class="no">1</span><span class="type">选择</span></div>
+    <div class="stem">函数 <span class="m">y&nbsp;=&nbsp;√<span class="rad">x−2</span>&nbsp;+&nbsp;(x−2)<sup>0</sup></span> 的自变量 <i>x</i> 的取值范围是（　　）
+      <div class="opts">
+        <span>A．x &gt; 2</span><span>B．x &lt; 2</span>
+        <span>C．x ≠ 2</span><span>D．x ≥ 2</span>
+      </div>
+    </div>
+    <div class="ans"><span class="k">答 案</span><span class="v">A</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>两个条件必须同时成立：根式有意义要求 <span class="m">x−2 ≥ 0</span>，即 <span class="m">x ≥ 2</span>；零次幂的底数不能为 0，要求 <span class="m">x−2 ≠ 0</span>，即 <span class="m">x ≠ 2</span>。</p>
+      <p>取交集得 <span class="m">x &gt; 2</span>。此处最典型的错解是只考虑"根号下非负"而选 D——当 <span class="m">x = 2</span> 时，<span class="m">(x−2)<sup>0</sup> = 0<sup>0</sup></span> 没有意义，所以端点 2 必须挖掉。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">2</span><span class="type">选择</span></div>
+    <div class="stem">（2025 陕西模拟）在如图所示的计算程序中，<i>y</i> 与 <i>x</i> 之间的函数关系式所对应的图象是（　　）
+      <div class="opts">
+        <span>A．上升，过 (−2.5, 0) 与 (0, 5)</span>
+        <span>B．下降，过 (0, 5) 与 (2.5, 0)</span>
+        <span>C．上升，过 (0, −2.5) 与 (5, 0)</span>
+        <span>D．下降，过 (0, 2.5) 与 (5, 0)</span>
+      </div>
+    </div>
+    <div class="ans"><span class="k">答 案</span><span class="v">B</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>程序框图依次为：输入 <i>x</i> → <span class="m">×2</span> → 取相反数 → <span class="m">+5</span> → 输出 <i>y</i>。逐步代入得 <span class="m">x → 2x → −2x → −2x+5</span>，所以 <span class="m">y = −2x + 5</span>。</p>
+      <p>其中 <span class="m">k = −2 &lt; 0</span>，图象自左向右下降；<span class="m">b = 5</span>，与 <i>y</i> 轴交于 <span class="m">(0, 5)</span>；令 <span class="m">y = 0</span> 得 <span class="m">x = 2.5</span>，与 <i>x</i> 轴交于 <span class="m">(2.5, 0)</span>。四条直线中只有 B 同时满足"下降"和这两个截距。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">3</span><span class="type">选择</span></div>
+    <div class="stem">已知点 <span class="m">A(√2, m)</span>、<span class="m">B(<span class="f"><i>3</i><b>2</b></span>, n)</span> 在一次函数 <span class="m">y = 2x + 1</span> 的图象上，则 <i>m</i> 与 <i>n</i> 的大小关系是（　　）
+      <div class="opts">
+        <span>A．m &gt; n</span><span>B．m = n</span>
+        <span>C．m &lt; n</span><span>D．无法确定</span>
+      </div>
+    </div>
+    <div class="ans"><span class="k">答 案</span><span class="v">C</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br><span class="m">k = 2 &gt; 0</span>，函数值随自变量的增大而增大，因此只需比较两点的横坐标。</p>
+      <p><span class="m">√2 ≈ 1.414 &lt; 1.5 = <span class="f"><i>3</i><b>2</b></span></span>，横坐标小者对应的函数值也小，故 <span class="m">m &lt; n</span>。若坚持代入验证：<span class="m">m = 2√2 + 1 ≈ 3.83</span>，<span class="m">n = 4</span>，结论一致，但用单调性判断更快、更不易算错。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">4</span><span class="type">选择</span></div>
+    <div class="stem">直线 <span class="m">y = ax + b (a ≠ 0)</span> 过点 <span class="m">A(0, 1)</span>、<span class="m">B(2, 0)</span>，则关于 <i>x</i> 的方程 <span class="m">ax + b = 0</span> 的解为（　　）
+      <div class="opts">
+        <span>A．x = 0</span><span>B．x = 1</span>
+        <span>C．x = 2</span><span>D．x = 3</span>
+      </div>
+    </div>
+    <div class="ans"><span class="k">答 案</span><span class="v">C（x = 2）</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>方法一（代数）：把两点坐标代入，由 <span class="m">A(0, 1)</span> 得 <span class="m">b = 1</span>；由 <span class="m">B(2, 0)</span> 得 <span class="m">2a + 1 = 0</span>，<span class="m">a = −<span class="f"><i>1</i><b>2</b></span></span>。于是 <span class="m">−<span class="f"><i>1</i><b>2</b></span>x + 1 = 0</span>，解得 <span class="m">x = 2</span>。</p>
+      <p>方法二（图象）：方程 <span class="m">ax + b = 0</span> 的根就是图象与 <i>x</i> 轴交点的横坐标，而图象恰好经过 <span class="m">B(2, 0)</span>，故解为 <span class="m">x = 2</span>。</p>
+      <div class="note"><b>标注提示：</b>课件上这一题的红色答案位置有偏移，按已知条件计算应为 C（x = 2），不是 x = 0。</div>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">5</span><span class="type">选择</span></div>
+    <div class="stem">（2026 湖北模拟）甲、乙两位同学练习长跑，路程 <i>s</i>(m) 与时间 <i>t</i>(min) 的图象如图。下列说法正确的是（　　）
+      <div class="opts">
+        <span>A．两人练习的路程为 750 m</span>
+        <span>B．甲在乙之前到达终点</span>
+        <span>C．前 2.5 min，甲比乙每分钟快 50 m</span>
+        <span>D．2.5 min 后，乙跑在甲的前面</span>
+      </div>
+    </div>
+    <div class="ans"><span class="k">答 案</span><span class="v">C</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>乙的图象是从原点出发的直线，终点 <span class="m">(4, 1000)</span>，速度为 <span class="m">1000 ÷ 4 = 250 m/min</span>；甲在前 2.5 min 内跑到 750 m，速度为 <span class="m">750 ÷ 2.5 = 300 m/min</span>。</p>
+      <p>A 错：总路程是 1000 m，750 m 只是甲 2.5 min 时的位置；B 错：两条线在 <span class="m">t = 4</span> 处汇合，两人同时到达；C 对：<span class="m">300 − 250 = 50</span>；D 错：2.5 min 时甲领先 125 m，此后甲速度降为约 167 m/min，乙以 250 m/min 追赶，两人在 4 min 时恰好相遇，相遇之前甲始终在乙前面。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">6</span><span class="type">填空</span></div>
+    <div class="stem">如图，一次函数 <span class="m">y = kx + b</span> 的图象与正比例函数 <span class="m">y = 2x</span> 的图象互相平行，且经过点 <span class="m">A(1, −2)</span>，则 <span class="m">y = kx + b</span> 的函数表达式为 ________．</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">y = 2x − 4</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>两直线平行，斜率相等，所以 <span class="m">k = 2</span>，可设 <span class="m">y = 2x + b</span>。</p>
+      <p>把 <span class="m">A(1, −2)</span> 代入：<span class="m">−2 = 2 × 1 + b</span>，得 <span class="m">b = −4</span>，故表达式为 <span class="m">y = 2x − 4</span>。检验：该直线与 <i>x</i> 轴交于 <span class="m">(2, 0)</span>，与图中位置吻合。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">7</span><span class="type">解答</span></div>
+    <div class="stem">一次函数 <span class="m">y = kx + 4</span> 的图象经过点 <span class="m">(−3, −2)</span>。<br>（1）求这个函数的表达式；<br>（2）判断点 <span class="m">(−5, 3)</span> 是否在此函数的图象上。</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">（1）y = 2x + 4　（2）不在</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>（1）把 <span class="m">(−3, −2)</span> 代入：<span class="m">−3k + 4 = −2</span>，移项得 <span class="m">−3k = −6</span>，所以 <span class="m">k = 2</span>，表达式为 <span class="m">y = 2x + 4</span>。</p>
+      <p>（2）把 <span class="m">x = −5</span> 代入表达式：<span class="m">y = 2 × (−5) + 4 = −6</span>。因为 <span class="m">−6 ≠ 3</span>，所以点 <span class="m">(−5, 3)</span> 不在图象上。</p>
+      <p>判断点是否在图象上，只需"代横坐标算纵坐标"，与已知值比较即可，不必画图。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">8</span><span class="type">解答</span></div>
+    <div class="stem">如图，点 <span class="m">A(−3, 4)</span> 在 <span class="m">y = −3x − 5</span> 的图象上，图象与 <i>y</i> 轴交于 <i>B</i>。<br>（1）求直线 <i>OA</i> 的函数表达式；<br>（2）求 <span class="m">S<sub>△AOB</sub></span>。</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">（1）y = −<span class="f"><i>4</i><b>3</b></span>x　（2）7.5</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>（1）直线 <i>OA</i> 过原点，是正比例函数，设 <span class="m">y = kx</span>。代入 <span class="m">A(−3, 4)</span>：<span class="m">−3k = 4</span>，<span class="m">k = −<span class="f"><i>4</i><b>3</b></span></span>，故 <span class="m">y = −<span class="f"><i>4</i><b>3</b></span>x</span>。</p>
+      <p>（2）令 <span class="m">x = 0</span> 得 <span class="m">y = −5</span>，即 <span class="m">B(0, −5)</span>，所以 <span class="m">OB = 5</span>。以 <i>OB</i> 为底，高是点 <i>A</i> 到 <i>y</i> 轴的距离 <span class="m">|−3| = 3</span>。</p>
+      <p><span class="m">S<sub>△AOB</sub> = <span class="f"><i>1</i><b>2</b></span> × 5 × 3 = 7.5</span>。这里容易把"到 <i>y</i> 轴的距离"误写成 4（用错了坐标分量）。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">9</span><span class="type">开放题</span></div>
+    <div class="stem">甲、乙、丙三人观察同一个一次函数的图象：甲说"图象经过点 (0, 1)"；乙说"<i>y</i> 随 <i>x</i> 的增大而减小"；丙说"图象不经过第三象限"。写出一个满足上述性质的一次函数表达式：________．</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">y = −x + 1<span class="sub">（答案不唯一，如 y = −2x + 1、y = −<span class="f"><i>1</i><b>2</b></span>x + 1）</span></span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>"过 <span class="m">(0, 1)</span>"说明 <span class="m">b = 1</span>；"<i>y</i> 随 <i>x</i> 增大而减小"说明 <span class="m">k &lt; 0</span>。</p>
+      <p>当 <span class="m">k &lt; 0</span> 且 <span class="m">b &gt; 0</span> 时，直线经过第一、二、四象限，自然不经过第三象限；若 <span class="m">b &lt; 0</span> 则会穿过第三象限。本题 <span class="m">b = 1 &gt; 0</span> 已满足丙的条件，故只要取任意负数 <i>k</i> 即可，如 <span class="m">y = −x + 1</span>。开放题的评分点是"三条性质都对"，而不是答案唯一。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">10</span><span class="type">应用</span></div>
+    <div class="stem">（跨学科融合）Ⅰ号无人机从海拔 10 m 处出发，以 10 m/min 匀速上升；Ⅱ号从海拔 30 m 处同时出发，以 <i>a</i> m/min 匀速上升。经过 5 min 两机位于同一高度 <i>b</i>(m)，两机都上升了 15 min。<br>（1）求 <i>b</i> 的值及Ⅱ号的高度 <i>y</i>(m) 与时间 <i>x</i>(min) 的表达式；<br>（2）无人机上升多少时间，Ⅰ号比Ⅱ号高 28 m？</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">（1）b = 60，y = 6x + 30（0 ≤ x ≤ 15）　（2）12 min</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>（1）Ⅰ号的高度为 <span class="m">y = 10x + 10</span>，当 <span class="m">x = 5</span> 时 <span class="m">y = 60</span>，故 <span class="m">b = 60</span>，同时得Ⅱ号速度 <span class="m">a = (60 − 30) ÷ 5 = 6</span>。</p>
+      <p>设Ⅱ号的表达式为 <span class="m">y = kx + t</span>，代入 <span class="m">(0, 30)</span>、<span class="m">(5, 60)</span>：<span class="m">t = 30</span>，<span class="m">5k + 30 = 60</span>，<span class="m">k = 6</span>，所以 <span class="m">y = 6x + 30</span>。因为只上升 15 min，必须写上定义域 <span class="m">0 ≤ x ≤ 15</span>。</p>
+      <p>（2）列方程 <span class="m">(10x + 10) − (6x + 30) = 28</span>，即 <span class="m">4x − 20 = 28</span>，<span class="m">x = 12</span>。由于 <span class="m">12 &lt; 15</span>，符合上升时段，故上升 12 min 时Ⅰ号比Ⅱ号高 28 m。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">11</span><span class="type">解答</span></div>
+    <div class="stem">一次函数 <span class="m">y = kx + b</span> 的图象过 <span class="m">A(−2, 5)</span>，与 <i>x</i> 轴交于 <i>C</i>、与 <i>y</i> 轴交于 <i>P</i>；直线 <span class="m">y = −<span class="f"><i>1</i><b>2</b></span>x + 3</span> 与 <i>x</i> 轴交于 <i>B</i>、与 <i>y</i> 轴交于 <i>Q</i>，且 <i>Q</i> 与 <i>P</i> 关于 <i>x</i> 轴对称。<br>（1）求这个一次函数的表达式；<br>（2）求 <span class="m">S<sub>△ABP</sub></span>。</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">（1）y = −4x − 3　（2）27</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>（1）令 <span class="m">x = 0</span>，由 <span class="m">y = −<span class="f"><i>1</i><b>2</b></span>x + 3</span> 得 <span class="m">Q(0, 3)</span>。关于 <i>x</i> 轴对称的两点横坐标相同、纵坐标互为相反数，故 <span class="m">P(0, −3)</span>，于是 <span class="m">b = −3</span>。再代入 <span class="m">A(−2, 5)</span>：<span class="m">5 = −2k − 3</span>，<span class="m">k = −4</span>，表达式为 <span class="m">y = −4x − 3</span>。</p>
+      <p>（2）求两个 <i>x</i> 轴交点：由 <span class="m">−<span class="f"><i>1</i><b>2</b></span>x + 3 = 0</span> 得 <span class="m">B(6, 0)</span>；由 <span class="m">−4x − 3 = 0</span> 得 <span class="m">C(−<span class="f"><i>3</i><b>4</b></span>, 0)</span>。所以 <span class="m">BC = 6 + <span class="f"><i>3</i><b>4</b></span> = <span class="f"><i>27</i><b>4</b></span></span>。</p>
+      <p><i>A</i>、<i>P</i> 分居 <i>x</i> 轴两侧，两三角形以 <i>BC</i> 为共同底边，高分别为 5 与 3，故 <span class="m">S<sub>△ABP</sub> = S<sub>△ABC</sub> + S<sub>△PBC</sub> = <span class="f"><i>1</i><b>2</b></span> × <span class="f"><i>27</i><b>4</b></span> × (5 + 3) = 27</span>。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">12</span><span class="type">解答</span></div>
+    <div class="stem">直线 <span class="m">y = −<span class="f"><i>3</i><b>2</b></span>x + 6</span> 与 <i>x</i> 轴交于 <i>B</i>、与 <i>y</i> 轴交于 <i>A</i>，<i>P</i> 为线段 <i>AB</i> 的中点，<i>Q</i> 是线段 <i>OA</i> 上一动点（不与 <i>O</i>、<i>A</i> 重合）。<br>（1）直接写出 <i>A</i>、<i>B</i>、<i>P</i> 的坐标；<br>（2）连接 <i>PQ</i>，在第一象限内将 <span class="m">△OPQ</span> 沿 <i>PQ</i> 翻折得 <span class="m">△EPQ</span>，<i>O</i> 的对应点为 <i>E</i>。若 <span class="m">∠OQE = 90°</span>，求线段 <i>AQ</i> 的长。</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">（1）A(0, 6)、B(4, 0)、P(2, 3)　（2）AQ = 1</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>（1）令 <span class="m">x = 0</span> 得 <span class="m">A(0, 6)</span>；令 <span class="m">y = 0</span> 得 <span class="m">x = 4</span>，即 <span class="m">B(4, 0)</span>；由中点公式得 <span class="m">P(2, 3)</span>。</p>
+      <p>（2）翻折不改变图形大小，<i>PQ</i> 是 <span class="m">∠OQE</span> 的对称轴，因此 <span class="m">OQ = QE</span>，且 <span class="m">∠OQP = <span class="f"><i>1</i><b>2</b></span>∠OQE = 45°</span>。</p>
+      <p>过 <i>P</i> 作 <span class="m">PF ⊥ OA</span> 于 <i>F</i>，则 <span class="m">F(0, 3)</span>，<span class="m">PF = 2</span>（<i>P</i> 到 <i>y</i> 轴的距离），且 <i>PF</i> ∥ <i>x</i> 轴。在 <span class="m">Rt△PQF</span> 中 <span class="m">∠PQF = 45°</span>，故 <span class="m">QF = PF = 2</span>。</p>
+      <p>于是 <span class="m">OQ = OF + FQ = 3 + 2 = 5</span>，<span class="m">AQ = OA − OQ = 6 − 5 = 1</span>。关键是把"45°"转化为"等腰直角三角形"，从而把长度条件变成可算的线段。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">13</span><span class="type">解答</span></div>
+    <div class="stem">（运算能力、应用意识）一次函数 <span class="m">y = kx + b (k ≠ 0)</span> 的图象经过 <span class="m">A(1, 0)</span> 和 <span class="m">B(0, 2)</span>。<br>（1）当 <span class="m">−2 &lt; x ≤ 3</span> 时，求 <i>y</i> 的取值范围；<br>（2）点 <span class="m">P(m, n)</span> 在图象上，且 <span class="m">m − n = 4</span>，求 <i>P</i> 的坐标；<br>（3）在（2）的条件下，点 <i>C</i> 在 <i>y</i> 轴上且 <span class="m">PB = 2PC</span>，求 <i>C</i> 的坐标。</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">（1）−4 ≤ y &lt; 6　（2）P(2, −2)　（3）C(0, −1) 或 C(0, −3)</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>（1）代入两点：<span class="m">k + b = 0</span>，<span class="m">b = 2</span>，得 <span class="m">k = −2</span>，所以 <span class="m">y = −2x + 2</span>，<i>y</i> 随 <i>x</i> 的增大而减小。</p>
+      <p><span class="m">x = −2</span> 时 <span class="m">y = 6</span>；<span class="m">x = 3</span> 时 <span class="m">y = −4</span>。因为 <span class="m">x = −2</span> 取不到、<span class="m">x = 3</span> 取得到，不等式方向反转后得 <span class="m">−4 ≤ y &lt; 6</span>——端点开闭要跟着 <i>x</i> 一起翻转，这是本题最易失分处。</p>
+      <p>（2）<i>P</i> 在图象上，故 <span class="m">n = −2m + 2</span>。代入 <span class="m">m − n = 4</span>：<span class="m">m − (−2m + 2) = 4</span>，<span class="m">3m = 6</span>，<span class="m">m = 2</span>，<span class="m">n = −2</span>，即 <span class="m">P(2, −2)</span>。</p>
+      <p>（3）<span class="m">PB = √(2² + 4²) = 2√5</span>，由 <span class="m">PB = 2PC</span> 得 <span class="m">PC = √5</span>。作 <span class="m">PM ⊥ y</span> 轴于 <span class="m">M(0, −2)</span>，<span class="m">PM = 2</span>，于是 <span class="m">CM = √(PC² − PM²) = 1</span>。</p>
+      <p>以 <span class="m">M(0, −2)</span> 为基准，向上、向下各取 1 个单位，得 <span class="m">C(0, −1)</span> 或 <span class="m">C(0, −3)</span>。两解都要写，漏解是常见错误。</p>
+    </div>
+  </article>
+</section>
+
+<!-- ================= 视图：第2课时 ================= -->
+<section class="lesson" id="l2">
+  <div class="lesson-head">
+    <h2>第 2 课时　二元一次方程组的解法（一）</h2>
+    <p>核心方法：代入消元——把一个未知数用另一个表示，代入后化二元为一元。</p>
+  </div>
+
+  <article class="q">
+    <div class="q-head"><span class="no">1</span><span class="type">选择</span></div>
+    <div class="stem">解方程组 <span class="sys"><span class="br">{</span><span class="r">2x + y = 10　①</span><span class="r">x = 2y　　　②</span></span> 时，可将②代入①消去 <i>x</i> 从而求解，这种解法体现的数学思想是（　　）
+      <div class="opts">
+        <span>A．分类讨论思想</span><span>B．转化思想</span>
+        <span>C．数形结合思想</span><span>D．公理化思想</span>
+      </div>
+    </div>
+    <div class="ans"><span class="k">答 案</span><span class="v">B</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>代入的实质是把"两个未知数的方程组"转化为"一个未知数的方程"，即把未知、复杂的问题化为已知、简单的问题，这是转化（化归）思想。</p>
+      <p>分类讨论是"按不同情况分别处理"，数形结合是"图象与式子互译"，公理化是"由公理推结论"，三者与本题的消元动作都不对应。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">2</span><span class="type">选择</span></div>
+    <div class="stem">方程组 <span class="sys"><span class="br">{</span><span class="r">x + y = 6</span><span class="r">x = 2y</span></span> 的解是（　　）
+      <div class="opts">
+        <span>A．(5, 1)</span><span>B．(4, 2)</span>
+        <span>C．(−5, −1)</span><span>D．(−4, −2)</span>
+      </div>
+    </div>
+    <div class="ans"><span class="k">答 案</span><span class="v">B（x = 4，y = 2）</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>把 <span class="m">x = 2y</span> 代入第一式：<span class="m">2y + y = 6</span>，<span class="m">3y = 6</span>，<span class="m">y = 2</span>，回代得 <span class="m">x = 4</span>。</p>
+      <p>代回原方程组检验：<span class="m">4 + 2 = 6</span> ✓，<span class="m">4 = 2 × 2</span> ✓。选 A 的同学通常只验了第一式，忽略了 <span class="m">x = 2y</span>。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">3</span><span class="type">填空</span></div>
+    <div class="stem">二元一次方程组 <span class="sys"><span class="br">{</span><span class="r">y = x − 4</span><span class="r">x + y = 6</span></span> 的解是 ________．</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">x = 5，y = 1</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>第一式已用 <i>x</i> 表示 <i>y</i>，直接代入第二式：<span class="m">x + (x − 4) = 6</span>，<span class="m">2x = 10</span>，<span class="m">x = 5</span>；回代得 <span class="m">y = 5 − 4 = 1</span>。</p>
+      <p>结论 <span class="m">x = 5，y = 1</span>，检验 <span class="m">5 + 1 = 6</span> ✓。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">4</span><span class="type">填空</span></div>
+    <div class="stem">二元一次方程组 <span class="sys"><span class="br">{</span><span class="r">2x + y = 4</span><span class="r">x − y = −1</span></span> 的解是 ________．</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">x = 1，y = 2</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>由第二式得 <span class="m">y = x + 1</span>，代入第一式：<span class="m">2x + (x + 1) = 4</span>，<span class="m">3x = 3</span>，<span class="m">x = 1</span>，于是 <span class="m">y = 2</span>。</p>
+      <p>检验：<span class="m">2 × 1 + 2 = 4</span> ✓，<span class="m">1 − 2 = −1</span> ✓。（也可两式直接相加得 <span class="m">3x = 3</span>，更快，但本课时练的是代入法。）</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">5</span><span class="type">解答</span></div>
+    <div class="stem">用代入消元法解方程组 <span class="sys"><span class="br">{</span><span class="r">s + 4t = 6　①</span><span class="r">3s − 2t = 11　②</span></span></div>
+    <div class="ans"><span class="k">答 案</span><span class="v">s = 4，t = <span class="f"><i>1</i><b>2</b></span></span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>观察系数：①中 <i>s</i> 的系数为 1，最易表示。由①得 <span class="m">s = 6 − 4t</span>，代入②：</p>
+      <p><span class="m">3(6 − 4t) − 2t = 11</span>，<span class="m">18 − 12t − 2t = 11</span>，<span class="m">−14t = −7</span>，<span class="m">t = <span class="f"><i>1</i><b>2</b></span></span>。</p>
+      <p>回代①：<span class="m">s = 6 − 4 × <span class="f"><i>1</i><b>2</b></span> = 4</span>。检验②：<span class="m">3 × 4 − 2 × <span class="f"><i>1</i><b>2</b></span> = 11</span> ✓。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">6</span><span class="type">解答</span></div>
+    <div class="stem">用代入消元法解方程组 <span class="sys"><span class="br">{</span><span class="r">2a + 3b = 7　①</span><span class="r">3a + b = 7　②</span></span></div>
+    <div class="ans"><span class="k">答 案</span><span class="v">a = 2，b = 1</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>②中 <i>b</i> 的系数为 1，由②得 <span class="m">b = 7 − 3a</span> ③，代入①：</p>
+      <p><span class="m">2a + 3(7 − 3a) = 7</span>，<span class="m">2a + 21 − 9a = 7</span>，<span class="m">−7a = −14</span>，<span class="m">a = 2</span>；代入③得 <span class="m">b = 7 − 6 = 1</span>。</p>
+      <p>所以 <span class="m">a = 2，b = 1</span>。这类题的关键是先看"谁的系数是 1"，选它变形可以避免分数。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">7</span><span class="type">解答</span></div>
+    <div class="stem">已知关于 <i>x</i>、<i>y</i> 的方程组 <span class="sys"><span class="br">{</span><span class="r">mx + ny = 7</span><span class="r">2mx − 3ny = 4</span></span> 的解为 <span class="sys"><span class="br">{</span><span class="r">x = 1</span><span class="r">y = 2</span></span>，求 <i>m</i> + <i>n</i> 的值。</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">6</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>把解代入原方程组，得 <span class="m">m + 2n = 7</span>、<span class="m">2m − 6n = 4</span>（约去 2 得 <span class="m">m − 3n = 2</span>）。</p>
+      <p>由第一式 <span class="m">m = 7 − 2n</span>，代入第二式：<span class="m">7 − 2n − 3n = 2</span>，<span class="m">−5n = −5</span>，<span class="m">n = 1</span>，<span class="m">m = 5</span>。</p>
+      <p>所以 <span class="m">m + n = 6</span>。注意这里 <i>m</i>、<i>n</i> 是"待定的系数"，要当成未知数来解，而不是当成已知字母。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">8</span><span class="type">应用</span></div>
+    <div class="stem">甲、乙合作加工三条腿和四条腿两种凳子。甲说"我做了 40 条凳子腿"，乙说"我做了 12 个凳子面"。求三条腿凳子和四条腿凳子各有多少个。</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">三条腿 8 个，四条腿 4 个</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>设三条腿凳子 <i>x</i> 个、四条腿凳子 <i>y</i> 个。每个凳子一个面，所以凳子总数就是面数：<span class="m">x + y = 12</span>；腿数：<span class="m">3x + 4y = 40</span>。</p>
+      <p>由第一式得 <span class="m">x = 12 − y</span>，代入：<span class="m">3(12 − y) + 4y = 40</span>，<span class="m">36 + y = 40</span>，<span class="m">y = 4</span>，<span class="m">x = 8</span>。</p>
+      <p>检验：<span class="m">8 + 4 = 12</span> 个面，<span class="m">3 × 8 + 4 × 4 = 40</span> 条腿，与两人所说一致。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">9</span><span class="type">新定义</span></div>
+    <div class="stem">（抽象能力、代数推理）（2026 绍兴期中）定义新运算：对任意实数 <i>x</i>、<i>y</i>，都有 <span class="m">x ⊗ y = mx + ny</span>。若 <span class="m">1 ⊗ 1 = 4</span>，<span class="m">1 ⊗ 2 = 3</span>，求 <span class="m">2 ⊗ 1</span> 的值。</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">9</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>按定义"前者乘 <i>m</i>、后者乘 <i>n</i>"：<span class="m">1 ⊗ 1 = m + n = 4</span>，<span class="m">1 ⊗ 2 = m + 2n = 3</span>。</p>
+      <p>两式相减消去 <i>m</i>：<span class="m">n = −1</span>，代回得 <span class="m">m = 5</span>。</p>
+      <p>所以 <span class="m">2 ⊗ 1 = 2m + n = 10 − 1 = 9</span>。注意 <span class="m">2 ⊗ 1</span> 中 <span class="m">x = 2、y = 1</span>，不要按"第二个数大"想当然写成 <span class="m">m + 2n</span>。</p>
+    </div>
+  </article>
+</section>
+
+<!-- ================= 视图：第3课时 ================= -->
+<section class="lesson" id="l3">
+  <div class="lesson-head">
+    <h2>第 3 课时　二元一次方程组的解法（二）</h2>
+    <p>核心方法：加减消元——把同一未知数的系数化成相同或相反，再相减或相加。</p>
+  </div>
+
+  <article class="q">
+    <div class="q-head"><span class="no">1</span><span class="type">选择</span></div>
+    <div class="stem">已知方程组 <span class="sys"><span class="br">{</span><span class="r">2x + 4y = 5　①</span><span class="r">x + 4y = 7　②</span></span>，由① − ② 得到（　　）
+      <div class="opts">
+        <span>A．3x = 2</span><span>B．3x = −2</span>
+        <span>C．x = 2</span><span>D．x = −2</span>
+      </div>
+    </div>
+    <div class="ans"><span class="k">答 案</span><span class="v">D</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br><i>y</i> 的系数相同（都是 4），相减即可消去 <i>y</i>：</p>
+      <p><span class="m">(2x − x) + (4y − 4y) = 5 − 7</span>，即 <span class="m">x = −2</span>。</p>
+      <p>选 A 的同学是把 <i>x</i> 的系数 2 与 1 相加了（那是相加而非相减）；相减时左边是 <span class="m">2x − x = x</span>，不会再出现 3<i>x</i>。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">2</span><span class="type">选择</span></div>
+    <div class="stem">用加减消元法解方程组 <span class="sys"><span class="br">{</span><span class="r">2a + 2b = 3　①</span><span class="r">3a + b = 4　　②</span></span>，最简单的方法是（　　）
+      <div class="opts">
+        <span>A．① × 3 − ② × 2</span><span>B．① × 3 + ② × 2</span>
+        <span>C．① + ② × 2</span><span>D．① − ② × 2</span>
+      </div>
+    </div>
+    <div class="ans"><span class="k">答 案</span><span class="v">D</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br><i>b</i> 的系数是 2 与 1，只要把②乘 2 就能凑成 2，再用①减去它：</p>
+      <p>② × 2 得 <span class="m">6a + 2b = 8</span>，① − ② × 2 得 <span class="m">(2a − 6a) = 3 − 8</span>，即 <span class="m">−4a = −5</span>，一步消元成功。</p>
+      <p>A、B 都是把 <i>a</i> 的系数凑成 6（消 <i>a</i>），系数放大了更多、计算更繁；C 会把 <i>b</i> 变成 4<i>b</i>，与 2<i>b</i> 无法相消。判断"最简单"的标准就是：系数倍数小、符号便于直接加减。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">3</span><span class="type">选择</span></div>
+    <div class="stem">方程组 <span class="sys"><span class="br">{</span><span class="r">2x − y = −2</span><span class="r">x + y = 5</span></span> 的解为（　　）
+      <div class="opts">
+        <span>A．(−1, 6)</span><span>B．(1, 4)</span>
+        <span>C．(<span class="f"><i>7</i><b>3</b></span>, <span class="f"><i>8</i><b>3</b></span>)</span><span>D．(3, 2)</span>
+      </div>
+    </div>
+    <div class="ans"><span class="k">答 案</span><span class="v">B（x = 1，y = 4）</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br><i>y</i> 的系数是 −1 与 1，互为相反数，两式相加即可消去 <i>y</i>：</p>
+      <p><span class="m">3x = 3</span>，<span class="m">x = 1</span>；代回 <span class="m">1 + y = 5</span>，<span class="m">y = 4</span>。</p>
+      <p>检验第一式：<span class="m">2 × 1 − 4 = −2</span> ✓。A 满足第二式但不满第一式，是典型干扰项。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">4</span><span class="type">选择</span></div>
+    <div class="stem">在解方程组 <span class="sys"><span class="br">{</span><span class="r">x − 2y = 2　①</span><span class="r">4x − 2y = 5　②</span></span> 时，下列方法中无法消元的是（　　）
+      <div class="opts">
+        <span>A．① − ②</span><span>B．由①得 x = 2 + 2y 代入②</span>
+        <span>C．① × 4 + ②</span><span>D．由②得 2y = 4x − 5 代入①</span>
+      </div>
+    </div>
+    <div class="ans"><span class="k">答 案</span><span class="v">C</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>A：<i>y</i> 的系数同为 −2，相减得 <span class="m">−3x = −3</span>，消去了 <i>y</i>。</p>
+      <p>B、D 都是把某个未知数用另一个表示后代入，属于代入消元，必然能化成一元方程。</p>
+      <p>C：<span class="m">4(x − 2y) + (4x − 2y) = 4x − 8y + 4x − 2y = 8x − 10y = 13</span>，两个未知数都还在，无法消元。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">5</span><span class="type">解答</span></div>
+    <div class="stem">用加减消元法解方程组 <span class="sys"><span class="br">{</span><span class="r">x + y = 12　①</span><span class="r">2x + y = −3　②</span></span></div>
+    <div class="ans"><span class="k">答 案</span><span class="v">x = −15，y = 27</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br><i>y</i> 的系数相同，① − ②：</p>
+      <p><span class="m">(x − 2x) + (y − y) = 12 − (−3)</span>，即 <span class="m">−x = 15</span>，<span class="m">x = −15</span>。</p>
+      <p>代回①：<span class="m">−15 + y = 12</span>，<span class="m">y = 27</span>。检验②：<span class="m">2 × (−15) + 27 = −3</span> ✓。减法时注意"减负数得加"，<span class="m">12 − (−3) = 15</span>。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">6</span><span class="type">解答</span></div>
+    <div class="stem">用加减消元法解方程组 <span class="sys"><span class="br">{</span><span class="r">2x + 3y = 1</span><span class="r"><span class="f"><i>y−1</i><b>4</b></span> = <span class="f"><i>x−2</i><b>3</b></span></span></span></div>
+    <div class="ans"><span class="k">答 案</span><span class="v">x = 1，y = −<span class="f"><i>1</i><b>3</b></span></span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>第二式含分母，先两边同乘 12 去分母：<span class="m">3(y − 1) = 4(x − 2)</span>，整理得 <span class="m">4x − 3y = 5</span>。</p>
+      <p>现在方程组为 <span class="m">2x + 3y = 1</span> 与 <span class="m">4x − 3y = 5</span>，<i>y</i> 的系数互为相反数，两式相加：<span class="m">6x = 6</span>，<span class="m">x = 1</span>。</p>
+      <p>代回第一式：<span class="m">2 + 3y = 1</span>，<span class="m">3y = −1</span>，<span class="m">y = −<span class="f"><i>1</i><b>3</b></span></span>。含分母的方程必须先化成整式标准形式，再考虑加减。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">7</span><span class="type">解答</span></div>
+    <div class="stem">已知 <span class="sys"><span class="br">{</span><span class="r">x = 2</span><span class="r">y = 3</span></span> 是关于 <i>x</i>、<i>y</i> 的方程组 <span class="sys"><span class="br">{</span><span class="r">ax + by = 4</span><span class="r">ax − by = −2</span></span> 的解，求 <i>a</i> + <i>b</i> 的值。</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">a + b = <span class="f"><i>3</i><b>2</b></span></span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>代入解：<span class="m">2a + 3b = 4</span>，<span class="m">2a − 3b = −2</span>。</p>
+      <p>两式相加消 <i>b</i>：<span class="m">4a = 2</span>，<span class="m">a = <span class="f"><i>1</i><b>2</b></span></span>；代回第一式：<span class="m">1 + 3b = 4</span>，<span class="m">b = 1</span>。</p>
+      <p>所以 <span class="m">a + b = <span class="f"><i>1</i><b>2</b></span> + 1 = <span class="f"><i>3</i><b>2</b></span></span>。本题把 <i>a</i>、<i>b</i> 当未知数，两式中 <i>a</i> 的系数相同、<i>b</i> 的系数相反，正是为加减法设计的。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">8</span><span class="type">应用</span></div>
+    <div class="stem">某校组织学生乘车参观：1 辆小客车和 2 辆大客车每次可运 115 人；3 辆小客车和 1 辆大客车每次可运 120 人（都坐满）。每次每辆小客车、大客车各能运多少人？</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">小客车 25 人，大客车 45 人</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>设每辆小客车运 <i>x</i> 人、大客车运 <i>y</i> 人，得 <span class="m">x + 2y = 115</span>、<span class="m">3x + y = 120</span>。</p>
+      <p>把第二式乘 2：<span class="m">6x + 2y = 240</span>，减去第一式：<span class="m">5x = 125</span>，<span class="m">x = 25</span>；代回第一式：<span class="m">25 + 2y = 115</span>，<span class="m">y = 45</span>。</p>
+      <p>检验：<span class="m">3 × 25 + 45 = 120</span> ✓。选择"乘 2 再减"是为了让 <i>y</i> 的系数都变成 2，一次消去 <i>y</i>。</p>
+    </div>
+  </article>
+
+  <article class="q">
+    <div class="q-head"><span class="no">9</span><span class="type">综合</span></div>
+    <div class="stem">（思维能力）（2026 阳江期中）已知关于 <i>x</i>、<i>y</i> 的方程组 <span class="sys"><span class="br">{</span><span class="r">x + 2y = 5</span><span class="r">x − 2y + mx + 9 = 0</span></span><br>（1）写出方程 <span class="m">x + 2y = 5</span> 的所有正整数解；<br>（2）若方程组的解满足 <span class="m">x + y = 0</span>，求 <i>m</i> 的值；<br>（3）无论实数 <i>m</i> 取何值，方程 <span class="m">x − 2y + mx + 9 = 0</span> 总有一个公共解，求出这个公共解。</div>
+    <div class="ans"><span class="k">答 案</span><span class="v">（1）(1, 2)、(3, 1)　（2）m = −<span class="f"><i>6</i><b>5</b></span>　（3）(0, <span class="f"><i>9</i><b>2</b></span>)</span></div>
+    <div class="sol">
+      <p><span class="lead">解 析</span><br>（1）由 <span class="m">x = 5 − 2y</span>，要求 <i>x</i>、<i>y</i> 都是正整数：<i>y</i> = 1 时 <i>x</i> = 3；<i>y</i> = 2 时 <i>x</i> = 1；<i>y</i> ≥ 3 时 <i>x</i> ≤ −1，不合。故正整数解为 <span class="m">(1, 2)</span> 与 <span class="m">(3, 1)</span>。</p>
+      <p>（2）联立 <span class="m">x + 2y = 5</span> 与 <span class="m">x + y = 0</span>：两式相减得 <span class="m">y = 5</span>，故 <span class="m">x = −5</span>。代入含 <i>m</i> 的方程：<span class="m">−5 − 10 − 5m + 9 = 0</span>，<span class="m">−5m = 6</span>，<span class="m">m = −<span class="f"><i>6</i><b>5</b></span></span>。</p>
+      <p>（3）把方程按 <i>m</i> 重新整理：<span class="m">(1 + m)x − 2y + 9 = 0</span>。要让它对任意 <i>m</i> 都成立，含 <i>m</i> 的项必须恒为 0，即 <span class="m">x = 0</span>；此时 <span class="m">−2y + 9 = 0</span>，<span class="m">y = <span class="f"><i>9</i><b>2</b></span></span>。</p>
+      <p>所以公共解为 <span class="m">(0, 4.5)</span>。"与 <i>m</i> 无关"的标准处理是把含参项单独提出，令其系数为 0。</p>
+    </div>
+  </article>
+</section>
+
+</main>
+
+<footer>
+  <p><b>说明：</b>本页面由李俊城制作，答案仅供参考</p>
+  <p>页面支持打印：浏览器「打印 / 另存为 PDF」时会自动展开全部解析、隐藏导航与按钮，适合直接印成练习讲义。</p>
+</footer>
+
+<script>
+  // ===== 视图切换 =====
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const views = Array.from(document.querySelectorAll('.lesson'));
+
+  function go(id, push){
+    views.forEach(v => v.classList.toggle('on', v.id === id));
+    tabs.forEach(t => t.classList.toggle('on', t.dataset.go === id));
+    if (push && history.replaceState) history.replaceState(null, '', '#' + id);
+    window.scrollTo({top: 0, behavior: 'instant' in window ? 'instant' : 'auto'});
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => go(t.dataset.go, true)));
+
+  // 首屏按 hash 定位
+  const hash = (location.hash || '').replace('#', '');
+  if (hash && document.getElementById(hash)) go(hash, false);
+
+  // ===== 自测模式 =====
+  const btn = document.getElementById('quizBtn');
+  btn.addEventListener('click', () => {
+    const on = document.body.classList.toggle('quiz');
+    btn.textContent = on ? '显示答案' : '自测模式';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+
+  // 键盘：数字键 1/2/3 切换课时
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input, textarea')) return;
+    if (e.key === '1') go('l1', true);
+    if (e.key === '2') go('l2', true);
+    if (e.key === '3') go('l3', true);
+  });
+</script>
+</body>
+</html>
