@@ -3,942 +3,780 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第15周周末作业答案</title>
+<title>第15周作业清单与答案</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
+  /* ===== 基础版式：配色变量、页面背景、全局字体与行高设定 ===== */
   :root{
-    --paper:#f7f5f0;
+    --paper:#f7f6f2;
     --card:#ffffff;
-    --ink:#1d2330;
-    --ink-2:#4a5262;
-    --ink-3:#7b8496;
-    --line:#e5e1d6;
-    --accent:#2f5d62;
-    --accent-2:#cfe3df;
-    --gold:#a8742c;
-    --ans-bg:#e9f3ec;
-    --ans-fg:#1f6b45;
-    --warn-bg:#fdf4e3;
-    --warn-fg:#8a6122;
+    --ink:#1a2230;
+    --ink-2:#525d72;
+    --ink-3:#8b94a6;
+    --line:#e6e3da;
+    --accent:#2c4a6e;
+    --accent-soft:#e7edf4;
+    --ok:#2f7a52;
+    --ok-soft:#eaf6ee;
+    --ok-line:#bfe0cd;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     margin:0;
     background:
-      linear-gradient(0deg, rgba(255,255,255,.55), rgba(255,255,255,.55)),
-      repeating-linear-gradient(90deg, transparent 0 31px, rgba(47,93,98,.045) 31px 32px),
+      linear-gradient(0deg, rgba(255,255,255,.62), rgba(255,255,255,.62)),
+      repeating-linear-gradient(90deg, transparent 0 31px, rgba(44,74,110,.05) 31px 32px),
       var(--paper);
     color:var(--ink);
     font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
     font-size:16px;
-    line-height:1.8;
+    line-height:1.75;
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ===== 顶部区域：标题、副标题与概览标签 ===== */
-  .hero{
-    max-width:940px;
-    margin:0 auto;
-    padding:52px 28px 26px;
-  }
+  /* ===== 顶部标题区：呈现周次、日期范围与页面标题 ===== */
+  .hero{max-width:900px;margin:0 auto;padding:52px 26px 24px;}
   .kicker{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:12.5px;letter-spacing:.18em;color:var(--accent);
-    text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:9px;
+    font-size:12.5px;letter-spacing:.16em;color:var(--accent);
   }
-  .kicker::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block;}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--accent);}
   h1{
     font-family:"Noto Serif SC","Songti SC",serif;
-    font-size:clamp(26px,4.4vw,40px);
-    font-weight:900;line-height:1.3;
-    margin:12px 0 8px;letter-spacing:.01em;
+    font-size:clamp(27px,4.6vw,42px);
+    font-weight:900;line-height:1.28;letter-spacing:.01em;
+    margin:14px 0 10px;
   }
-  h1 small{display:block;font-size:15px;font-weight:400;color:var(--ink-3);letter-spacing:.04em;margin-top:10px;font-family:"Noto Sans SC",sans-serif;}
-  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
-  .stat{
-    background:rgba(255,255,255,.75);border:1px solid var(--line);
-    border-radius:999px;padding:5px 14px;font-size:13px;color:var(--ink-2);
+  h1 small{
+    display:block;margin-top:12px;
+    font-family:"Noto Sans SC",sans-serif;
+    font-size:15px;font-weight:400;color:var(--ink-3);letter-spacing:.03em;
   }
-  .stat b{color:var(--accent);font-weight:700;}
 
-  /* ===== 顶部导航栏：滚动时吸附于视口顶端 ===== */
+  /* ===== 进度面板：显示已完成项数、完成百分比与进度条 ===== */
+  .panel-progress{
+    margin-top:24px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:18px 20px;
+    box-shadow:0 1px 2px rgba(26,34,48,.04),0 14px 30px -24px rgba(26,34,48,.4);
+  }
+  .pg-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+  .pg-top .t{font-size:14px;color:var(--ink-2);}
+  .pg-top .num{
+    font-family:"Noto Serif SC",serif;font-size:22px;font-weight:700;
+    color:var(--accent);letter-spacing:.02em;
+  }
+  .pg-top .pct{margin-left:auto;font-size:13px;color:var(--ink-3);letter-spacing:.04em;}
+  .bar{height:8px;background:#ebe8df;border-radius:99px;overflow:hidden;}
+  .bar i{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#4c9a6d,#2c4a6e);
+    transition:width .35s ease;
+  }
+  .pg-hint{margin:10px 0 0;font-size:13px;color:var(--ink-3);}
+  .pg-hint.all{color:var(--ok);font-weight:600;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .meta span{
+    background:rgba(255,255,255,.8);border:1px solid var(--line);
+    border-radius:999px;padding:4px 13px;font-size:12.5px;color:var(--ink-2);
+  }
+  .meta span b{color:var(--accent);font-weight:600;}
+
+  /* ===== 导航栏：两个视图的切换入口，页面滚动时吸附于顶部 ===== */
   .navwrap{
     position:sticky;top:0;z-index:20;
-    background:rgba(247,245,240,.92);
+    background:rgba(247,246,242,.93);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  .nav{
-    max-width:940px;margin:0 auto;padding:10px 20px;
-    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
-  }
+  .nav{max-width:900px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:6px;}
   .tab{
     appearance:none;border:1px solid transparent;background:transparent;
-    font-family:inherit;font-size:14px;color:var(--ink-2);
-    padding:7px 14px;border-radius:999px;cursor:pointer;
-    transition:.18s;white-space:nowrap;
+    font-family:inherit;font-size:14.5px;color:var(--ink-2);
+    padding:8px 16px;border-radius:999px;cursor:pointer;transition:.18s;
   }
-  .tab:hover{background:rgba(47,93,98,.08);color:var(--accent);}
-  .tab.on{
-    background:var(--accent);color:#fff;border-color:var(--accent);
-    box-shadow:0 2px 8px rgba(47,93,98,.25);
-  }
-  .tab .n{font-size:11px;opacity:.75;margin-left:5px;}
-  .spacer{flex:1;}
-  .quizbtn{
-    appearance:none;font-family:inherit;font-size:13px;cursor:pointer;
-    border:1px dashed var(--accent);color:var(--accent);background:rgba(255,255,255,.7);
-    padding:7px 13px;border-radius:8px;transition:.18s;
-  }
-  .quizbtn:hover{background:var(--accent);color:#fff;}
-  .quizbtn::before{content:"◉ ";}
-  body.quiz .quizbtn{background:var(--gold);border-color:var(--gold);color:#fff;}
-  body.quiz .quizbtn::before{content:"◌ ";}
+  .tab:hover{background:rgba(44,74,110,.08);color:var(--accent);}
+  .tab.on{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 2px 8px rgba(44,74,110,.24);}
 
-  /* ===== 主体内容区：课时视图与题目卡片 ===== */
-  main{max-width:940px;margin:0 auto;padding:26px 24px 70px;}
-  .lesson{display:none;}
-  .lesson.on{display:block;animation:fade .28s ease;}
+  main{max-width:900px;margin:0 auto;padding:26px 26px 40px;}
+  .view{display:none;}
+  .view.on{display:block;animation:fade .26s ease;}
   @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
 
-  .lesson-head{margin:6px 0 22px;padding-left:16px;border-left:4px solid var(--accent);}
-  .lesson-head h2{
+  .sec-head{margin:4px 0 18px;}
+  .sec-head h2{
     font-family:"Noto Serif SC","Songti SC",serif;
-    font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:.02em;
+    font-size:21px;font-weight:700;margin:0 0 4px;letter-spacing:.02em;
   }
-  .lesson-head p{margin:0;font-size:13.5px;color:var(--ink-3);}
+  .sec-head p{margin:0;font-size:13.5px;color:var(--ink-3);}
 
-  .q{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:20px 22px 18px;
-    margin:0 0 16px;
-    box-shadow:0 1px 2px rgba(29,35,48,.04),0 8px 24px -18px rgba(29,35,48,.25);
-    transition:.2s;
+  /* ===== 作业清单：可逐项勾选的作业条目 ===== */
+  .tasks{display:flex;flex-direction:column;gap:10px;}
+  .task{
+    position:relative;display:flex;align-items:center;gap:14px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;cursor:pointer;
+    transition:border-color .18s,box-shadow .18s,transform .18s;
   }
-  .q:hover{box-shadow:0 2px 4px rgba(29,35,48,.05),0 14px 28px -18px rgba(29,35,48,.3);}
-  .q-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-  .no{
-    flex:none;width:30px;height:30px;border-radius:50%;
-    background:var(--accent);color:#fff;
-    display:inline-flex;align-items:center;justify-content:center;
-    font-size:13px;font-weight:600;letter-spacing:0;
+  .task:hover{border-color:var(--c);box-shadow:0 6px 20px -16px rgba(26,34,48,.55);}
+  .task input{position:absolute;opacity:0;width:0;height:0;}
+  .box{
+    flex:none;width:22px;height:22px;border-radius:7px;
+    border:1.5px solid #ccd3e0;background:#fff;
+    display:grid;place-items:center;transition:.18s;
   }
-  .type{
-    font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);
-    padding:2px 8px;border-radius:4px;letter-spacing:.05em;
+  .box::after{
+    content:"";width:6px;height:11px;margin-top:-2px;
+    border-right:2px solid #fff;border-bottom:2px solid #fff;
+    transform:rotate(40deg) scale(.4);opacity:0;transition:.18s;
   }
-  .stem{margin:0 0 12px;font-size:15.8px;line-height:1.85;}
-  .stem .opts{margin-top:8px;color:var(--ink-2);font-size:15px;line-height:2;}
-  .stem .opts span{display:inline-block;min-width:32%;}
+  .task input:checked + .box{background:var(--c);border-color:var(--c);}
+  .task input:checked + .box::after{opacity:1;transform:rotate(40deg) scale(1);}
+  .task input:focus-visible + .box{outline:2px solid var(--accent);outline-offset:2px;}
+  .subj{
+    flex:none;font-size:12.5px;font-weight:600;letter-spacing:.04em;
+    color:var(--c);background:var(--cl);
+    border-radius:6px;padding:2px 9px;
+  }
+  .desc{font-size:15.5px;color:var(--ink);line-height:1.6;}
+  .tag{
+    margin-left:auto;flex:none;font-size:12px;letter-spacing:.02em;
+    color:var(--ink-3);border:1px solid var(--line);
+    padding:2px 10px;border-radius:999px;background:#fcfbf8;
+  }
+  .task.done{background:#fbfdfb;border-color:var(--ok-line);}
+  .task.done .desc{color:var(--ink-3);text-decoration:line-through;text-decoration-color:#b9c6bd;}
+  .task.done .subj{opacity:.55;}
+  .task.done .tag{color:var(--ok);border-color:var(--ok-line);background:var(--ok-soft);}
 
-  .ans{
-    display:flex;align-items:flex-start;gap:10px;
-    background:var(--ans-bg);border-left:3px solid var(--ans-fg);
-    border-radius:0 8px 8px 0;padding:8px 14px;margin:0 0 12px;
-    font-size:15px;color:var(--ans-fg);
+  .tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;}
+  .reset{
+    appearance:none;font-family:inherit;font-size:13px;cursor:pointer;
+    color:var(--ink-2);background:#fff;border:1px solid var(--line);
+    padding:7px 14px;border-radius:8px;transition:.18s;
   }
-  .ans .k{
-    flex:none;font-size:11.5px;letter-spacing:.14em;opacity:.85;
-    padding-top:2px;font-weight:600;
-  }
-  .ans .v{font-weight:600;}
-  .ans .v .sub{font-weight:400;color:var(--ink-2);}
+  .reset:hover{color:var(--accent);border-color:var(--accent);}
+  .tools .note-s{font-size:12.5px;color:var(--ink-3);}
 
-  .sol{
-    border-left:2px solid var(--accent-2);
-    padding:2px 0 2px 16px;
-    color:var(--ink-2);font-size:15px;
+  /* ===== 作业答案：学科切换按钮与各学科答案面板 ===== */
+  .subjbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
+  .sbtn{
+    appearance:none;font-family:inherit;cursor:pointer;
+    font-size:13.5px;color:var(--ink-2);background:#fff;
+    border:1px solid var(--line);border-radius:999px;
+    padding:6px 15px;transition:.18s;display:inline-flex;align-items:center;gap:7px;
   }
-  .sol p{margin:0 0 8px;}
-  .sol p:last-child{margin-bottom:0;}
-  .sol .lead{
-    display:inline-block;font-size:11.5px;letter-spacing:.16em;
-    color:var(--accent);font-weight:700;margin-bottom:2px;
-  }
-  .note{
-    margin-top:10px;background:var(--warn-bg);color:var(--warn-fg);
-    border-radius:8px;padding:8px 12px;font-size:13.5px;
-  }
-  .note b{font-weight:600;}
-  body.quiz .ans,body.quiz .sol,body.quiz .note{display:none;}
-  body.quiz .q{padding-bottom:20px;}
-  body.quiz .stem::after{
-    content:"（自测模式：点击顶部按钮显示答案）";
-    display:block;margin-top:10px;font-size:12px;color:var(--ink-3);letter-spacing:.03em;
-  }
+  .sbtn::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);}
+  .sbtn:hover{border-color:var(--c);color:var(--c);}
+  .sbtn.on{background:var(--c);border-color:var(--c);color:#fff;}
+  .sbtn.on::before{background:rgba(255,255,255,.85);}
 
-  /* ===== 数学符号排版：分式、根式与方程组的专用样式 ===== */
-  .m{
-    font-family:"Times New Roman","Noto Serif SC",serif;
-    font-style:normal;white-space:nowrap;
-  }
-  .m.v{font-style:italic;letter-spacing:.02em;} /* 变量字母采用斜体，以符合数学字母的排版惯例 */
-  sup{font-size:.72em;line-height:0;position:relative;top:-.42em;}
-  .rad{border-top:1px solid currentColor;padding:0 2px;}
-  .f{
-    display:inline-flex;flex-direction:column;vertical-align:-.5em;
-    text-align:center;font-size:.8em;line-height:1.15;margin:0 .12em;
-  }
-  .f i{font-style:normal;padding:0 4px;}
-  .f b{font-weight:400;border-top:1px solid currentColor;padding:0 4px;}
-  .sys{
-    display:inline-grid;grid-template-columns:auto auto;
-    align-items:center;column-gap:.4em;vertical-align:middle;
-    margin:0 .1em;
-  }
-  .sys .br{
-    grid-row:1 / span 2;font-family:"Noto Serif SC",serif;
-    font-size:2.9em;line-height:.82;color:var(--ink);
-    transform:scaleX(.78);transform-origin:left center;
-  }
-  .sys span.r{grid-column:2;display:block;}
-  .sys span.r:first-of-type{margin-bottom:2px;}
+  .apanel{display:none;}
+  .apanel.on{display:block;animation:fade .24s ease;}
 
-  /* ===== 英语答案区：选项标签、词汇填空与书面表达范文的样式 ===== */
-  .subkey{margin:0 0 14px;}
-  .subkey:last-child{margin-bottom:0;}
-  .subkey .lbl{
-    display:block;font-size:11.5px;letter-spacing:.14em;
-    color:var(--accent);font-weight:700;margin-bottom:8px;
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 22px;margin:0 0 16px;
+    box-shadow:0 1px 2px rgba(26,34,48,.04),0 12px 28px -24px rgba(26,34,48,.35);
   }
-  .chips{display:flex;flex-wrap:wrap;gap:8px;}
-  .chip{
-    display:inline-flex;align-items:center;gap:8px;
-    background:#fbfaf6;border:1px solid var(--line);border-radius:8px;
-    padding:4px 11px 4px 7px;
+  .card h3{
+    font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;
+    margin:0 0 12px;letter-spacing:.02em;
+    display:flex;align-items:center;gap:9px;
   }
-  .chip .qn{
-    flex:none;min-width:1.5em;text-align:right;
-    font-size:11px;color:var(--ink-3);
-  }
-  .chip b{
-    font-family:"Times New Roman","Noto Serif SC",serif;
-    font-size:16px;line-height:1.4;color:var(--ans-fg);letter-spacing:.06em;
-  }
-  .fills{
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
-    gap:8px 22px;margin:0;
-  }
-  .fill{display:flex;align-items:baseline;gap:9px;font-size:15px;line-height:1.7;}
-  .fill .qn{flex:none;min-width:1.6em;font-size:11.5px;color:var(--ink-3);}
-  .fill .wd{
-    color:var(--ans-fg);font-weight:600;letter-spacing:.02em;
-    font-family:"Times New Roman","Noto Sans SC",serif;
-  }
-  .tipbar{
-    margin-top:12px;background:var(--warn-bg);color:var(--warn-fg);
-    border-radius:8px;padding:7px 12px;font-size:13px;line-height:1.75;
-  }
-  .wr{
-    border-left:2px solid var(--accent-2);
-    padding:2px 0 2px 16px;
-    font-family:"Times New Roman","Georgia",serif;
-    font-size:16px;line-height:1.95;color:var(--ink);
-  }
-  .wr p{margin:0 0 16px;}
-  .wr p:last-child{margin-bottom:0;}
-  .wr .tip{
-    display:block;margin-top:6px;
-    font-family:"Noto Sans SC",sans-serif;font-size:12.5px;line-height:1.75;
-    color:var(--warn-fg);background:var(--warn-bg);
-    border-radius:6px;padding:5px 10px;letter-spacing:.01em;
-  }
-  .keyhide{display:none;}
-  body.quiz .keywrap{display:none;}
-  body.quiz .keyhide{
-    display:block;margin:0;padding:16px 18px;
-    background:var(--warn-bg);color:var(--warn-fg);
-    border-radius:12px;font-size:14px;line-height:1.8;
+  .card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--accent));flex:none;}
+  .card h3 em{
+    font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.1em;
+    color:var(--ink-3);margin-left:auto;
   }
 
-  /* ===== 页脚信息 ===== */
+  /* ===== 生物思维导图：导图主干、分支与流程的表达 ===== */
+  .mm-root{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,#3f8a5a,#2f6d4a);color:#fff;
+    font-family:"Noto Serif SC",serif;font-size:18px;font-weight:700;letter-spacing:.08em;
+    padding:10px 22px;border-radius:12px;margin-bottom:22px;
+    box-shadow:0 8px 20px -14px rgba(47,109,74,.9);
+  }
+  .mm-root span{font-size:11px;font-weight:400;letter-spacing:.14em;opacity:.85;}
+  .branches{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:12px;
+  }
+  .branch{
+    position:relative;background:#fbfdfb;border:1px solid #dce8df;
+    border-left:3px solid #4b8f66;border-radius:0 12px 12px 0;
+    padding:14px 16px 13px;
+  }
+  .branch h4{
+    margin:0 0 9px;font-size:14.5px;font-weight:700;color:#2c5f42;
+    letter-spacing:.02em;display:flex;align-items:baseline;gap:8px;
+  }
+  .branch h4 i{
+    font-style:normal;font-family:"Times New Roman",serif;
+    font-size:12px;color:#7da38c;letter-spacing:.06em;
+  }
+  .branch ul{margin:0;padding-left:16px;list-style:none;}
+  .branch li{
+    position:relative;font-size:14.2px;line-height:1.78;color:var(--ink-2);
+    margin-bottom:6px;
+  }
+  .branch li:last-child{margin-bottom:0;}
+  .branch li::before{
+    content:"";position:absolute;left:-13px;top:.68em;
+    width:5px;height:1px;background:#b9cdc0;
+  }
+  .branch li b{color:#2f5f45;font-weight:600;}
+  .branch li ul{margin:5px 0 0;padding-left:14px;}
+  .branch li li{font-size:13.6px;color:var(--ink-3);}
+  .branch li li::before{background:#cfdcd3;}
+  .flow{
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    font-size:14px;color:var(--ink-2);margin:0;
+  }
+  .flow span{
+    background:#eef4f0;border:1px solid #d9e5dd;border-radius:8px;
+    padding:5px 11px;color:#2f5f45;font-weight:500;
+  }
+  .flow i{font-style:normal;color:#a9bcb0;font-size:13px;}
+
+  /* ===== 易错点提示：需要重点核对的内容 ===== */
+  .warn{
+    background:#fdf1ee;border:1px solid #f2d9d2;border-radius:12px;
+    padding:13px 16px;margin:0;
+  }
+  .warn h4{margin:0 0 8px;font-size:14px;color:#a2503f;font-weight:700;letter-spacing:.02em;}
+  .warn ul{margin:0;padding-left:17px;}
+  .warn li{font-size:14px;color:#7c4a3f;line-height:1.8;margin-bottom:5px;}
+  .warn li:last-child{margin-bottom:0;}
+
+  /* ===== 答案正文：分节标题、客观题答案标签与主观题题干列表 ===== */
+  .ans-h{
+    font-size:14.5px;font-weight:700;color:var(--ink);
+    margin:20px 0 10px;letter-spacing:.02em;
+    display:flex;align-items:baseline;gap:8px;
+  }
+  .ans-h:first-child{margin-top:0;}
+  .ans-h span{
+    font-size:12px;font-weight:500;color:var(--ink-3);letter-spacing:.06em;
+  }
+  .ans-grid{
+    display:flex;flex-wrap:wrap;gap:7px;
+    margin:0 0 2px;padding:0;list-style:none;
+  }
+  .ans-grid li{
+    display:inline-flex;align-items:center;gap:7px;
+    background:#f8f8f5;border:1px solid var(--line);border-radius:8px;
+    padding:4px 11px;font-size:13.8px;color:var(--ink-2);
+  }
+  .ans-grid li b{
+    font-family:"Times New Roman",serif;font-size:12.5px;font-weight:700;
+    color:var(--c,var(--accent));
+  }
+  .ans-list{margin:0;padding:0;list-style:none;counter-reset:none;}
+  .ans-list li{
+    position:relative;padding-left:34px;margin:0 0 9px;
+    font-size:14.6px;color:var(--ink-2);line-height:1.8;
+  }
+  .ans-list li:last-child{margin-bottom:0;}
+  .ans-list li b{
+    position:absolute;left:0;top:0;
+    font-family:"Times New Roman",serif;font-size:13px;font-weight:700;
+    color:var(--c,var(--accent));
+  }
+  .ans-note{
+    margin:10px 0 0;font-size:14.2px;color:var(--ink-2);line-height:1.85;
+  }
+  .ans-note b{color:var(--ink);font-weight:600;}
+
+  /* ===== 答案填写区：可自动保存的文本输入框与保存提示 ===== */
+  textarea{
+    width:100%;min-height:118px;resize:vertical;
+    font-family:inherit;font-size:14.5px;line-height:1.85;color:var(--ink);
+    background:#fdfdfb;border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;outline:none;transition:border-color .18s,box-shadow .18s;
+  }
+  textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(44,74,110,.09);background:#fff;}
+  textarea::placeholder{color:#aeb5c2;}
+  textarea.ans-area{min-height:260px;}
+  .saved{
+    margin:8px 0 0;font-size:12px;color:var(--ok);
+    opacity:0;transition:opacity .3s;
+  }
+
+  /* ===== 页脚：页面说明与打印提示 ===== */
   footer{
-    max-width:940px;margin:0 auto;padding:0 24px 60px;
+    max-width:900px;margin:0 auto;padding:20px 26px 64px;
+    border-top:1px solid var(--line);
     color:var(--ink-3);font-size:13px;line-height:1.9;
-    border-top:1px solid var(--line);padding-top:22px;
   }
   footer b{color:var(--ink-2);font-weight:600;}
 
-  /* ===== 打印样式：输出纸稿时展开全部内容，并隐藏导航与交互按钮 ===== */
+  /* ===== 打印样式：隐藏导航与交互按钮，按纸面版式展开当前内容 ===== */
   @media print{
     body{background:#fff;font-size:11.5pt;}
-    .navwrap,.quizbtn,.hero .stats{display:none;}
-    .hero{padding:0 0 12px;}
+    .navwrap,.tools,.subjbar,.saved,.panel-progress .bar{display:none;}
+    .hero{padding:0 0 10px;}
     main{padding:0;max-width:none;}
-    .lesson{display:block!important;}
-    .q{break-inside:avoid;box-shadow:none;border-color:#ccc;}
-    body.quiz .ans,body.quiz .sol{display:block;}
-    body.quiz .keywrap{display:block;}
-    body.quiz .keyhide{display:none;}
+    .task,.card,.branch{break-inside:avoid;box-shadow:none;}
+    textarea{min-height:80px;}
   }
   @media (max-width:640px){
-    .hero{padding:34px 18px 18px;}
-    main{padding:18px 14px 50px;}
-    .q{padding:16px 15px;}
-    .stem{font-size:15px;}
-    .stem .opts span{min-width:48%;}
-    .tab{padding:6px 10px;font-size:13px;}
-    .fills{grid-template-columns:1fr 1fr;gap:6px 14px;}
-    .fill{font-size:14.5px;}
-    .chip{padding:3px 9px 3px 5px;}
-    .wr{font-size:15.5px;line-height:1.9;}
+    .hero{padding:36px 18px 18px;}
+    main{padding:20px 16px 34px;}
+    .task{padding:12px 13px;gap:11px;}
+    .desc{font-size:14.8px;}
+    .tag{display:none;}
+    .card{padding:16px 16px;border-radius:14px;}
+    .card h3{font-size:16px;}
+    .tab{padding:7px 13px;font-size:14px;}
+    .mm-root{font-size:16px;padding:9px 18px;}
   }
 </style>
 </head>
 <body>
 
-<!-- ===== 页面顶部：标题、副标题与概览标签 ===== -->
+<!-- ===== 顶部区域：周次、日期范围、完成进度与基本信息 ===== -->
 <header class="hero">
-  <div class="kicker">第15周周末作业答案</div>
-  <h1>作业答案，应有尽有
-    <small>周末作业答案逐题给出答案与详细解析</small>
+  <div class="kicker">第 15 周 · 12.12 – 12.13</div>
+  <h1>本周作业清单与答案
+    <small>八科作业逐项列出，各科答案分栏存放</small>
   </h1>
-  <div class="stats">
-    <span class="stat">各科作业，清单列出 <b>作业清单</b></span>
-    <span class="stat">答案解析，应有尽有 <b>答案解析</b></span>
-    <span class="stat">英语作业，答案齐全 <b>Unit 5</b></span>
-    <span class="stat">细心制作，耗时30min <b>匠心打造</b></span>
+
+  <div class="panel-progress">
+    <div class="pg-top">
+      <span class="t">完成进度</span>
+      <span class="num" id="pgCount">0 / 8</span>
+      <span class="pct" id="pgPct">0%</span>
+    </div>
+    <div class="bar"><i id="pgBar"></i></div>
+    <p class="pg-hint" id="pgHint">本周共 8 项作业，逐项勾选即可记录进度。</p>
+  </div>
+
+  <div class="meta">
+    <span>截止时间 <b>周日 12.13</b></span>
+    <span>科目 <b>8 科</b></span>
+    <span>答案 <b>按学科分栏</b></span>
   </div>
 </header>
 
-<!-- ===== 视图切换导航栏 ===== -->
+<!-- ===== 视图切换导航：作业清单与作业答案 ===== -->
 <div class="navwrap">
   <nav class="nav">
-    <button class="tab on" data-go="l1">一次函数复习<span class="n">13</span></button>
-    <button class="tab" data-go="l2">二元一次方程组解法（一）<span class="n">9</span></button>
-    <button class="tab" data-go="l3">二元一次方程组解法（二）<span class="n">9</span></button>
-    <button class="tab" data-go="l4">英语答案<span class="n">Unit 5</span></button>
-    <span class="spacer"></span>
-    <button class="quizbtn" id="quizBtn">自测模式</button>
+    <button class="tab on" data-view="v1" aria-controls="v1">作业清单</button>
+    <button class="tab" data-view="v2" aria-controls="v2">作业答案</button>
   </nav>
 </div>
 
 <main>
 
-<!-- ================= 视图一：第 10 课时《一次函数》单元复习 ================= -->
-<section class="lesson on" id="l1">
-  <div class="lesson-head">
-    <h2>第 10 课时　《一次函数》单元复习</h2>
-    <p>重点：解析式的确定、图象与性质、与方程和不等式的联系、面积与动点问题。</p>
+<!-- ================= 视图一：第 15 周作业清单 ================= -->
+<section class="view on" id="v1">
+  <div class="sec-head">
+    <h2>第 15 周作业清单</h2>
+    <p>点击条目即可勾选完成，勾选状态保存在本机浏览器中。</p>
   </div>
 
-  <article class="q">
-    <div class="q-head"><span class="no">1</span><span class="type">选择</span></div>
-    <div class="stem">函数 <span class="m">y&nbsp;=&nbsp;√<span class="rad">x−2</span>&nbsp;+&nbsp;(x−2)<sup>0</sup></span> 的自变量 <i>x</i> 的取值范围是（　　）
-      <div class="opts">
-        <span>A．x &gt; 2</span><span>B．x &lt; 2</span>
-        <span>C．x ≠ 2</span><span>D．x ≥ 2</span>
-      </div>
-    </div>
-    <div class="ans"><span class="k">答 案</span><span class="v">A</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>两个条件必须同时成立：根式有意义要求 <span class="m">x−2 ≥ 0</span>，即 <span class="m">x ≥ 2</span>；零次幂的底数不能为 0，要求 <span class="m">x−2 ≠ 0</span>，即 <span class="m">x ≠ 2</span>。</p>
-      <p>取交集得 <span class="m">x &gt; 2</span>。此处最典型的错解是只考虑"根号下非负"而选 D——当 <span class="m">x = 2</span> 时，<span class="m">(x−2)<sup>0</sup> = 0<sup>0</sup></span> 没有意义，所以端点 2 必须挖掉。</p>
-    </div>
-  </article>
+  <div class="tasks">
+    <label class="task" style="--c:#b5483c;--cl:#f9e9e6">
+      <input type="checkbox" data-id="yuwen">
+      <span class="box"></span>
+      <span class="subj">语文</span>
+      <span class="desc">完成一张试卷</span>
+      <span class="tag">未完成</span>
+    </label>
 
-  <article class="q">
-    <div class="q-head"><span class="no">2</span><span class="type">选择</span></div>
-    <div class="stem">（2025 陕西模拟）在如图所示的计算程序中，<i>y</i> 与 <i>x</i> 之间的函数关系式所对应的图象是（　　）
-      <div class="opts">
-        <span>A．上升，过 (−2.5, 0) 与 (0, 5)</span>
-        <span>B．下降，过 (0, 5) 与 (2.5, 0)</span>
-        <span>C．上升，过 (0, −2.5) 与 (5, 0)</span>
-        <span>D．下降，过 (0, 2.5) 与 (5, 0)</span>
-      </div>
-    </div>
-    <div class="ans"><span class="k">答 案</span><span class="v">B</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>程序框图依次为：输入 <i>x</i> → <span class="m">×2</span> → 取相反数 → <span class="m">+5</span> → 输出 <i>y</i>。逐步代入得 <span class="m">x → 2x → −2x → −2x+5</span>，所以 <span class="m">y = −2x + 5</span>。</p>
-      <p>其中 <span class="m">k = −2 &lt; 0</span>，图象自左向右下降；<span class="m">b = 5</span>，与 <i>y</i> 轴交于 <span class="m">(0, 5)</span>；令 <span class="m">y = 0</span> 得 <span class="m">x = 2.5</span>，与 <i>x</i> 轴交于 <span class="m">(2.5, 0)</span>。四条直线中只有 B 同时满足"下降"和这两个截距。</p>
-    </div>
-  </article>
+    <label class="task" style="--c:#2f6db5;--cl:#e8f0fa">
+      <input type="checkbox" data-id="shuxue">
+      <span class="box"></span>
+      <span class="subj">数学</span>
+      <span class="desc">完成一份试卷</span>
+      <span class="tag">未完成</span>
+    </label>
 
-  <article class="q">
-    <div class="q-head"><span class="no">3</span><span class="type">选择</span></div>
-    <div class="stem">已知点 <span class="m">A(√2, m)</span>、<span class="m">B(<span class="f"><i>3</i><b>2</b></span>, n)</span> 在一次函数 <span class="m">y = 2x + 1</span> 的图象上，则 <i>m</i> 与 <i>n</i> 的大小关系是（　　）
-      <div class="opts">
-        <span>A．m &gt; n</span><span>B．m = n</span>
-        <span>C．m &lt; n</span><span>D．无法确定</span>
-      </div>
-    </div>
-    <div class="ans"><span class="k">答 案</span><span class="v">C</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br><span class="m">k = 2 &gt; 0</span>，函数值随自变量的增大而增大，因此只需比较两点的横坐标。</p>
-      <p><span class="m">√2 ≈ 1.414 &lt; 1.5 = <span class="f"><i>3</i><b>2</b></span></span>，横坐标小者对应的函数值也小，故 <span class="m">m &lt; n</span>。若坚持代入验证：<span class="m">m = 2√2 + 1 ≈ 3.83</span>，<span class="m">n = 4</span>，结论一致，但用单调性判断更快、更不易算错。</p>
-    </div>
-  </article>
+    <label class="task" style="--c:#6b4fa8;--cl:#efeaf8">
+      <input type="checkbox" data-id="yingyu">
+      <span class="box"></span>
+      <span class="subj">英语</span>
+      <span class="desc">完成一张试卷</span>
+      <span class="tag">未完成</span>
+    </label>
 
-  <article class="q">
-    <div class="q-head"><span class="no">4</span><span class="type">选择</span></div>
-    <div class="stem">直线 <span class="m">y = ax + b (a ≠ 0)</span> 过点 <span class="m">A(0, 1)</span>、<span class="m">B(2, 0)</span>，则关于 <i>x</i> 的方程 <span class="m">ax + b = 0</span> 的解为（　　）
-      <div class="opts">
-        <span>A．x = 0</span><span>B．x = 1</span>
-        <span>C．x = 2</span><span>D．x = 3</span>
-      </div>
-    </div>
-    <div class="ans"><span class="k">答 案</span><span class="v">C（x = 2）</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>方法一（代数）：把两点坐标代入，由 <span class="m">A(0, 1)</span> 得 <span class="m">b = 1</span>；由 <span class="m">B(2, 0)</span> 得 <span class="m">2a + 1 = 0</span>，<span class="m">a = −<span class="f"><i>1</i><b>2</b></span></span>。于是 <span class="m">−<span class="f"><i>1</i><b>2</b></span>x + 1 = 0</span>，解得 <span class="m">x = 2</span>。</p>
-      <p>方法二（图象）：方程 <span class="m">ax + b = 0</span> 的根就是图象与 <i>x</i> 轴交点的横坐标，而图象恰好经过 <span class="m">B(2, 0)</span>，故解为 <span class="m">x = 2</span>。</p>
-      <div class="note"><b>标注提示：</b>课件上这一题的红色答案位置有偏移，按已知条件计算应为 C（x = 2），不是 x = 0。</div>
-    </div>
-  </article>
+    <label class="task" style="--c:#3f8a5a;--cl:#e9f4ed">
+      <input type="checkbox" data-id="shengwu">
+      <span class="box"></span>
+      <span class="subj">生物</span>
+      <span class="desc">完成《植物》思维导图</span>
+      <span class="tag">未完成</span>
+    </label>
 
-  <article class="q">
-    <div class="q-head"><span class="no">5</span><span class="type">选择</span></div>
-    <div class="stem">（2026 湖北模拟）甲、乙两位同学练习长跑，路程 <i>s</i>(m) 与时间 <i>t</i>(min) 的图象如图。下列说法正确的是（　　）
-      <div class="opts">
-        <span>A．两人练习的路程为 750 m</span>
-        <span>B．甲在乙之前到达终点</span>
-        <span>C．前 2.5 min，甲比乙每分钟快 50 m</span>
-        <span>D．2.5 min 后，乙跑在甲的前面</span>
-      </div>
-    </div>
-    <div class="ans"><span class="k">答 案</span><span class="v">C</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>乙的图象是从原点出发的直线，终点 <span class="m">(4, 1000)</span>，速度为 <span class="m">1000 ÷ 4 = 250 m/min</span>；甲在前 2.5 min 内跑到 750 m，速度为 <span class="m">750 ÷ 2.5 = 300 m/min</span>。</p>
-      <p>A 错：总路程是 1000 m，750 m 只是甲 2.5 min 时的位置；B 错：两条线在 <span class="m">t = 4</span> 处汇合，两人同时到达；C 对：<span class="m">300 − 250 = 50</span>；D 错：2.5 min 时甲领先 125 m，此后甲速度降为约 167 m/min，乙以 250 m/min 追赶，两人在 4 min 时恰好相遇，相遇之前甲始终在乙前面。</p>
-    </div>
-  </article>
+    <label class="task" style="--c:#a8742c;--cl:#f8efe1">
+      <input type="checkbox" data-id="daofa">
+      <span class="box"></span>
+      <span class="subj">道法</span>
+      <span class="desc">完成练习册第九课</span>
+      <span class="tag">未完成</span>
+    </label>
 
-  <article class="q">
-    <div class="q-head"><span class="no">6</span><span class="type">填空</span></div>
-    <div class="stem">如图，一次函数 <span class="m">y = kx + b</span> 的图象与正比例函数 <span class="m">y = 2x</span> 的图象互相平行，且经过点 <span class="m">A(1, −2)</span>，则 <span class="m">y = kx + b</span> 的函数表达式为 ________．</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">y = 2x − 4</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>两直线平行，斜率相等，所以 <span class="m">k = 2</span>，可设 <span class="m">y = 2x + b</span>。</p>
-      <p>把 <span class="m">A(1, −2)</span> 代入：<span class="m">−2 = 2 × 1 + b</span>，得 <span class="m">b = −4</span>，故表达式为 <span class="m">y = 2x − 4</span>。检验：该直线与 <i>x</i> 轴交于 <span class="m">(2, 0)</span>，与图中位置吻合。</p>
-    </div>
-  </article>
+    <label class="task" style="--c:#21618c;--cl:#e6eef4">
+      <input type="checkbox" data-id="wuli">
+      <span class="box"></span>
+      <span class="subj">物理</span>
+      <span class="desc">无</span>
+      <span class="tag">未完成</span>
+    </label>
 
-  <article class="q">
-    <div class="q-head"><span class="no">7</span><span class="type">解答</span></div>
-    <div class="stem">一次函数 <span class="m">y = kx + 4</span> 的图象经过点 <span class="m">(−3, −2)</span>。<br>（1）求这个函数的表达式；<br>（2）判断点 <span class="m">(−5, 3)</span> 是否在此函数的图象上。</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">（1）y = 2x + 4　（2）不在</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>（1）把 <span class="m">(−3, −2)</span> 代入：<span class="m">−3k + 4 = −2</span>，移项得 <span class="m">−3k = −6</span>，所以 <span class="m">k = 2</span>，表达式为 <span class="m">y = 2x + 4</span>。</p>
-      <p>（2）把 <span class="m">x = −5</span> 代入表达式：<span class="m">y = 2 × (−5) + 4 = −6</span>。因为 <span class="m">−6 ≠ 3</span>，所以点 <span class="m">(−5, 3)</span> 不在图象上。</p>
-      <p>判断点是否在图象上，只需"代横坐标算纵坐标"，与已知值比较即可，不必画图。</p>
-    </div>
-  </article>
+    <label class="task" style="--c:#7d5a50;--cl:#f4ede9">
+      <input type="checkbox" data-id="lishi">
+      <span class="box"></span>
+      <span class="subj">历史</span>
+      <span class="desc">无</span>
+      <span class="tag">未完成</span>
+    </label>
 
-  <article class="q">
-    <div class="q-head"><span class="no">8</span><span class="type">解答</span></div>
-    <div class="stem">如图，点 <span class="m">A(−3, 4)</span> 在 <span class="m">y = −3x − 5</span> 的图象上，图象与 <i>y</i> 轴交于 <i>B</i>。<br>（1）求直线 <i>OA</i> 的函数表达式；<br>（2）求 <span class="m">S<sub>△AOB</sub></span>。</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">（1）y = −<span class="f"><i>4</i><b>3</b></span>x　（2）7.5</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>（1）直线 <i>OA</i> 过原点，是正比例函数，设 <span class="m">y = kx</span>。代入 <span class="m">A(−3, 4)</span>：<span class="m">−3k = 4</span>，<span class="m">k = −<span class="f"><i>4</i><b>3</b></span></span>，故 <span class="m">y = −<span class="f"><i>4</i><b>3</b></span>x</span>。</p>
-      <p>（2）令 <span class="m">x = 0</span> 得 <span class="m">y = −5</span>，即 <span class="m">B(0, −5)</span>，所以 <span class="m">OB = 5</span>。以 <i>OB</i> 为底，高是点 <i>A</i> 到 <i>y</i> 轴的距离 <span class="m">|−3| = 3</span>。</p>
-      <p><span class="m">S<sub>△AOB</sub> = <span class="f"><i>1</i><b>2</b></span> × 5 × 3 = 7.5</span>。这里容易把"到 <i>y</i> 轴的距离"误写成 4（用错了坐标分量）。</p>
-    </div>
-  </article>
+    <label class="task" style="--c:#2f8089;--cl:#e5f2f3">
+      <input type="checkbox" data-id="dili">
+      <span class="box"></span>
+      <span class="subj">地理</span>
+      <span class="desc">完成练习册 50–65 页</span>
+      <span class="tag">未完成</span>
+    </label>
+  </div>
 
-  <article class="q">
-    <div class="q-head"><span class="no">9</span><span class="type">开放题</span></div>
-    <div class="stem">甲、乙、丙三人观察同一个一次函数的图象：甲说"图象经过点 (0, 1)"；乙说"<i>y</i> 随 <i>x</i> 的增大而减小"；丙说"图象不经过第三象限"。写出一个满足上述性质的一次函数表达式：________．</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">y = −x + 1<span class="sub">（答案不唯一，如 y = −2x + 1、y = −<span class="f"><i>1</i><b>2</b></span>x + 1）</span></span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>"过 <span class="m">(0, 1)</span>"说明 <span class="m">b = 1</span>；"<i>y</i> 随 <i>x</i> 增大而减小"说明 <span class="m">k &lt; 0</span>。</p>
-      <p>当 <span class="m">k &lt; 0</span> 且 <span class="m">b &gt; 0</span> 时，直线经过第一、二、四象限，自然不经过第三象限；若 <span class="m">b &lt; 0</span> 则会穿过第三象限。本题 <span class="m">b = 1 &gt; 0</span> 已满足丙的条件，故只要取任意负数 <i>k</i> 即可，如 <span class="m">y = −x + 1</span>。开放题的评分点是"三条性质都对"，而不是答案唯一。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">10</span><span class="type">应用</span></div>
-    <div class="stem">（跨学科融合）Ⅰ号无人机从海拔 10 m 处出发，以 10 m/min 匀速上升；Ⅱ号从海拔 30 m 处同时出发，以 <i>a</i> m/min 匀速上升。经过 5 min 两机位于同一高度 <i>b</i>(m)，两机都上升了 15 min。<br>（1）求 <i>b</i> 的值及Ⅱ号的高度 <i>y</i>(m) 与时间 <i>x</i>(min) 的表达式；<br>（2）无人机上升多少时间，Ⅰ号比Ⅱ号高 28 m？</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">（1）b = 60，y = 6x + 30（0 ≤ x ≤ 15）　（2）12 min</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>（1）Ⅰ号的高度为 <span class="m">y = 10x + 10</span>，当 <span class="m">x = 5</span> 时 <span class="m">y = 60</span>，故 <span class="m">b = 60</span>，同时得Ⅱ号速度 <span class="m">a = (60 − 30) ÷ 5 = 6</span>。</p>
-      <p>设Ⅱ号的表达式为 <span class="m">y = kx + t</span>，代入 <span class="m">(0, 30)</span>、<span class="m">(5, 60)</span>：<span class="m">t = 30</span>，<span class="m">5k + 30 = 60</span>，<span class="m">k = 6</span>，所以 <span class="m">y = 6x + 30</span>。因为只上升 15 min，必须写上定义域 <span class="m">0 ≤ x ≤ 15</span>。</p>
-      <p>（2）列方程 <span class="m">(10x + 10) − (6x + 30) = 28</span>，即 <span class="m">4x − 20 = 28</span>，<span class="m">x = 12</span>。由于 <span class="m">12 &lt; 15</span>，符合上升时段，故上升 12 min 时Ⅰ号比Ⅱ号高 28 m。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">11</span><span class="type">解答</span></div>
-    <div class="stem">一次函数 <span class="m">y = kx + b</span> 的图象过 <span class="m">A(−2, 5)</span>，与 <i>x</i> 轴交于 <i>C</i>、与 <i>y</i> 轴交于 <i>P</i>；直线 <span class="m">y = −<span class="f"><i>1</i><b>2</b></span>x + 3</span> 与 <i>x</i> 轴交于 <i>B</i>、与 <i>y</i> 轴交于 <i>Q</i>，且 <i>Q</i> 与 <i>P</i> 关于 <i>x</i> 轴对称。<br>（1）求这个一次函数的表达式；<br>（2）求 <span class="m">S<sub>△ABP</sub></span>。</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">（1）y = −4x − 3　（2）27</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>（1）令 <span class="m">x = 0</span>，由 <span class="m">y = −<span class="f"><i>1</i><b>2</b></span>x + 3</span> 得 <span class="m">Q(0, 3)</span>。关于 <i>x</i> 轴对称的两点横坐标相同、纵坐标互为相反数，故 <span class="m">P(0, −3)</span>，于是 <span class="m">b = −3</span>。再代入 <span class="m">A(−2, 5)</span>：<span class="m">5 = −2k − 3</span>，<span class="m">k = −4</span>，表达式为 <span class="m">y = −4x − 3</span>。</p>
-      <p>（2）求两个 <i>x</i> 轴交点：由 <span class="m">−<span class="f"><i>1</i><b>2</b></span>x + 3 = 0</span> 得 <span class="m">B(6, 0)</span>；由 <span class="m">−4x − 3 = 0</span> 得 <span class="m">C(−<span class="f"><i>3</i><b>4</b></span>, 0)</span>。所以 <span class="m">BC = 6 + <span class="f"><i>3</i><b>4</b></span> = <span class="f"><i>27</i><b>4</b></span></span>。</p>
-      <p><i>A</i>、<i>P</i> 分居 <i>x</i> 轴两侧，两三角形以 <i>BC</i> 为共同底边，高分别为 5 与 3，故 <span class="m">S<sub>△ABP</sub> = S<sub>△ABC</sub> + S<sub>△PBC</sub> = <span class="f"><i>1</i><b>2</b></span> × <span class="f"><i>27</i><b>4</b></span> × (5 + 3) = 27</span>。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">12</span><span class="type">解答</span></div>
-    <div class="stem">直线 <span class="m">y = −<span class="f"><i>3</i><b>2</b></span>x + 6</span> 与 <i>x</i> 轴交于 <i>B</i>、与 <i>y</i> 轴交于 <i>A</i>，<i>P</i> 为线段 <i>AB</i> 的中点，<i>Q</i> 是线段 <i>OA</i> 上一动点（不与 <i>O</i>、<i>A</i> 重合）。<br>（1）直接写出 <i>A</i>、<i>B</i>、<i>P</i> 的坐标；<br>（2）连接 <i>PQ</i>，在第一象限内将 <span class="m">△OPQ</span> 沿 <i>PQ</i> 翻折得 <span class="m">△EPQ</span>，<i>O</i> 的对应点为 <i>E</i>。若 <span class="m">∠OQE = 90°</span>，求线段 <i>AQ</i> 的长。</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">（1）A(0, 6)、B(4, 0)、P(2, 3)　（2）AQ = 1</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>（1）令 <span class="m">x = 0</span> 得 <span class="m">A(0, 6)</span>；令 <span class="m">y = 0</span> 得 <span class="m">x = 4</span>，即 <span class="m">B(4, 0)</span>；由中点公式得 <span class="m">P(2, 3)</span>。</p>
-      <p>（2）翻折不改变图形大小，<i>PQ</i> 是 <span class="m">∠OQE</span> 的对称轴，因此 <span class="m">OQ = QE</span>，且 <span class="m">∠OQP = <span class="f"><i>1</i><b>2</b></span>∠OQE = 45°</span>。</p>
-      <p>过 <i>P</i> 作 <span class="m">PF ⊥ OA</span> 于 <i>F</i>，则 <span class="m">F(0, 3)</span>，<span class="m">PF = 2</span>（<i>P</i> 到 <i>y</i> 轴的距离），且 <i>PF</i> ∥ <i>x</i> 轴。在 <span class="m">Rt△PQF</span> 中 <span class="m">∠PQF = 45°</span>，故 <span class="m">QF = PF = 2</span>。</p>
-      <p>于是 <span class="m">OQ = OF + FQ = 3 + 2 = 5</span>，<span class="m">AQ = OA − OQ = 6 − 5 = 1</span>。关键是把"45°"转化为"等腰直角三角形"，从而把长度条件变成可算的线段。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">13</span><span class="type">解答</span></div>
-    <div class="stem">（运算能力、应用意识）一次函数 <span class="m">y = kx + b (k ≠ 0)</span> 的图象经过 <span class="m">A(1, 0)</span> 和 <span class="m">B(0, 2)</span>。<br>（1）当 <span class="m">−2 &lt; x ≤ 3</span> 时，求 <i>y</i> 的取值范围；<br>（2）点 <span class="m">P(m, n)</span> 在图象上，且 <span class="m">m − n = 4</span>，求 <i>P</i> 的坐标；<br>（3）在（2）的条件下，点 <i>C</i> 在 <i>y</i> 轴上且 <span class="m">PB = 2PC</span>，求 <i>C</i> 的坐标。</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">（1）−4 ≤ y &lt; 6　（2）P(2, −2)　（3）C(0, −1) 或 C(0, −3)</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>（1）代入两点：<span class="m">k + b = 0</span>，<span class="m">b = 2</span>，得 <span class="m">k = −2</span>，所以 <span class="m">y = −2x + 2</span>，<i>y</i> 随 <i>x</i> 的增大而减小。</p>
-      <p><span class="m">x = −2</span> 时 <span class="m">y = 6</span>；<span class="m">x = 3</span> 时 <span class="m">y = −4</span>。因为 <span class="m">x = −2</span> 取不到、<span class="m">x = 3</span> 取得到，不等式方向反转后得 <span class="m">−4 ≤ y &lt; 6</span>——端点开闭要跟着 <i>x</i> 一起翻转，这是本题最易失分处。</p>
-      <p>（2）<i>P</i> 在图象上，故 <span class="m">n = −2m + 2</span>。代入 <span class="m">m − n = 4</span>：<span class="m">m − (−2m + 2) = 4</span>，<span class="m">3m = 6</span>，<span class="m">m = 2</span>，<span class="m">n = −2</span>，即 <span class="m">P(2, −2)</span>。</p>
-      <p>（3）<span class="m">PB = √(2² + 4²) = 2√5</span>，由 <span class="m">PB = 2PC</span> 得 <span class="m">PC = √5</span>。作 <span class="m">PM ⊥ y</span> 轴于 <span class="m">M(0, −2)</span>，<span class="m">PM = 2</span>，于是 <span class="m">CM = √(PC² − PM²) = 1</span>。</p>
-      <p>以 <span class="m">M(0, −2)</span> 为基准，向上、向下各取 1 个单位，得 <span class="m">C(0, −1)</span> 或 <span class="m">C(0, −3)</span>。两解都要写，漏解是常见错误。</p>
-    </div>
-  </article>
+  <div class="tools">
+    <button class="reset" id="resetBtn">清除全部勾选</button>
+    <span class="note-s">进度只保存在本机，更换设备或清除浏览器数据后会重置。</span>
+  </div>
 </section>
 
-<!-- ================= 视图二：第 2 课时　二元一次方程组的解法（一） ================= -->
-<section class="lesson" id="l2">
-  <div class="lesson-head">
-    <h2>第 2 课时　二元一次方程组的解法（一）</h2>
-    <p>核心方法：代入消元——把一个未知数用另一个表示，代入后化二元为一元。</p>
+<!-- ================= 视图二：第 15 周作业答案 ================= -->
+<section class="view" id="v2">
+  <div class="sec-head">
+    <h2>第 15 周作业答案</h2>
+    <p>按学科切换查看，各科答案独立存放。</p>
   </div>
 
-  <article class="q">
-    <div class="q-head"><span class="no">1</span><span class="type">选择</span></div>
-    <div class="stem">解方程组 <span class="sys"><span class="br">{</span><span class="r">2x + y = 10　①</span><span class="r">x = 2y　　　②</span></span> 时，可将②代入①消去 <i>x</i> 从而求解，这种解法体现的数学思想是（　　）
-      <div class="opts">
-        <span>A．分类讨论思想</span><span>B．转化思想</span>
-        <span>C．数形结合思想</span><span>D．公理化思想</span>
-      </div>
-    </div>
-    <div class="ans"><span class="k">答 案</span><span class="v">B</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>代入的实质是把"两个未知数的方程组"转化为"一个未知数的方程"，即把未知、复杂的问题化为已知、简单的问题，这是转化（化归）思想。</p>
-      <p>分类讨论是"按不同情况分别处理"，数形结合是"图象与式子互译"，公理化是"由公理推结论"，三者与本题的消元动作都不对应。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">2</span><span class="type">选择</span></div>
-    <div class="stem">方程组 <span class="sys"><span class="br">{</span><span class="r">x + y = 6</span><span class="r">x = 2y</span></span> 的解是（　　）
-      <div class="opts">
-        <span>A．(5, 1)</span><span>B．(4, 2)</span>
-        <span>C．(−5, −1)</span><span>D．(−4, −2)</span>
-      </div>
-    </div>
-    <div class="ans"><span class="k">答 案</span><span class="v">B（x = 4，y = 2）</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>把 <span class="m">x = 2y</span> 代入第一式：<span class="m">2y + y = 6</span>，<span class="m">3y = 6</span>，<span class="m">y = 2</span>，回代得 <span class="m">x = 4</span>。</p>
-      <p>代回原方程组检验：<span class="m">4 + 2 = 6</span> ✓，<span class="m">4 = 2 × 2</span> ✓。选 A 的同学通常只验了第一式，忽略了 <span class="m">x = 2y</span>。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">3</span><span class="type">填空</span></div>
-    <div class="stem">二元一次方程组 <span class="sys"><span class="br">{</span><span class="r">y = x − 4</span><span class="r">x + y = 6</span></span> 的解是 ________．</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">x = 5，y = 1</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>第一式已用 <i>x</i> 表示 <i>y</i>，直接代入第二式：<span class="m">x + (x − 4) = 6</span>，<span class="m">2x = 10</span>，<span class="m">x = 5</span>；回代得 <span class="m">y = 5 − 4 = 1</span>。</p>
-      <p>结论 <span class="m">x = 5，y = 1</span>，检验 <span class="m">5 + 1 = 6</span> ✓。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">4</span><span class="type">填空</span></div>
-    <div class="stem">二元一次方程组 <span class="sys"><span class="br">{</span><span class="r">2x + y = 4</span><span class="r">x − y = −1</span></span> 的解是 ________．</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">x = 1，y = 2</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>由第二式得 <span class="m">y = x + 1</span>，代入第一式：<span class="m">2x + (x + 1) = 4</span>，<span class="m">3x = 3</span>，<span class="m">x = 1</span>，于是 <span class="m">y = 2</span>。</p>
-      <p>检验：<span class="m">2 × 1 + 2 = 4</span> ✓，<span class="m">1 − 2 = −1</span> ✓。（也可两式直接相加得 <span class="m">3x = 3</span>，更快，但本课时练的是代入法。）</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">5</span><span class="type">解答</span></div>
-    <div class="stem">用代入消元法解方程组 <span class="sys"><span class="br">{</span><span class="r">s + 4t = 6　①</span><span class="r">3s − 2t = 11　②</span></span></div>
-    <div class="ans"><span class="k">答 案</span><span class="v">s = 4，t = <span class="f"><i>1</i><b>2</b></span></span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>观察系数：①中 <i>s</i> 的系数为 1，最易表示。由①得 <span class="m">s = 6 − 4t</span>，代入②：</p>
-      <p><span class="m">3(6 − 4t) − 2t = 11</span>，<span class="m">18 − 12t − 2t = 11</span>，<span class="m">−14t = −7</span>，<span class="m">t = <span class="f"><i>1</i><b>2</b></span></span>。</p>
-      <p>回代①：<span class="m">s = 6 − 4 × <span class="f"><i>1</i><b>2</b></span> = 4</span>。检验②：<span class="m">3 × 4 − 2 × <span class="f"><i>1</i><b>2</b></span> = 11</span> ✓。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">6</span><span class="type">解答</span></div>
-    <div class="stem">用代入消元法解方程组 <span class="sys"><span class="br">{</span><span class="r">2a + 3b = 7　①</span><span class="r">3a + b = 7　②</span></span></div>
-    <div class="ans"><span class="k">答 案</span><span class="v">a = 2，b = 1</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>②中 <i>b</i> 的系数为 1，由②得 <span class="m">b = 7 − 3a</span> ③，代入①：</p>
-      <p><span class="m">2a + 3(7 − 3a) = 7</span>，<span class="m">2a + 21 − 9a = 7</span>，<span class="m">−7a = −14</span>，<span class="m">a = 2</span>；代入③得 <span class="m">b = 7 − 6 = 1</span>。</p>
-      <p>所以 <span class="m">a = 2，b = 1</span>。这类题的关键是先看"谁的系数是 1"，选它变形可以避免分数。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">7</span><span class="type">解答</span></div>
-    <div class="stem">已知关于 <i>x</i>、<i>y</i> 的方程组 <span class="sys"><span class="br">{</span><span class="r">mx + ny = 7</span><span class="r">2mx − 3ny = 4</span></span> 的解为 <span class="sys"><span class="br">{</span><span class="r">x = 1</span><span class="r">y = 2</span></span>，求 <i>m</i> + <i>n</i> 的值。</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">6</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>把解代入原方程组，得 <span class="m">m + 2n = 7</span>、<span class="m">2m − 6n = 4</span>（约去 2 得 <span class="m">m − 3n = 2</span>）。</p>
-      <p>由第一式 <span class="m">m = 7 − 2n</span>，代入第二式：<span class="m">7 − 2n − 3n = 2</span>，<span class="m">−5n = −5</span>，<span class="m">n = 1</span>，<span class="m">m = 5</span>。</p>
-      <p>所以 <span class="m">m + n = 6</span>。注意这里 <i>m</i>、<i>n</i> 是"待定的系数"，要当成未知数来解，而不是当成已知字母。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">8</span><span class="type">应用</span></div>
-    <div class="stem">甲、乙合作加工三条腿和四条腿两种凳子。甲说"我做了 40 条凳子腿"，乙说"我做了 12 个凳子面"。求三条腿凳子和四条腿凳子各有多少个。</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">三条腿 8 个，四条腿 4 个</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>设三条腿凳子 <i>x</i> 个、四条腿凳子 <i>y</i> 个。每个凳子一个面，所以凳子总数就是面数：<span class="m">x + y = 12</span>；腿数：<span class="m">3x + 4y = 40</span>。</p>
-      <p>由第一式得 <span class="m">x = 12 − y</span>，代入：<span class="m">3(12 − y) + 4y = 40</span>，<span class="m">36 + y = 40</span>，<span class="m">y = 4</span>，<span class="m">x = 8</span>。</p>
-      <p>检验：<span class="m">8 + 4 = 12</span> 个面，<span class="m">3 × 8 + 4 × 4 = 40</span> 条腿，与两人所说一致。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">9</span><span class="type">新定义</span></div>
-    <div class="stem">（抽象能力、代数推理）（2026 绍兴期中）定义新运算：对任意实数 <i>x</i>、<i>y</i>，都有 <span class="m">x ⊗ y = mx + ny</span>。若 <span class="m">1 ⊗ 1 = 4</span>，<span class="m">1 ⊗ 2 = 3</span>，求 <span class="m">2 ⊗ 1</span> 的值。</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">9</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>按定义"前者乘 <i>m</i>、后者乘 <i>n</i>"：<span class="m">1 ⊗ 1 = m + n = 4</span>，<span class="m">1 ⊗ 2 = m + 2n = 3</span>。</p>
-      <p>两式相减消去 <i>m</i>：<span class="m">n = −1</span>，代回得 <span class="m">m = 5</span>。</p>
-      <p>所以 <span class="m">2 ⊗ 1 = 2m + n = 10 − 1 = 9</span>。注意 <span class="m">2 ⊗ 1</span> 中 <span class="m">x = 2、y = 1</span>，不要按"第二个数大"想当然写成 <span class="m">m + 2n</span>。</p>
-    </div>
-  </article>
-</section>
-
-<!-- ================= 视图三：第 3 课时　二元一次方程组的解法（二） ================= -->
-<section class="lesson" id="l3">
-  <div class="lesson-head">
-    <h2>第 3 课时　二元一次方程组的解法（二）</h2>
-    <p>核心方法：加减消元——把同一未知数的系数化成相同或相反，再相减或相加。</p>
+  <div class="subjbar">
+    <button class="sbtn on" data-panel="p-sw" style="--c:#3f8a5a">生物</button>
+    <button class="sbtn" data-panel="p-yw" style="--c:#b5483c">语文</button>
+    <button class="sbtn" data-panel="p-sx" style="--c:#2f6db5">数学</button>
+    <button class="sbtn" data-panel="p-yy" style="--c:#6b4fa8">英语</button>
+    <button class="sbtn" data-panel="p-dl" style="--c:#2f8089">地理</button>
+    <button class="sbtn" data-panel="p-wl" style="--c:#21618c">物理</button>
+    <button class="sbtn" data-panel="p-ls" style="--c:#7d5a50">历史</button>
+    <button class="sbtn" data-panel="p-df" style="--c:#a8742c">道法</button>
   </div>
 
-  <article class="q">
-    <div class="q-head"><span class="no">1</span><span class="type">选择</span></div>
-    <div class="stem">已知方程组 <span class="sys"><span class="br">{</span><span class="r">2x + 4y = 5　①</span><span class="r">x + 4y = 7　②</span></span>，由① − ② 得到（　　）
-      <div class="opts">
-        <span>A．3x = 2</span><span>B．3x = −2</span>
-        <span>C．x = 2</span><span>D．x = −2</span>
+  <!-- ===== 生物答案：《植物》思维导图 ===== -->
+  <div class="apanel on" id="p-sw">
+    <div class="card" style="--c:#3f8a5a">
+      <h3><span class="dot"></span>《植物》思维导图<em>可直接照此绘制</em></h3>
+      <div class="mm-root">植物<span>PLANTS</span></div>
+
+      <div class="branches">
+        <div class="branch">
+          <h4>一、植物的主要类群<i>01</i></h4>
+          <ul>
+            <li><b>藻类植物</b>：无根、茎、叶的分化，多生活在水中，如衣藻、水绵、海带</li>
+            <li><b>苔藓植物</b>：有茎和叶，只有假根，体内无输导组织，可作空气污染指示植物，如葫芦藓</li>
+            <li><b>蕨类植物</b>：有根、茎、叶，有输导组织和机械组织，靠孢子繁殖，如蕨、贯众、满江红</li>
+            <li><b>种子植物</b>：能产生种子
+              <ul>
+                <li>裸子植物：种子裸露，无果皮包被，如松、杉、柏、银杏</li>
+                <li>被子植物：种子外有果皮包被，有花和果实，种类最多、分布最广</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="branch">
+          <h4>二、植物体的结构层次<i>02</i></h4>
+          <p class="flow">
+            <span>细胞</span><i>→</i><span>组织</span><i>→</i><span>器官</span><i>→</i><span>植物体</span>
+          </p>
+          <ul>
+            <li><b>组织</b>：保护组织、营养组织、输导组织、机械组织、分生组织</li>
+            <li><b>营养器官</b>：根、茎、叶，负责吸收、运输和制造有机物</li>
+            <li><b>生殖器官</b>：花、果实、种子，与繁殖后代有关</li>
+            <li>植物体没有“系统”这一层次，这是与动物体的主要区别</li>
+          </ul>
+        </div>
+
+        <div class="branch">
+          <h4>三、被子植物的一生<i>03</i></h4>
+          <ul>
+            <li><b>种子萌发</b>：需要一定的水分、充足的空气和适宜的温度，与光照无关</li>
+            <li><b>植株生长</b>：根尖的分生区细胞分裂、伸长区细胞伸长；芽发育成枝条</li>
+            <li><b>开花结果</b>：传粉 → 受精 → 子房发育成果实、胚珠发育成种子</li>
+            <li>缺少含氮、磷、钾的无机盐时，植株会出现相应的生长不良</li>
+          </ul>
+        </div>
+
+        <div class="branch">
+          <h4>四、三大生理作用<i>04</i></h4>
+          <ul>
+            <li><b>光合作用</b>：在叶绿体中进行，原料是二氧化碳和水，产物是有机物和氧气，把光能转变成化学能</li>
+            <li><b>呼吸作用</b>：在线粒体中进行，分解有机物、释放能量，所有活细胞昼夜都在进行</li>
+            <li><b>蒸腾作用</b>：水分以水蒸气的形式从气孔散失，促进水分吸收与运输，降低叶片温度</li>
+            <li>三者关系：光合作用制造并储存有机物，呼吸作用分解有机物供能，蒸腾作用为水分运输提供动力</li>
+          </ul>
+        </div>
+
+        <div class="branch">
+          <h4>五、植物在生物圈中的作用<i>05</i></h4>
+          <ul>
+            <li><b>生产者</b>：通过光合作用制造有机物，为其他生物提供食物和能量</li>
+            <li><b>维持碳氧平衡</b>：吸收二氧化碳、释放氧气</li>
+            <li><b>参与水循环</b>：蒸腾作用提高大气湿度、增加降水</li>
+            <li><b>保持水土</b>：根系固着土壤，枝叶减缓雨水冲刷</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <div class="ans"><span class="k">答 案</span><span class="v">D</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br><i>y</i> 的系数相同（都是 4），相减即可消去 <i>y</i>：</p>
-      <p><span class="m">(2x − x) + (4y − 4y) = 5 − 7</span>，即 <span class="m">x = −2</span>。</p>
-      <p>选 A 的同学是把 <i>x</i> 的系数 2 与 1 相加了（那是相加而非相减）；相减时左边是 <span class="m">2x − x = x</span>，不会再出现 3<i>x</i>。</p>
-    </div>
-  </article>
 
-  <article class="q">
-    <div class="q-head"><span class="no">2</span><span class="type">选择</span></div>
-    <div class="stem">用加减消元法解方程组 <span class="sys"><span class="br">{</span><span class="r">2a + 2b = 3　①</span><span class="r">3a + b = 4　　②</span></span>，最简单的方法是（　　）
-      <div class="opts">
-        <span>A．① × 3 − ② × 2</span><span>B．① × 3 + ② × 2</span>
-        <span>C．① + ② × 2</span><span>D．① − ② × 2</span>
+    <div class="card">
+      <h3><span class="dot" style="background:#a2503f"></span>思维导图易错点</h3>
+      <div class="warn">
+        <h4>绘制与作答时重点核对</h4>
+        <ul>
+          <li>苔藓植物只有<b>假根</b>，没有真正的根，体内也没有输导组织，不要与蕨类混为一谈。</li>
+          <li>蕨类植物靠<b>孢子</b>繁殖，不属于种子植物；“松果”不是果实，裸子植物没有果实。</li>
+          <li>光合作用只在<b>有叶绿体的细胞</b>且<b>有光</b>时进行；呼吸作用所有活细胞昼夜进行。</li>
+          <li>植物体的结构层次中没有<b>系统</b>，写成“细胞→组织→器官→系统→植物体”即失分。</li>
+          <li>种子萌发不需要光照，但必须有水分、空气和适宜温度，三者缺一不可。</li>
+        </ul>
       </div>
     </div>
-    <div class="ans"><span class="k">答 案</span><span class="v">D</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br><i>b</i> 的系数是 2 与 1，只要把②乘 2 就能凑成 2，再用①减去它：</p>
-      <p>② × 2 得 <span class="m">6a + 2b = 8</span>，① − ② × 2 得 <span class="m">(2a − 6a) = 3 − 8</span>，即 <span class="m">−4a = −5</span>，一步消元成功。</p>
-      <p>A、B 都是把 <i>a</i> 的系数凑成 6（消 <i>a</i>），系数放大了更多、计算更繁；C 会把 <i>b</i> 变成 4<i>b</i>，与 2<i>b</i> 无法相消。判断"最简单"的标准就是：系数倍数小、符号便于直接加减。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">3</span><span class="type">选择</span></div>
-    <div class="stem">方程组 <span class="sys"><span class="br">{</span><span class="r">2x − y = −2</span><span class="r">x + y = 5</span></span> 的解为（　　）
-      <div class="opts">
-        <span>A．(−1, 6)</span><span>B．(1, 4)</span>
-        <span>C．(<span class="f"><i>7</i><b>3</b></span>, <span class="f"><i>8</i><b>3</b></span>)</span><span>D．(3, 2)</span>
-      </div>
-    </div>
-    <div class="ans"><span class="k">答 案</span><span class="v">B（x = 1，y = 4）</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br><i>y</i> 的系数是 −1 与 1，互为相反数，两式相加即可消去 <i>y</i>：</p>
-      <p><span class="m">3x = 3</span>，<span class="m">x = 1</span>；代回 <span class="m">1 + y = 5</span>，<span class="m">y = 4</span>。</p>
-      <p>检验第一式：<span class="m">2 × 1 − 4 = −2</span> ✓。A 满足第二式但不满第一式，是典型干扰项。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">4</span><span class="type">选择</span></div>
-    <div class="stem">在解方程组 <span class="sys"><span class="br">{</span><span class="r">x − 2y = 2　①</span><span class="r">4x − 2y = 5　②</span></span> 时，下列方法中无法消元的是（　　）
-      <div class="opts">
-        <span>A．① − ②</span><span>B．由①得 x = 2 + 2y 代入②</span>
-        <span>C．① × 4 + ②</span><span>D．由②得 2y = 4x − 5 代入①</span>
-      </div>
-    </div>
-    <div class="ans"><span class="k">答 案</span><span class="v">C</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>A：<i>y</i> 的系数同为 −2，相减得 <span class="m">−3x = −3</span>，消去了 <i>y</i>。</p>
-      <p>B、D 都是把某个未知数用另一个表示后代入，属于代入消元，必然能化成一元方程。</p>
-      <p>C：<span class="m">4(x − 2y) + (4x − 2y) = 4x − 8y + 4x − 2y = 8x − 10y = 13</span>，两个未知数都还在，无法消元。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">5</span><span class="type">解答</span></div>
-    <div class="stem">用加减消元法解方程组 <span class="sys"><span class="br">{</span><span class="r">x + y = 12　①</span><span class="r">2x + y = −3　②</span></span></div>
-    <div class="ans"><span class="k">答 案</span><span class="v">x = −15，y = 27</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br><i>y</i> 的系数相同，① − ②：</p>
-      <p><span class="m">(x − 2x) + (y − y) = 12 − (−3)</span>，即 <span class="m">−x = 15</span>，<span class="m">x = −15</span>。</p>
-      <p>代回①：<span class="m">−15 + y = 12</span>，<span class="m">y = 27</span>。检验②：<span class="m">2 × (−15) + 27 = −3</span> ✓。减法时注意"减负数得加"，<span class="m">12 − (−3) = 15</span>。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">6</span><span class="type">解答</span></div>
-    <div class="stem">用加减消元法解方程组 <span class="sys"><span class="br">{</span><span class="r">2x + 3y = 1</span><span class="r"><span class="f"><i>y−1</i><b>4</b></span> = <span class="f"><i>x−2</i><b>3</b></span></span></span></div>
-    <div class="ans"><span class="k">答 案</span><span class="v">x = 1，y = −<span class="f"><i>1</i><b>3</b></span></span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>第二式含分母，先两边同乘 12 去分母：<span class="m">3(y − 1) = 4(x − 2)</span>，整理得 <span class="m">4x − 3y = 5</span>。</p>
-      <p>现在方程组为 <span class="m">2x + 3y = 1</span> 与 <span class="m">4x − 3y = 5</span>，<i>y</i> 的系数互为相反数，两式相加：<span class="m">6x = 6</span>，<span class="m">x = 1</span>。</p>
-      <p>代回第一式：<span class="m">2 + 3y = 1</span>，<span class="m">3y = −1</span>，<span class="m">y = −<span class="f"><i>1</i><b>3</b></span></span>。含分母的方程必须先化成整式标准形式，再考虑加减。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">7</span><span class="type">解答</span></div>
-    <div class="stem">已知 <span class="sys"><span class="br">{</span><span class="r">x = 2</span><span class="r">y = 3</span></span> 是关于 <i>x</i>、<i>y</i> 的方程组 <span class="sys"><span class="br">{</span><span class="r">ax + by = 4</span><span class="r">ax − by = −2</span></span> 的解，求 <i>a</i> + <i>b</i> 的值。</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">a + b = <span class="f"><i>3</i><b>2</b></span></span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>代入解：<span class="m">2a + 3b = 4</span>，<span class="m">2a − 3b = −2</span>。</p>
-      <p>两式相加消 <i>b</i>：<span class="m">4a = 2</span>，<span class="m">a = <span class="f"><i>1</i><b>2</b></span></span>；代回第一式：<span class="m">1 + 3b = 4</span>，<span class="m">b = 1</span>。</p>
-      <p>所以 <span class="m">a + b = <span class="f"><i>1</i><b>2</b></span> + 1 = <span class="f"><i>3</i><b>2</b></span></span>。本题把 <i>a</i>、<i>b</i> 当未知数，两式中 <i>a</i> 的系数相同、<i>b</i> 的系数相反，正是为加减法设计的。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">8</span><span class="type">应用</span></div>
-    <div class="stem">某校组织学生乘车参观：1 辆小客车和 2 辆大客车每次可运 115 人；3 辆小客车和 1 辆大客车每次可运 120 人（都坐满）。每次每辆小客车、大客车各能运多少人？</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">小客车 25 人，大客车 45 人</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>设每辆小客车运 <i>x</i> 人、大客车运 <i>y</i> 人，得 <span class="m">x + 2y = 115</span>、<span class="m">3x + y = 120</span>。</p>
-      <p>把第二式乘 2：<span class="m">6x + 2y = 240</span>，减去第一式：<span class="m">5x = 125</span>，<span class="m">x = 25</span>；代回第一式：<span class="m">25 + 2y = 115</span>，<span class="m">y = 45</span>。</p>
-      <p>检验：<span class="m">3 × 25 + 45 = 120</span> ✓。选择"乘 2 再减"是为了让 <i>y</i> 的系数都变成 2，一次消去 <i>y</i>。</p>
-    </div>
-  </article>
-
-  <article class="q">
-    <div class="q-head"><span class="no">9</span><span class="type">综合</span></div>
-    <div class="stem">（思维能力）（2026 阳江期中）已知关于 <i>x</i>、<i>y</i> 的方程组 <span class="sys"><span class="br">{</span><span class="r">x + 2y = 5</span><span class="r">x − 2y + mx + 9 = 0</span></span><br>（1）写出方程 <span class="m">x + 2y = 5</span> 的所有正整数解；<br>（2）若方程组的解满足 <span class="m">x + y = 0</span>，求 <i>m</i> 的值；<br>（3）无论实数 <i>m</i> 取何值，方程 <span class="m">x − 2y + mx + 9 = 0</span> 总有一个公共解，求出这个公共解。</div>
-    <div class="ans"><span class="k">答 案</span><span class="v">（1）(1, 2)、(3, 1)　（2）m = −<span class="f"><i>6</i><b>5</b></span>　（3）(0, <span class="f"><i>9</i><b>2</b></span>)</span></div>
-    <div class="sol">
-      <p><span class="lead">解 析</span><br>（1）由 <span class="m">x = 5 − 2y</span>，要求 <i>x</i>、<i>y</i> 都是正整数：<i>y</i> = 1 时 <i>x</i> = 3；<i>y</i> = 2 时 <i>x</i> = 1；<i>y</i> ≥ 3 时 <i>x</i> ≤ −1，不合。故正整数解为 <span class="m">(1, 2)</span> 与 <span class="m">(3, 1)</span>。</p>
-      <p>（2）联立 <span class="m">x + 2y = 5</span> 与 <span class="m">x + y = 0</span>：两式相减得 <span class="m">y = 5</span>，故 <span class="m">x = −5</span>。代入含 <i>m</i> 的方程：<span class="m">−5 − 10 − 5m + 9 = 0</span>，<span class="m">−5m = 6</span>，<span class="m">m = −<span class="f"><i>6</i><b>5</b></span></span>。</p>
-      <p>（3）把方程按 <i>m</i> 重新整理：<span class="m">(1 + m)x − 2y + 9 = 0</span>。要让它对任意 <i>m</i> 都成立，含 <i>m</i> 的项必须恒为 0，即 <span class="m">x = 0</span>；此时 <span class="m">−2y + 9 = 0</span>，<span class="m">y = <span class="f"><i>9</i><b>2</b></span></span>。</p>
-      <p>所以公共解为 <span class="m">(0, 4.5)</span>。"与 <i>m</i> 无关"的标准处理是把含参项单独提出，令其系数为 0。</p>
-    </div>
-  </article>
-</section>
-
-<!-- ================= 视图四：Unit 5 核心素养评价参考答案 ================= -->
-<section class="lesson" id="l4">
-  <div class="lesson-head">
-    <h2>Unit 5　核心素养评价　参考答案</h2>
-    <p>客观题按题号列出所选项，词汇运用与书面表达分块呈现，范文附可借鉴的句型提示。</p>
   </div>
 
-  <p class="keyhide">自测模式已开启，答案暂不显示。点击导航栏右侧的“显示答案”按钮，即可查看 Unit 5 参考答案。</p>
+  <!-- ===== 语文答案 ===== -->
+  <div class="apanel" id="p-yw">
+    <div class="card" style="--c:#b5483c">
+      <h3><span class="dot"></span>语文答案</h3>
+      <textarea class="ans-area" data-key="ans-yw" placeholder="按题号记录语文答案"></textarea>
+      <p class="saved" data-for="ans-yw">已自动保存</p>
+    </div>
+  </div>
 
-  <div class="keywrap">
+  <!-- ===== 数学答案 ===== -->
+  <div class="apanel" id="p-sx">
+    <div class="card" style="--c:#2f6db5">
+      <h3><span class="dot"></span>数学答案</h3>
+      <textarea class="ans-area" data-key="ans-sx" placeholder="按题号记录数学答案"></textarea>
+      <p class="saved" data-for="ans-sx">已自动保存</p>
+    </div>
+  </div>
 
-    <!-- 客观题：第 1—5 题 -->
-    <article class="q">
-      <div class="q-head"><span class="no">Ⅰ</span><span class="type">1—5</span></div>
-      <div class="chips">
-        <span class="chip"><span class="qn">1</span><b>B</b></span>
-        <span class="chip"><span class="qn">2</span><b>B</b></span>
-        <span class="chip"><span class="qn">3</span><b>A</b></span>
-        <span class="chip"><span class="qn">4</span><b>A</b></span>
-        <span class="chip"><span class="qn">5</span><b>A</b></span>
-      </div>
-    </article>
+  <!-- ===== 英语答案：听说应用、完形填空、阅读理解、短文填空与读写综合 ===== -->
+  <div class="apanel" id="p-yy">
+    <div class="card" style="--c:#6b4fa8">
+      <h3><span class="dot"></span>英语答案<em>选择题与填空题</em></h3>
 
-    <!-- 客观题：第 6—15 题 -->
-    <article class="q">
-      <div class="q-head"><span class="no">Ⅱ</span><span class="type">6—15</span></div>
-      <div class="chips">
-        <span class="chip"><span class="qn">6</span><b>D</b></span>
-        <span class="chip"><span class="qn">7</span><b>B</b></span>
-        <span class="chip"><span class="qn">8</span><b>C</b></span>
-        <span class="chip"><span class="qn">9</span><b>B</b></span>
-        <span class="chip"><span class="qn">10</span><b>C</b></span>
-        <span class="chip"><span class="qn">11</span><b>C</b></span>
-        <span class="chip"><span class="qn">12</span><b>B</b></span>
-        <span class="chip"><span class="qn">13</span><b>D</b></span>
-        <span class="chip"><span class="qn">14</span><b>D</b></span>
-        <span class="chip"><span class="qn">15</span><b>A</b></span>
-      </div>
-    </article>
+      <div class="ans-h">一、听说应用<span>1—15</span></div>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:10px 0 8px">A. 听对话（1—10）</div>
+      <ul class="ans-grid">
+        <li><b>1</b>C</li><li><b>2</b>B</li><li><b>3</b>B</li><li><b>4</b>B</li><li><b>5</b>C</li>
+        <li><b>6</b>C</li><li><b>7</b>B</li><li><b>8</b>A</li><li><b>9</b>C</li><li><b>10</b>A</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">B. 听短文（11—15）</div>
+      <ul class="ans-grid">
+        <li><b>11</b>A</li><li><b>12</b>C</li><li><b>13</b>B</li><li><b>14</b>C</li><li><b>15</b>C</li>
+      </ul>
 
-    <!-- 客观题：第 16—25 题，分 A、B 两组 -->
-    <article class="q">
-      <div class="q-head"><span class="no">Ⅲ</span><span class="type">16—25</span></div>
-      <div class="subkey">
-        <span class="lbl">A　16—20</span>
-        <div class="chips">
-          <span class="chip"><span class="qn">16</span><b>B</b></span>
-          <span class="chip"><span class="qn">17</span><b>B</b></span>
-          <span class="chip"><span class="qn">18</span><b>C</b></span>
-          <span class="chip"><span class="qn">19</span><b>D</b></span>
-          <span class="chip"><span class="qn">20</span><b>D</b></span>
-        </div>
-      </div>
-      <div class="subkey">
-        <span class="lbl">B　21—25</span>
-        <div class="chips">
-          <span class="chip"><span class="qn">21</span><b>C</b></span>
-          <span class="chip"><span class="qn">22</span><b>B</b></span>
-          <span class="chip"><span class="qn">23</span><b>A</b></span>
-          <span class="chip"><span class="qn">24</span><b>A</b></span>
-          <span class="chip"><span class="qn">25</span><b>D</b></span>
-        </div>
-      </div>
-    </article>
+      <div class="ans-h">二、完形填空<span>16—25</span></div>
+      <ul class="ans-grid">
+        <li><b>16</b>B</li><li><b>17</b>A</li><li><b>18</b>A</li><li><b>19</b>B</li><li><b>20</b>C</li>
+        <li><b>21</b>C</li><li><b>22</b>B</li><li><b>23</b>D</li><li><b>24</b>A</li><li><b>25</b>C</li>
+      </ul>
 
-    <!-- 客观题：第 26—30 题 -->
-    <article class="q">
-      <div class="q-head"><span class="no">Ⅳ</span><span class="type">26—30</span></div>
-      <div class="chips">
-        <span class="chip"><span class="qn">26</span><b>B</b></span>
-        <span class="chip"><span class="qn">27</span><b>C</b></span>
-        <span class="chip"><span class="qn">28</span><b>A</b></span>
-        <span class="chip"><span class="qn">29</span><b>E</b></span>
-        <span class="chip"><span class="qn">30</span><b>D</b></span>
-      </div>
-    </article>
+      <div class="ans-h">三、阅读理解<span>26—30</span></div>
+      <ul class="ans-grid">
+        <li><b>26</b>C</li><li><b>27</b>B</li><li><b>28</b>A</li><li><b>29</b>B</li><li><b>30</b>D</li>
+      </ul>
 
-    <!-- 客观题：第 31—35 题 -->
-    <article class="q">
-      <div class="q-head"><span class="no">Ⅴ</span><span class="type">31—35</span></div>
-      <div class="chips">
-        <span class="chip"><span class="qn">31</span><b>D</b></span>
-        <span class="chip"><span class="qn">32</span><b>C</b></span>
-        <span class="chip"><span class="qn">33</span><b>B</b></span>
-        <span class="chip"><span class="qn">34</span><b>F</b></span>
-        <span class="chip"><span class="qn">35</span><b>E</b></span>
-      </div>
-    </article>
+      <div class="ans-h">四、短文填空<span>31—40</span></div>
+      <ul class="ans-grid">
+        <li><b>31</b>to</li><li><b>32</b>dreams</li><li><b>33</b>reporter</li><li><b>34</b>interesting</li><li><b>35</b>seemed</li>
+        <li><b>36</b>hard</li><li><b>37</b>her</li><li><b>38</b>went</li><li><b>39</b>experience</li><li><b>40</b>How</li>
+      </ul>
+    </div>
 
-    <!-- 词汇运用：第 36—45 题 -->
-    <article class="q">
-      <div class="q-head"><span class="no">Ⅵ</span><span class="type">36—45</span></div>
-      <div class="fills">
-        <div class="fill"><span class="qn">36</span><span class="wd">myself</span></div>
-        <div class="fill"><span class="qn">37</span><span class="wd">to go</span></div>
-        <div class="fill"><span class="qn">38</span><span class="wd">bored</span></div>
-        <div class="fill"><span class="qn">39</span><span class="wd">with</span></div>
-        <div class="fill"><span class="qn">40</span><span class="wd">a</span></div>
-        <div class="fill"><span class="qn">41</span><span class="wd">to make</span></div>
-        <div class="fill"><span class="qn">42</span><span class="wd">handed</span></div>
-        <div class="fill"><span class="qn">43</span><span class="wd">but</span></div>
-        <div class="fill"><span class="qn">44</span><span class="wd">quickly</span></div>
-        <div class="fill"><span class="qn">45</span><span class="wd">the happiest</span></div>
-      </div>
-    </article>
+    <div class="card" style="--c:#6b4fa8">
+      <h3><span class="dot"></span>五、读写综合</h3>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 10px">A. 回答问题</div>
+      <ul class="ans-list">
+        <li><b>41</b>Choosing the right job.</li>
+        <li><b>42</b>Four. / 4.</li>
+        <li><b>43</b>An interest.</li>
+        <li><b>44</b>To the library.</li>
+        <li><b>45</b>Skills with people. / Skills with information. / Skills with things.（言之有理即可）</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:20px 0 10px">B. 书面表达</div>
+      <p class="ans-note"><b>46.</b> 无唯一标准答案。参考范文为《I Want to Be a Reporter》，内容要点如下：做记者是因为这份工作有趣，能够周游世界、结识很多朋友；为实现梦想，每天多读书、练习写作，并向杂志和报纸投稿；高中毕业后去北京上大学，接受更好的教育。</p>
+    </div>
+  </div>
 
-    <!-- 短语填空：第 46—50 题 -->
-    <article class="q">
-      <div class="q-head"><span class="no">Ⅶ</span><span class="type">46—50</span></div>
-      <div class="fills">
-        <div class="fill"><span class="qn">46</span><span class="wd">deal with</span></div>
-        <div class="fill"><span class="qn">47</span><span class="wd">put; back</span></div>
-        <div class="fill"><span class="qn">48</span><span class="wd">along with</span></div>
-        <div class="fill"><span class="qn">49</span><span class="wd">fill; with</span></div>
-        <div class="fill"><span class="qn">50</span><span class="wd">warm up</span></div>
-      </div>
-      <div class="tipbar">分号表示该题含两个空格，前后分别为两空所填的短语。</div>
-    </article>
+  <!-- ===== 地理答案 ===== -->
+  <div class="apanel" id="p-dl">
+    <div class="card" style="--c:#2f8089">
+      <h3><span class="dot"></span>地理答案</h3>
+      <textarea class="ans-area" data-key="ans-dl" placeholder="按页码与题号记录地理答案"></textarea>
+      <p class="saved" data-for="ans-dl">已自动保存</p>
+    </div>
+  </div>
 
-    <!-- 词汇拼写：第 51—60 题，分（A）（B）两部分 -->
-    <article class="q">
-      <div class="q-head"><span class="no">Ⅷ</span><span class="type">51—60</span></div>
-      <div class="subkey">
-        <span class="lbl">（A）　51—55</span>
-        <div class="fills">
-          <div class="fill"><span class="qn">51</span><span class="wd">mix</span></div>
-          <div class="fill"><span class="qn">52</span><span class="wd">bowl</span></div>
-          <div class="fill"><span class="qn">53</span><span class="wd">secret</span></div>
-          <div class="fill"><span class="qn">54</span><span class="wd">island</span></div>
-          <div class="fill"><span class="qn">55</span><span class="wd">mess</span></div>
-        </div>
-      </div>
-      <div class="subkey">
-        <span class="lbl">（B）　56—60</span>
-        <div class="fills">
-          <div class="fill"><span class="qn">56</span><span class="wd">boating</span></div>
-          <div class="fill"><span class="qn">57</span><span class="wd">hostess</span></div>
-          <div class="fill"><span class="qn">58</span><span class="wd">mixture</span></div>
-          <div class="fill"><span class="qn">59</span><span class="wd">sweetness</span></div>
-          <div class="fill"><span class="qn">60</span><span class="wd">instructions</span></div>
-        </div>
-      </div>
-    </article>
+  <!-- ===== 物理答案 ===== -->
+  <div class="apanel" id="p-wl">
+    <div class="card" style="--c:#21618c">
+      <h3><span class="dot"></span>物理答案</h3>
+      <textarea class="ans-area" data-key="ans-wl" placeholder="按题号记录物理答案"></textarea>
+      <p class="saved" data-for="ans-wl">已自动保存</p>
+    </div>
+  </div>
 
-    <!-- 书面表达：One possible version -->
-    <article class="q">
-      <div class="q-head"><span class="no">Ⅸ</span><span class="type">书面表达 · One possible version</span></div>
-      <div class="wr">
-        <p>Everyone has his or her favourite food. As for me, my favourite food is stir-fried potatoes.
-          <span class="tip">用 as for 引出自己最喜欢的一道菜。</span>
-        </p>
-        <p>Let me share my way to cook it with you. To begin with, prepare two or three potatoes and wash them. Then, cut them into shreds. Next, heat the pot for half a minute and pour some oil into the pot. After that, put the potatoes in and stir-fry them. At the same time, I would like to add some peppers. In fact, it's up to you whether you add peppers or not. And then add some salt to the potatoes. Finally, put the potatoes on a plate.
-          <span class="tip">表示顺序的词 to begin with、then、next、after that 与 finally 使步骤层次清晰；it's up to you whether ... 为亮点句型。</span>
-        </p>
-        <p>Now it's time to enjoy the delicious stir-fried potatoes.
-          <span class="tip">it's time to do sth 属高分表达。</span>
-        </p>
-      </div>
-    </article>
+  <!-- ===== 历史答案 ===== -->
+  <div class="apanel" id="p-ls">
+    <div class="card" style="--c:#7d5a50">
+      <h3><span class="dot"></span>历史答案</h3>
+      <textarea class="ans-area" data-key="ans-ls" placeholder="按题号记录历史答案"></textarea>
+      <p class="saved" data-for="ans-ls">已自动保存</p>
+    </div>
+  </div>
 
+  <!-- ===== 道法答案 ===== -->
+  <div class="apanel" id="p-df">
+    <div class="card" style="--c:#a8742c">
+      <h3><span class="dot"></span>道法答案</h3>
+      <textarea class="ans-area" data-key="ans-df" placeholder="按题号记录道法答案"></textarea>
+      <p class="saved" data-for="ans-df">已自动保存</p>
+    </div>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <p><b>说明：</b>本页面由李俊城制作，答案仅供参考</p>
-  <p>页面支持打印：浏览器「打印 / 另存为 PDF」时会自动展开全部解析、隐藏导航与按钮，适合直接印成练习讲义。</p>
+  <p><b>说明：</b>本页收录第 15 周（12.12–12.13）作业清单与各科答案。</p>
+  <p>页面支持打印：浏览器「打印 / 另存为 PDF」时会隐藏导航与按钮，可直接印成清单。</p>
 </footer>
 
 <script>
-  // ===== 视图切换：按页签的标识显示对应的课时内容，并同步导航栏的高亮状态 =====
-  const tabs = Array.from(document.querySelectorAll('.tab'));
-  const views = Array.from(document.querySelectorAll('.lesson'));
+  /* ===== 作业清单：勾选状态的读取、写入与本机保存 ===== */
+  const STORE_TASK = 'hw-w15-done';
+  const STORE_ANS = 'hw-w15-answers';
+  const checks = Array.from(document.querySelectorAll('.task input'));
+  const pgCount = document.getElementById('pgCount');
+  const pgPct = document.getElementById('pgPct');
+  const pgBar = document.getElementById('pgBar');
+  const pgHint = document.getElementById('pgHint');
 
-  function go(id, push){
-    views.forEach(v => v.classList.toggle('on', v.id === id));
-    tabs.forEach(t => t.classList.toggle('on', t.dataset.go === id));
-    if (push && history.replaceState) history.replaceState(null, '', '#' + id);
-    window.scrollTo({top: 0, behavior: 'instant' in window ? 'instant' : 'auto'});
+  function readTaskState(){
+    try { return JSON.parse(localStorage.getItem(STORE_TASK)) || {}; }
+    catch (e) { return {}; }
   }
 
-  tabs.forEach(t => t.addEventListener('click', () => go(t.dataset.go, true)));
+  function saveTaskState(){
+    const data = {};
+    checks.forEach(cb => { data[cb.dataset.id] = cb.checked; });
+    try { localStorage.setItem(STORE_TASK, JSON.stringify(data)); } catch (e) {}
+  }
 
-  // 页面首次载入时，依据地址栏中的锚点定位到对应的课时视图
-  const hash = (location.hash || '').replace('#', '');
-  if (hash && document.getElementById(hash)) go(hash, false);
+  /* 依据勾选状态刷新条目样式、状态标签与进度面板数值。 */
+  function renderProgress(){
+    const total = checks.length;
+    let done = 0;
 
-  // ===== 自测模式：隐藏全部答案与解析，便于先独立作答再核对 =====
-  const btn = document.getElementById('quizBtn');
-  btn.addEventListener('click', () => {
-    const on = document.body.classList.toggle('quiz');
-    btn.textContent = on ? '显示答案' : '自测模式';
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    checks.forEach(cb => {
+      const row = cb.closest('.task');
+      const tag = row.querySelector('.tag');
+      row.classList.toggle('done', cb.checked);
+      tag.textContent = cb.checked ? '已完成' : '未完成';
+      if (cb.checked) done += 1;
+    });
+
+    const pct = total ? Math.round(done / total * 100) : 0;
+    pgCount.textContent = done + ' / ' + total;
+    pgPct.textContent = pct + '%';
+    pgBar.style.width = pct + '%';
+
+    if (done === total) {
+      pgHint.textContent = '全部完成，本周作业可以交了。';
+      pgHint.classList.add('all');
+    } else {
+      pgHint.textContent = '还剩 ' + (total - done) + ' 项未完成，勾选条目即可记录进度。';
+      pgHint.classList.remove('all');
+    }
+  }
+
+  const initialState = readTaskState();
+  checks.forEach(cb => {
+    cb.checked = !!initialState[cb.dataset.id];
+    cb.addEventListener('change', () => { saveTaskState(); renderProgress(); });
+  });
+  renderProgress();
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    checks.forEach(cb => { cb.checked = false; });
+    saveTaskState();
+    renderProgress();
   });
 
-  // 键盘快捷操作：数字键 1 至 4 依次切换到对应的课时视图
-  document.addEventListener('keydown', e => {
-    if (e.target.matches('input, textarea')) return;
-    if (e.key === '1') go('l1', true);
-    if (e.key === '2') go('l2', true);
-    if (e.key === '3') go('l3', true);
-    if (e.key === '4') go('l4', true);
+  /* ===== 视图切换：在作业清单与作业答案之间切换，并同步地址栏标识 ===== */
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const views = Array.from(document.querySelectorAll('.view'));
+
+  function goView(id, remember){
+    views.forEach(v => v.classList.toggle('on', v.id === id));
+    tabs.forEach(t => {
+      const on = t.dataset.view === id;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (remember && history.replaceState) history.replaceState(null, '', '#' + id);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => goView(t.dataset.view, true)));
+
+  const hash = (location.hash || '').replace('#', '');
+  if (hash && document.getElementById(hash)) goView(hash, false);
+
+  /* ===== 学科切换：每个学科对应一个独立的答案面板 ===== */
+  const sbtns = Array.from(document.querySelectorAll('.sbtn'));
+  const apanels = Array.from(document.querySelectorAll('.apanel'));
+
+  sbtns.forEach(btn => btn.addEventListener('click', () => {
+    sbtns.forEach(b => b.classList.toggle('on', b === btn));
+    apanels.forEach(p => p.classList.toggle('on', p.id === btn.dataset.panel));
+  }));
+
+  /* ===== 答案填写：按学科分别保存输入内容，并在保存后给出提示 ===== */
+  function readAnsState(){
+    try { return JSON.parse(localStorage.getItem(STORE_ANS)) || {}; }
+    catch (e) { return {}; }
+  }
+
+  let ansState = readAnsState();
+  const areas = Array.from(document.querySelectorAll('textarea[data-key]'));
+
+  areas.forEach(area => {
+    const key = area.dataset.key;
+    if (ansState[key]) area.value = ansState[key];
+
+    let timer = null;
+    const flag = document.querySelector('.saved[data-for="' + key + '"]');
+
+    area.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        ansState[key] = area.value;
+        try { localStorage.setItem(STORE_ANS, JSON.stringify(ansState)); } catch (e) {}
+        if (flag) {
+          flag.style.opacity = '1';
+          setTimeout(() => { flag.style.opacity = '0'; }, 1400);
+        }
+      }, 350);
+    });
   });
 </script>
 </body>
