@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第15周作业清单与答案</title>
+<title>第15周作业答案（已填入版）</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
-  /* ===== 基础版式：统一定义配色变量、页面背景、全局字体与行高 ===== */
+  /* ===== 版式基础：定义配色变量、页面背景、全局字体与行高 ===== */
   :root{
     --paper:#f7f6f2;
     --card:#ffffff;
@@ -35,7 +35,7 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ===== 顶部标题区：展示周次、日期范围与页面标题 ===== */
+  /* ===== 顶部标题区：呈现周次、日期范围与页面标题 ===== */
   .hero{max-width:900px;margin:0 auto;padding:52px 26px 24px;}
   .kicker{
     display:inline-flex;align-items:center;gap:9px;
@@ -54,7 +54,7 @@
     font-size:15px;font-weight:400;color:var(--ink-3);letter-spacing:.03em;
   }
 
-  /* ===== 进度面板：呈现已完成项数、完成百分比与进度条 ===== */
+  /* ===== 进度面板：展示已完成项数、完成百分比与进度条 ===== */
   .panel-progress{
     margin-top:24px;background:var(--card);border:1px solid var(--line);
     border-radius:16px;padding:18px 20px;
@@ -82,7 +82,7 @@
   }
   .meta span b{color:var(--accent);font-weight:600;}
 
-  /* ===== 导航栏：提供两个视图的切换入口，页面滚动时吸附于顶部 ===== */
+  /* ===== 导航栏：提供视图切换入口，页面滚动时吸附于顶部 ===== */
   .navwrap{
     position:sticky;top:0;z-index:20;
     background:rgba(247,246,242,.93);
@@ -110,7 +110,7 @@
   }
   .sec-head p{margin:0;font-size:13.5px;color:var(--ink-3);}
 
-  /* ===== 作业清单：以条目形式列出作业并支持逐项勾选 ===== */
+  /* ===== 作业清单：以条目形式罗列作业，并支持逐项勾选 ===== */
   .tasks{display:flex;flex-direction:column;gap:10px;}
   .task{
     position:relative;display:flex;align-items:center;gap:14px;
@@ -190,7 +190,7 @@
     color:var(--ink-3);margin-left:auto;
   }
 
-  /* ===== 生物思维导图：表达导图的主干、分支与流程 ===== */
+  /* ===== 生物思维导图：表达导图的主干、分支与流程关系 ===== */
   .mm-root{
     display:inline-flex;align-items:center;gap:10px;
     background:linear-gradient(135deg,#3f8a5a,#2f6d4a);color:#fff;
@@ -250,7 +250,7 @@
   .warn li{font-size:14px;color:#7c4a3f;line-height:1.8;margin-bottom:5px;}
   .warn li:last-child{margin-bottom:0;}
 
-  /* ===== 答案正文：定义分节标题、客观题答案标签与主观题答案列表 ===== */
+  /* ===== 答案正文：定义分节标题、客观题标签与主观题答案列表的样式 ===== */
   .ans-h{
     font-size:14.5px;font-weight:700;color:var(--ink);
     margin:20px 0 10px;letter-spacing:.02em;
@@ -289,21 +289,13 @@
   }
   .ans-note b{color:var(--ink);font-weight:600;}
 
-  /* ===== 答案填写区：提供可自动保存的文本输入框与保存提示 ===== */
-  textarea{
-    width:100%;min-height:118px;resize:vertical;
-    font-family:inherit;font-size:14.5px;line-height:1.85;color:var(--ink);
+  /* ===== 答案正文块：以正文形式呈现答案，保留原有换行与空格 ===== */
+  .ans-text{
+    white-space:pre-wrap;font-size:14.5px;line-height:1.9;color:var(--ink-2);
     background:#fdfdfb;border:1px solid var(--line);border-radius:10px;
-    padding:12px 14px;outline:none;transition:border-color .18s,box-shadow .18s;
+    padding:14px 16px;
   }
-  textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(44,74,110,.09);background:#fff;}
-  textarea::placeholder{color:#aeb5c2;}
-  textarea.ans-area{min-height:260px;}
-  textarea.ans-area-lg{min-height:560px;}
-  .saved{
-    margin:8px 0 0;font-size:12px;color:var(--ok);
-    opacity:0;transition:opacity .3s;
-  }
+  .ans-text.empty{color:var(--ink-3);font-size:14px;}
 
   /* ===== 页脚：说明页面用途与打印方式 ===== */
   footer{
@@ -316,12 +308,12 @@
   /* ===== 打印样式：隐藏导航与交互控件，按纸面版式重新排版 ===== */
   @media print{
     body{background:#fff;font-size:11.5pt;}
-    .navwrap,.tools,.subjbar,.saved,.panel-progress .bar{display:none;}
+    .navwrap,.tools,.subjbar,.panel-progress .bar{display:none;}
     .hero{padding:0 0 10px;}
     main{padding:0;max-width:none;}
     .task,.card,.branch{break-inside:avoid;box-shadow:none;}
-    textarea{min-height:80px;}
   }
+  /* ===== 窄屏适配：压缩页面留白，并调整字号与间距 ===== */
   @media (max-width:640px){
     .hero{padding:36px 18px 18px;}
     main{padding:20px 16px 34px;}
@@ -333,13 +325,17 @@
     .tab{padding:7px 13px;font-size:14px;}
     .mm-root{font-size:16px;padding:9px 18px;}
   }
+  /* ===== 窄屏防溢出：约束元素宽度并允许长内容换行 ===== */
+  html{overflow-x:hidden;}
+  *,*::before,*::after{box-sizing:border-box;max-width:100%;}
+  .ans-text,.ans-list li,.ans-note,.desc{word-break:break-word;}
 </style>
 </head>
 <body>
 
-<!-- ===== 顶部区域：展示周次、日期范围、完成进度与基本信息 ===== -->
+<!-- ===== 顶部区域：呈现周次、日期范围、完成进度与基本信息 ===== -->
 <header class="hero">
-  <div class="kicker">第 15 周 · 12.12 – 12.13</div>
+  <div class="kicker">第 15 周 · 12.12 – 12.13 · 答案已填入版</div>
   <h1>本周作业清单与答案
     <small>八科作业逐项列出，各科答案分栏存放</small>
   </h1>
@@ -550,12 +546,12 @@
     </div>
   </div>
 
-  <!-- ===== 语文答案：预置《周末作业（十二）》答案文本，可在输入框内直接修改 ===== -->
+  <!-- ===== 语文答案：以正文形式呈现《周末作业（十二）》的答案 ===== -->
   <div class="apanel" id="p-yw">
     <div class="card" style="--c:#b5483c">
       <h3><span class="dot"></span>语文答案<em>周末作业（十二）</em></h3>
-      <!-- 输入框内的初始文本即答案正文；浏览器会原样保留其中的换行与空格，故各行均顶格书写。 -->
-      <textarea class="ans-area ans-area-lg" data-key="ans-yw" placeholder="按题号记录语文答案">一、
+      <!-- 答案正文依原稿分行排列，由样式保留其中的换行与空格。 -->
+      <div class="ans-text">一、
 1.（1）①月下飞天镜，云生结海楼　②孤山寺北贾亭西，水面初平云脚低
 （2）①无可奈何花落去，似曾相识燕归来　②攀条折其荣，将以遗所思
 （3）①素湍绿潭　②沉鳞竞跃　③无风水面琉璃滑，不觉船移
@@ -577,17 +573,49 @@
 
 三、
 1. B
-2. 首先，“满脸含笑”“端起酒杯”等神态、动作描写，刻画了徐鹏飞表面热情殷勤的伪装；接着，通过“只要许云峰伸手……到手了”的心理描写，揭露其企图制造假新闻的险恶用心。这段文字展现了徐鹏飞表面友善、内心阴险，善于利用舆论工具达到政治目的的反面人物形象。</textarea>
-      <p class="saved" data-for="ans-yw">已自动保存</p>
+2. 首先，“满脸含笑”“端起酒杯”等神态、动作描写，刻画了徐鹏飞表面热情殷勤的伪装；接着，通过“只要许云峰伸手……到手了”的心理描写，揭露其企图制造假新闻的险恶用心。这段文字展现了徐鹏飞表面友善、内心阴险，善于利用舆论工具达到政治目的的反面人物形象。</div>
     </div>
   </div>
 
-  <!-- ===== 数学答案：以输入框按题号记录答案 ===== -->
+  <!-- ===== 数学答案：按题型分栏列出《二元一次方程组》单元测试卷的答案 ===== -->
   <div class="apanel" id="p-sx">
     <div class="card" style="--c:#2f6db5">
-      <h3><span class="dot"></span>数学答案</h3>
-      <textarea class="ans-area" data-key="ans-sx" placeholder="按题号记录数学答案"></textarea>
-      <p class="saved" data-for="ans-sx">已自动保存</p>
+      <h3><span class="dot"></span>数学答案<em>第五章 二元一次方程组</em></h3>
+
+      <div class="ans-h">一、选择题<span>1—10</span></div>
+      <ul class="ans-grid">
+        <li><b>1</b>C</li><li><b>2</b>D</li><li><b>3</b>A</li><li><b>4</b>C</li><li><b>5</b>D</li>
+        <li><b>6</b>A</li><li><b>7</b>A</li><li><b>8</b>B</li><li><b>9</b>B</li><li><b>10</b>B</li>
+      </ul>
+
+      <div class="ans-h">二、填空题<span>11—15</span></div>
+      <ul class="ans-grid">
+        <li><b>11</b>−6</li><li><b>12</b>3</li><li><b>13</b>7</li><li><b>14</b>8</li><li><b>15</b>60</li>
+      </ul>
+    </div>
+
+    <div class="card" style="--c:#2f6db5">
+      <h3><span class="dot"></span>解答题</h3>
+
+      <div class="ans-h">三、解答题（一）<span>16—18</span></div>
+      <ul class="ans-list">
+        <li><b>16</b>（1）加减消元法；等式的基本性质。（2）第二步。（3）x=4，y=4。</li>
+        <li><b>17</b>《遥远的回忆》15 元/本，《红星照耀中国》12 元/本。</li>
+        <li><b>18</b>原来的两位数是 26。</li>
+      </ul>
+
+      <div class="ans-h">四、解答题（二）<span>19—21</span></div>
+      <ul class="ans-list">
+        <li><b>19</b>（1）m=15，n=20。（2）① y=x（未购买 B、C 两种蛋糕）或 y=x+3（购买了 B、C 两种蛋糕）；② y 的最小值为 63 元，最大值为 112 元。</li>
+        <li><b>20</b>（1）① n+12；② 20。（2）第二步从左堆、右堆各取 1 枚、3 枚，或各取 2 枚、1 枚。</li>
+        <li><b>21</b>（1）240 元。（2）钥匙扣 50 个，玩偶 30 个。（3）共三种方案：钥匙扣 35 个、玩偶 70 个；钥匙扣 40 个、玩偶 62 个；钥匙扣 45 个、玩偶 54 个。</li>
+      </ul>
+
+      <div class="ans-h">五、解答题（三）<span>22—23</span></div>
+      <ul class="ans-list">
+        <li><b>22</b>（1）把 4x+3y 看作 m、6x−y 看作 n，原方程组化为 m/3+n/8=8 与 m/6+n/2=11，解得 m=18，n=16，进而求得 x=3，y=2。（2）m=8，n=−1，进而求得 x=3，y=2。（3）s=10，t=−5。</li>
+        <li><b>23</b>（1）m=2。（2）k=1/4，b=−1/4。（3）点 C 的坐标为 (0, 0) 或 (−2/7, −4/7)。</li>
+      </ul>
     </div>
   </div>
 
@@ -640,39 +668,35 @@
     </div>
   </div>
 
-  <!-- ===== 地理答案：以输入框按页码与题号记录答案 ===== -->
+  <!-- ===== 地理答案：本周答案尚未整理，仅作占位说明 ===== -->
   <div class="apanel" id="p-dl">
     <div class="card" style="--c:#2f8089">
       <h3><span class="dot"></span>地理答案</h3>
-      <textarea class="ans-area" data-key="ans-dl" placeholder="按页码与题号记录地理答案"></textarea>
-      <p class="saved" data-for="ans-dl">已自动保存</p>
+      <div class="ans-text empty">地理答案待整理</div>
     </div>
   </div>
 
-  <!-- ===== 物理答案：以输入框按题号记录答案 ===== -->
+  <!-- ===== 物理答案：本周无作业，仅作占位说明 ===== -->
   <div class="apanel" id="p-wl">
     <div class="card" style="--c:#21618c">
       <h3><span class="dot"></span>物理答案</h3>
-      <textarea class="ans-area" data-key="ans-wl" placeholder="按题号记录物理答案"></textarea>
-      <p class="saved" data-for="ans-wl">已自动保存</p>
+      <div class="ans-text empty">物理本周无作业</div>
     </div>
   </div>
 
-  <!-- ===== 历史答案：以输入框按题号记录答案 ===== -->
+  <!-- ===== 历史答案：本周无作业，仅作占位说明 ===== -->
   <div class="apanel" id="p-ls">
     <div class="card" style="--c:#7d5a50">
       <h3><span class="dot"></span>历史答案</h3>
-      <textarea class="ans-area" data-key="ans-ls" placeholder="按题号记录历史答案"></textarea>
-      <p class="saved" data-for="ans-ls">已自动保存</p>
+      <div class="ans-text empty">历史本周无作业</div>
     </div>
   </div>
 
-  <!-- ===== 道法答案：以输入框按题号记录答案 ===== -->
+  <!-- ===== 道法答案：本周答案尚未整理，仅作占位说明 ===== -->
   <div class="apanel" id="p-df">
     <div class="card" style="--c:#a8742c">
       <h3><span class="dot"></span>道法答案</h3>
-      <textarea class="ans-area" data-key="ans-df" placeholder="按题号记录道法答案"></textarea>
-      <p class="saved" data-for="ans-df">已自动保存</p>
+      <div class="ans-text empty">道法答案待整理</div>
     </div>
   </div>
 </section>
@@ -685,9 +709,8 @@
 </footer>
 
 <script>
-  /* ===== 作业清单：负责勾选状态的读取、写入与本机保存 ===== */
+  /* ===== 作业清单：处理勾选状态的读取、写入与本机保存 ===== */
   const STORE_TASK = 'hw-w15-done';
-  const STORE_ANS = 'hw-w15-answers';
   const checks = Array.from(document.querySelectorAll('.task input'));
   const pgCount = document.getElementById('pgCount');
   const pgPct = document.getElementById('pgPct');
@@ -705,7 +728,7 @@
     try { localStorage.setItem(STORE_TASK, JSON.stringify(data)); } catch (e) {}
   }
 
-  /* 依据勾选状态同步条目的样式、状态标签与进度面板数值。 */
+  /* 依据勾选状态同步条目样式、状态标签与进度面板数值。 */
   function renderProgress(){
     const total = checks.length;
     let done = 0;
@@ -774,34 +797,6 @@
     apanels.forEach(p => p.classList.toggle('on', p.id === btn.dataset.panel));
   }));
 
-  /* ===== 答案填写：按学科分别保存输入内容，并在保存完成后给出提示 ===== */
-  function readAnsState(){
-    try { return JSON.parse(localStorage.getItem(STORE_ANS)) || {}; }
-    catch (e) { return {}; }
-  }
-
-  let ansState = readAnsState();
-  const areas = Array.from(document.querySelectorAll('textarea[data-key]'));
-
-  areas.forEach(area => {
-    const key = area.dataset.key;
-    if (ansState[key]) area.value = ansState[key];
-
-    let timer = null;
-    const flag = document.querySelector('.saved[data-for="' + key + '"]');
-
-    area.addEventListener('input', () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        ansState[key] = area.value;
-        try { localStorage.setItem(STORE_ANS, JSON.stringify(ansState)); } catch (e) {}
-        if (flag) {
-          flag.style.opacity = '1';
-          setTimeout(() => { flag.style.opacity = '0'; }, 1400);
-        }
-      }, 350);
-    });
-  });
 </script>
 </body>
 </html>
