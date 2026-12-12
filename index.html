@@ -6,7 +6,7 @@
 <title>第15周作业清单与答案</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
-  /* ===== 基础版式：配色变量、页面背景、全局字体与行高设定 ===== */
+  /* ===== 基础版式：统一定义配色变量、页面背景、全局字体与行高 ===== */
   :root{
     --paper:#f7f6f2;
     --card:#ffffff;
@@ -35,7 +35,7 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ===== 顶部标题区：呈现周次、日期范围与页面标题 ===== */
+  /* ===== 顶部标题区：展示周次、日期范围与页面标题 ===== */
   .hero{max-width:900px;margin:0 auto;padding:52px 26px 24px;}
   .kicker{
     display:inline-flex;align-items:center;gap:9px;
@@ -54,7 +54,7 @@
     font-size:15px;font-weight:400;color:var(--ink-3);letter-spacing:.03em;
   }
 
-  /* ===== 进度面板：显示已完成项数、完成百分比与进度条 ===== */
+  /* ===== 进度面板：呈现已完成项数、完成百分比与进度条 ===== */
   .panel-progress{
     margin-top:24px;background:var(--card);border:1px solid var(--line);
     border-radius:16px;padding:18px 20px;
@@ -82,7 +82,7 @@
   }
   .meta span b{color:var(--accent);font-weight:600;}
 
-  /* ===== 导航栏：两个视图的切换入口，页面滚动时吸附于顶部 ===== */
+  /* ===== 导航栏：提供两个视图的切换入口，页面滚动时吸附于顶部 ===== */
   .navwrap{
     position:sticky;top:0;z-index:20;
     background:rgba(247,246,242,.93);
@@ -110,7 +110,7 @@
   }
   .sec-head p{margin:0;font-size:13.5px;color:var(--ink-3);}
 
-  /* ===== 作业清单：可逐项勾选的作业条目 ===== */
+  /* ===== 作业清单：以条目形式列出作业并支持逐项勾选 ===== */
   .tasks{display:flex;flex-direction:column;gap:10px;}
   .task{
     position:relative;display:flex;align-items:center;gap:14px;
@@ -158,7 +158,7 @@
   .reset:hover{color:var(--accent);border-color:var(--accent);}
   .tools .note-s{font-size:12.5px;color:var(--ink-3);}
 
-  /* ===== 作业答案：学科切换按钮与各学科答案面板 ===== */
+  /* ===== 作业答案：提供学科切换按钮与各学科独立的答案面板 ===== */
   .subjbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
   .sbtn{
     appearance:none;font-family:inherit;cursor:pointer;
@@ -190,7 +190,7 @@
     color:var(--ink-3);margin-left:auto;
   }
 
-  /* ===== 生物思维导图：导图主干、分支与流程的表达 ===== */
+  /* ===== 生物思维导图：表达导图的主干、分支与流程 ===== */
   .mm-root{
     display:inline-flex;align-items:center;gap:10px;
     background:linear-gradient(135deg,#3f8a5a,#2f6d4a);color:#fff;
@@ -240,7 +240,7 @@
   }
   .flow i{font-style:normal;color:#a9bcb0;font-size:13px;}
 
-  /* ===== 易错点提示：需要重点核对的内容 ===== */
+  /* ===== 易错点提示：集中列出需要重点核对的内容 ===== */
   .warn{
     background:#fdf1ee;border:1px solid #f2d9d2;border-radius:12px;
     padding:13px 16px;margin:0;
@@ -250,7 +250,7 @@
   .warn li{font-size:14px;color:#7c4a3f;line-height:1.8;margin-bottom:5px;}
   .warn li:last-child{margin-bottom:0;}
 
-  /* ===== 答案正文：分节标题、客观题答案标签与主观题题干列表 ===== */
+  /* ===== 答案正文：定义分节标题、客观题答案标签与主观题答案列表 ===== */
   .ans-h{
     font-size:14.5px;font-weight:700;color:var(--ink);
     margin:20px 0 10px;letter-spacing:.02em;
@@ -289,7 +289,7 @@
   }
   .ans-note b{color:var(--ink);font-weight:600;}
 
-  /* ===== 答案填写区：可自动保存的文本输入框与保存提示 ===== */
+  /* ===== 答案填写区：提供可自动保存的文本输入框与保存提示 ===== */
   textarea{
     width:100%;min-height:118px;resize:vertical;
     font-family:inherit;font-size:14.5px;line-height:1.85;color:var(--ink);
@@ -299,12 +299,13 @@
   textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(44,74,110,.09);background:#fff;}
   textarea::placeholder{color:#aeb5c2;}
   textarea.ans-area{min-height:260px;}
+  textarea.ans-area-lg{min-height:560px;}
   .saved{
     margin:8px 0 0;font-size:12px;color:var(--ok);
     opacity:0;transition:opacity .3s;
   }
 
-  /* ===== 页脚：页面说明与打印提示 ===== */
+  /* ===== 页脚：说明页面用途与打印方式 ===== */
   footer{
     max-width:900px;margin:0 auto;padding:20px 26px 64px;
     border-top:1px solid var(--line);
@@ -312,7 +313,7 @@
   }
   footer b{color:var(--ink-2);font-weight:600;}
 
-  /* ===== 打印样式：隐藏导航与交互按钮，按纸面版式展开当前内容 ===== */
+  /* ===== 打印样式：隐藏导航与交互控件，按纸面版式重新排版 ===== */
   @media print{
     body{background:#fff;font-size:11.5pt;}
     .navwrap,.tools,.subjbar,.saved,.panel-progress .bar{display:none;}
@@ -336,7 +337,7 @@
 </head>
 <body>
 
-<!-- ===== 顶部区域：周次、日期范围、完成进度与基本信息 ===== -->
+<!-- ===== 顶部区域：展示周次、日期范围、完成进度与基本信息 ===== -->
 <header class="hero">
   <div class="kicker">第 15 周 · 12.12 – 12.13</div>
   <h1>本周作业清单与答案
@@ -360,7 +361,7 @@
   </div>
 </header>
 
-<!-- ===== 视图切换导航：作业清单与作业答案 ===== -->
+<!-- ===== 视图切换导航：用于在作业清单与作业答案之间切换 ===== -->
 <div class="navwrap">
   <nav class="nav">
     <button class="tab on" data-view="v1" aria-controls="v1">作业清单</button>
@@ -370,7 +371,7 @@
 
 <main>
 
-<!-- ================= 视图一：第 15 周作业清单 ================= -->
+<!-- ================= 视图一：第 15 周作业清单与完成进度 ================= -->
 <section class="view on" id="v1">
   <div class="sec-head">
     <h2>第 15 周作业清单</h2>
@@ -449,7 +450,7 @@
   </div>
 </section>
 
-<!-- ================= 视图二：第 15 周作业答案 ================= -->
+<!-- ================= 视图二：第 15 周各学科作业答案 ================= -->
 <section class="view" id="v2">
   <div class="sec-head">
     <h2>第 15 周作业答案</h2>
@@ -467,7 +468,7 @@
     <button class="sbtn" data-panel="p-df" style="--c:#a8742c">道法</button>
   </div>
 
-  <!-- ===== 生物答案：《植物》思维导图 ===== -->
+  <!-- ===== 生物答案：以思维导图形式呈现《植物》的知识结构 ===== -->
   <div class="apanel on" id="p-sw">
     <div class="card" style="--c:#3f8a5a">
       <h3><span class="dot"></span>《植物》思维导图<em>可直接照此绘制</em></h3>
@@ -549,16 +550,39 @@
     </div>
   </div>
 
-  <!-- ===== 语文答案 ===== -->
+  <!-- ===== 语文答案：预置《周末作业（十二）》答案文本，可在输入框内直接修改 ===== -->
   <div class="apanel" id="p-yw">
     <div class="card" style="--c:#b5483c">
-      <h3><span class="dot"></span>语文答案</h3>
-      <textarea class="ans-area" data-key="ans-yw" placeholder="按题号记录语文答案"></textarea>
+      <h3><span class="dot"></span>语文答案<em>周末作业（十二）</em></h3>
+      <!-- 输入框内的初始文本即答案正文；浏览器会原样保留其中的换行与空格，故各行均顶格书写。 -->
+      <textarea class="ans-area ans-area-lg" data-key="ans-yw" placeholder="按题号记录语文答案">一、
+1.（1）①月下飞天镜，云生结海楼　②孤山寺北贾亭西，水面初平云脚低
+（2）①无可奈何花落去，似曾相识燕归来　②攀条折其荣，将以遗所思
+（3）①素湍绿潭　②沉鳞竞跃　③无风水面琉璃滑，不觉船移
+2. 见
+3.（1）旁逸斜出（2）娑娑（3）洗涤
+4. B
+5. C
+6. 示例：①播放班级参加运动会、艺术节等重大活动的视频　②“礼赞青春”文艺汇演
+7. 示例：见证发展，展现建功担当
+
+二、
+1. B
+2. BD
+3.（1）使百姓定居（而不迁到别的地方去），不能靠疆域的边界。
+（2）因此，善于使民众归附的人，才是真正的善于用兵的人。
+4. 东风；建功立业；行仁政（或：得道）
+5. 一致观点：荀子与孟子都认为战争取胜的根本在于赢得民心，即“人和”。孟子强调“得道者多助”，荀子主张“善附民者，是乃善用兵者也”，二者都认为内部团结、民众亲附是取胜的关键。
+　不同之处：临武君认为“上得天时，下得地利”是用兵的关键，更重视“天时地利”。
+
+三、
+1. B
+2. 首先，“满脸含笑”“端起酒杯”等神态、动作描写，刻画了徐鹏飞表面热情殷勤的伪装；接着，通过“只要许云峰伸手……到手了”的心理描写，揭露其企图制造假新闻的险恶用心。这段文字展现了徐鹏飞表面友善、内心阴险，善于利用舆论工具达到政治目的的反面人物形象。</textarea>
       <p class="saved" data-for="ans-yw">已自动保存</p>
     </div>
   </div>
 
-  <!-- ===== 数学答案 ===== -->
+  <!-- ===== 数学答案：以输入框按题号记录答案 ===== -->
   <div class="apanel" id="p-sx">
     <div class="card" style="--c:#2f6db5">
       <h3><span class="dot"></span>数学答案</h3>
@@ -567,7 +591,7 @@
     </div>
   </div>
 
-  <!-- ===== 英语答案：听说应用、完形填空、阅读理解、短文填空与读写综合 ===== -->
+  <!-- ===== 英语答案：涵盖听说应用、完形填空、阅读理解、短文填空与读写综合 ===== -->
   <div class="apanel" id="p-yy">
     <div class="card" style="--c:#6b4fa8">
       <h3><span class="dot"></span>英语答案<em>选择题与填空题</em></h3>
@@ -616,7 +640,7 @@
     </div>
   </div>
 
-  <!-- ===== 地理答案 ===== -->
+  <!-- ===== 地理答案：以输入框按页码与题号记录答案 ===== -->
   <div class="apanel" id="p-dl">
     <div class="card" style="--c:#2f8089">
       <h3><span class="dot"></span>地理答案</h3>
@@ -625,7 +649,7 @@
     </div>
   </div>
 
-  <!-- ===== 物理答案 ===== -->
+  <!-- ===== 物理答案：以输入框按题号记录答案 ===== -->
   <div class="apanel" id="p-wl">
     <div class="card" style="--c:#21618c">
       <h3><span class="dot"></span>物理答案</h3>
@@ -634,7 +658,7 @@
     </div>
   </div>
 
-  <!-- ===== 历史答案 ===== -->
+  <!-- ===== 历史答案：以输入框按题号记录答案 ===== -->
   <div class="apanel" id="p-ls">
     <div class="card" style="--c:#7d5a50">
       <h3><span class="dot"></span>历史答案</h3>
@@ -643,7 +667,7 @@
     </div>
   </div>
 
-  <!-- ===== 道法答案 ===== -->
+  <!-- ===== 道法答案：以输入框按题号记录答案 ===== -->
   <div class="apanel" id="p-df">
     <div class="card" style="--c:#a8742c">
       <h3><span class="dot"></span>道法答案</h3>
@@ -661,7 +685,7 @@
 </footer>
 
 <script>
-  /* ===== 作业清单：勾选状态的读取、写入与本机保存 ===== */
+  /* ===== 作业清单：负责勾选状态的读取、写入与本机保存 ===== */
   const STORE_TASK = 'hw-w15-done';
   const STORE_ANS = 'hw-w15-answers';
   const checks = Array.from(document.querySelectorAll('.task input'));
@@ -681,7 +705,7 @@
     try { localStorage.setItem(STORE_TASK, JSON.stringify(data)); } catch (e) {}
   }
 
-  /* 依据勾选状态刷新条目样式、状态标签与进度面板数值。 */
+  /* 依据勾选状态同步条目的样式、状态标签与进度面板数值。 */
   function renderProgress(){
     const total = checks.length;
     let done = 0;
@@ -721,7 +745,7 @@
     renderProgress();
   });
 
-  /* ===== 视图切换：在作业清单与作业答案之间切换，并同步地址栏标识 ===== */
+  /* ===== 视图切换：在作业清单与作业答案之间切换，并同步地址栏中的标识 ===== */
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const views = Array.from(document.querySelectorAll('.view'));
 
@@ -741,7 +765,7 @@
   const hash = (location.hash || '').replace('#', '');
   if (hash && document.getElementById(hash)) goView(hash, false);
 
-  /* ===== 学科切换：每个学科对应一个独立的答案面板 ===== */
+  /* ===== 学科切换：为每个学科对应一个独立的答案面板 ===== */
   const sbtns = Array.from(document.querySelectorAll('.sbtn'));
   const apanels = Array.from(document.querySelectorAll('.apanel'));
 
@@ -750,7 +774,7 @@
     apanels.forEach(p => p.classList.toggle('on', p.id === btn.dataset.panel));
   }));
 
-  /* ===== 答案填写：按学科分别保存输入内容，并在保存后给出提示 ===== */
+  /* ===== 答案填写：按学科分别保存输入内容，并在保存完成后给出提示 ===== */
   function readAnsState(){
     try { return JSON.parse(localStorage.getItem(STORE_ANS)) || {}; }
     catch (e) { return {}; }
