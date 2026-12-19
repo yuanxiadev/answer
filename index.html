@@ -6,7 +6,7 @@
 <title>第16周周末作业答案</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
-  /* ===== 版式基础：集中定义配色变量、页面背景、全局字体以及行高 ===== */
+  /* ===== 版式基础：统一配置配色变量、页面背景、全局字体与行高 ===== */
   :root{
     --paper:#f7f6f2;
     --card:#ffffff;
@@ -35,7 +35,7 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ===== 顶部标题区：呈现周次、日期范围与页面标题 ===== */
+  /* ===== 顶部标题区：负责显示周次、日期范围及页面标题 ===== */
   .hero{max-width:900px;margin:0 auto;padding:52px 26px 24px;}
   .kicker{
     display:inline-flex;align-items:center;gap:9px;
@@ -54,7 +54,7 @@
     font-size:15px;font-weight:400;color:var(--ink-3);letter-spacing:.03em;
   }
 
-  /* ===== 进度面板：呈现已完成项数、完成百分比和进度条 ===== */
+  /* ===== 进度面板：负责显示已完成项数、完成百分比和进度条 ===== */
   .panel-progress{
     margin-top:24px;background:var(--card);border:1px solid var(--line);
     border-radius:16px;padding:18px 20px;
@@ -82,7 +82,7 @@
   }
   .meta span b{color:var(--accent);font-weight:600;}
 
-  /* ===== 导航栏：提供视图切换入口，页面滚动时吸附于视口顶部 ===== */
+  /* ===== 导航栏：提供视图切换入口，并在页面滚动时吸附于视口顶部 ===== */
   .navwrap{
     position:sticky;top:0;z-index:20;
     background:rgba(247,246,242,.93);
@@ -110,7 +110,7 @@
   }
   .sec-head p{margin:0;font-size:13.5px;color:var(--ink-3);}
 
-  /* ===== 作业清单：以列表条目展示各项作业，支持逐项勾选和状态切换 ===== */
+  /* ===== 作业清单：以列表条目展示各项作业，支持逐项勾选与状态切换 ===== */
   .tasks{display:flex;flex-direction:column;gap:10px;}
   .task{
     position:relative;display:flex;align-items:center;gap:14px;
@@ -158,8 +158,8 @@
   .reset:hover{color:var(--accent);border-color:var(--accent);}
   .tools .note-s{font-size:12.5px;color:var(--ink-3);}
 
-  /* ===== 作业答案：设置学科切换按钮，为各学科分别配置独立的答案面板 ===== */
-  /* 学科按钮的 data-panel 属性与答案面板的 id 属性一一对应。 */
+  /* ===== 作业答案：设置学科切换按钮，各学科分别配置独立答案面板 ===== */
+  /* 学科按钮的 data-panel 属性与答案面板的 id 属性保持一一对应。 */
   .subjbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
   .sbtn{
     appearance:none;font-family:inherit;cursor:pointer;
@@ -191,8 +191,8 @@
     color:var(--ink-3);margin-left:auto;
   }
 
-  /* ===== 生物思维导图：以中心主题配合左右分支呈现《消化与吸收》的知识结构 ===== */
-  /* 导图版面：采用三列网格布局，左、右两列放置分支，中列放置中心主题。 */
+  /* ===== 生物思维导图：以中心主题配合左右分支呈现《消化与吸收》知识体系 ===== */
+  /* 导图版面：采用三列网格布局，左右两列放置分支，中间一列放置中心主题。 */
   .mm-board{
     position:relative;
     display:grid;
@@ -204,7 +204,7 @@
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
   }
-  /* 连线图层：由脚本按照中心主题与各分支卡片的实际位置绘制连接曲线。 */
+  /* 连线图层：由脚本依据中心主题与各分支卡片的实际位置绘制连接曲线。 */
   .mm-links{
     position:absolute;inset:0;width:100%;height:100%;
     pointer-events:none;z-index:0;overflow:visible;
@@ -212,7 +212,7 @@
   .mm-col{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;min-width:0;}
   .mm-l{grid-area:l;}
   .mm-r{grid-area:r;}
-  /* 中心主题：位于左右分支之间，作为整幅思维导图的起点。 */
+  /* 中心主题：置于左右分支之间，作为整幅思维导图的起点。 */
   .mm-core{
     grid-area:c;position:relative;z-index:2;
     width:136px;height:136px;border-radius:50%;
@@ -224,7 +224,7 @@
   }
   .mm-core b{font-size:20px;font-weight:900;letter-spacing:.08em;line-height:1.3;}
   .mm-core span{font-size:10.5px;font-weight:400;letter-spacing:.14em;opacity:.85;line-height:1.4;}
-  /* 一级分支卡片：边框与标记颜色由 --bc、--bl 两个变量控制。 */
+  /* 一级分支卡片：边框与标记颜色通过 --bc、--bl 两个变量设置。 */
   .mm-branch{
     position:relative;background:#fff;
     border:1px solid var(--bl,#cfe2d6);border-radius:14px;
@@ -258,7 +258,7 @@
   }
   .mm-branch li b{color:var(--ink);font-weight:600;}
 
-  /* ===== 答案正文：规定分节标题、客观题标签与主观题答案列表的样式 ===== */
+  /* ===== 答案正文：规范分节标题、客观题标签以及主观题答案列表样式 ===== */
   .ans-h{
     font-size:14.5px;font-weight:700;color:var(--ink);
     margin:20px 0 10px;letter-spacing:.02em;
@@ -297,7 +297,7 @@
   }
   .ans-note b{color:var(--ink);font-weight:600;}
 
-  /* ===== 答案正文块：以整段文本形式呈现答案，并保留原始换行与空格 ===== */
+  /* ===== 答案正文块：以整段文本形式呈现答案内容，保留原始换行与空格 ===== */
   .ans-text{
     white-space:pre-wrap;font-size:14.5px;line-height:1.9;color:var(--ink-2);
     background:#fdfdfb;border:1px solid var(--line);border-radius:10px;
@@ -305,8 +305,8 @@
   }
   .ans-text.empty{color:var(--ink-3);font-size:14px;}
 
-  /* ===== 页脚：注明页面用途与打印方式 ===== */
-  /* 页脚保持与主体一致的宽度，底部预留适度留白。 */
+  /* ===== 页脚：说明页面用途及打印方式 ===== */
+  /* 页脚宽度与主体保持一致，底部预留适度留白。 */
   footer{
     max-width:900px;margin:0 auto;padding:20px 26px 64px;
     border-top:1px solid var(--line);
@@ -314,7 +314,7 @@
   }
   footer b{color:var(--ink-2);font-weight:600;}
 
-  /* ===== 打印样式：隐藏导航与交互控件，按照纸质版面重新排版 ===== */
+  /* ===== 打印样式：隐藏导航与交互控件，并按纸质版面重新排版 ===== */
   @media print{
     body{background:#fff;font-size:11.5pt;}
     .navwrap,.tools,.subjbar,.panel-progress .bar{display:none;}
@@ -322,7 +322,7 @@
     main{padding:0;max-width:none;}
     .task,.card,.mm-board,.mm-branch{break-inside:avoid;box-shadow:none;}
   }
-  /* ===== 导图窄屏适配：中心主题移至顶部，各分支改为纵向排列 ===== */
+  /* ===== 导图窄屏适配：中心主题移至顶部，分支改为纵向依次排列 ===== */
   @media (max-width:760px){
     .mm-board{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "r" "l";row-gap:14px;column-gap:0;padding:4px 0 2px;}
     .mm-core{
@@ -336,7 +336,7 @@
     .mm-branch{padding:11px 13px 11px 16px;border-radius:12px;}
     .mm-l .mm-branch::before{left:-1px;right:auto;border-radius:0 4px 4px 0;}
   }
-  /* ===== 窄屏适配：压缩页面留白，同时调整字号与间距 ===== */
+  /* ===== 窄屏适配：压缩页面留白，并相应调整字号与间距 ===== */
   @media (max-width:640px){
     .hero{padding:36px 18px 18px;}
     main{padding:20px 16px 34px;}
@@ -347,7 +347,7 @@
     .card h3{font-size:16px;}
     .tab{padding:7px 13px;font-size:14px;}
   }
-  /* ===== 窄屏防溢出：限制元素最大宽度，使长内容可以自动折行 ===== */
+  /* ===== 窄屏防溢出：限制元素最大宽度，使长内容能够自动折行 ===== */
   html{overflow-x:hidden;}
   *,*::before,*::after{box-sizing:border-box;max-width:100%;}
   .ans-text,.ans-list li,.ans-note,.desc{word-break:break-word;}
@@ -355,7 +355,7 @@
 </head>
 <body>
 
-<!-- ===== 顶部区域：展示周次、日期范围、完成进度和基本信息 ===== -->
+<!-- ===== 顶部区域：展示周次、日期范围、完成进度以及基本信息 ===== -->
 <header class="hero">
   <div class="kicker">第16周周末作业答案</div>
   <h1>本周作业清单与答案
@@ -380,7 +380,7 @@
   </div>
 </header>
 
-<!-- ===== 视图切换导航：用于切换作业清单与作业答案两个视图 ===== -->
+<!-- ===== 视图切换导航：用于在作业清单与作业答案两个视图之间切换 ===== -->
 <div class="navwrap">
   <nav class="nav">
     <button class="tab on" data-view="v1" aria-controls="v1">作业清单</button>
@@ -390,7 +390,7 @@
 
 <main>
 
-<!-- ================= 视图一：第 16 周作业清单及完成进度 ================= -->
+<!-- ================= 视图一：第 16 周作业清单与完成进度 ================= -->
 <section class="view on" id="v1">
   <div class="sec-head">
     <h2>第16周作业清单</h2>
@@ -471,7 +471,7 @@
   </div>
 </section>
 
-<!-- ================= 视图二：第 16 周各学科作业答案（按语数英生地道物历排序） ================= -->
+<!-- ================= 视图二：第 16 周各学科作业答案（语数英生地道物历顺序） ================= -->
 <section class="view" id="v2">
   <div class="sec-head">
     <h2>第 16 周作业答案</h2>
@@ -489,9 +489,9 @@
     <button class="sbtn" data-panel="p-ls" style="--c:#7d5a50">历史</button>
   </div>
 
-  <!-- ===== 语文答案：收录语文练习册答案与语文试卷答案 ===== -->
+  <!-- ===== 语文答案：收录语文练习册与语文试卷两份答案 ===== -->
   <div class="apanel on" id="p-yw">
-    <!-- 语文练习册答案：按课前预习、课堂探究、课后提升三个板块依次编排 -->
+    <!-- 语文练习册答案：依次编排课前预习、课堂探究与课后提升三个板块 -->
     <div class="card" style="--c:#b5483c">
       <h3><span class="dot"></span>语文练习册答案<em>《生于忧患，死于安乐》</em></h3>
 
@@ -574,10 +574,10 @@
       </ul>
     </div>
 
-    <!-- 语文试卷答案：按基础运用、阅读探究和名著阅读三大题整理 -->
+    <!-- 语文试卷答案：按基础运用、阅读探究、名著阅读三大题整理 -->
     <div class="card" style="--c:#b5483c">
       <h3><span class="dot"></span>语文试卷答案<em>基础 · 阅读 · 名著</em></h3>
-      <!-- 试卷答案正文依原卷题号顺序排列，原有换行与空格由样式保留。 -->
+      <!-- 试卷答案正文依原卷题号顺序排列，换行与空格由样式统一保留。 -->
       <div class="ans-text">一、
 1.（1）去年天气旧亭台　夕阳西下几时回　（2）晴川历历汉阳树　日暮乡关何处是　（3）天时不如地利　地利不如人和
 （4）大漠孤烟直　长河落日圆　甲光向日金鳞开　回清倒影　绝巘多生怪柏　山随平野尽
@@ -602,7 +602,7 @@
     </div>
   </div>
 
-  <!-- ===== 数学答案：数学试卷答案待整理，此处仅作占位说明 ===== -->
+  <!-- ===== 数学答案：数学试卷答案待整理，此处仅作占位提示 ===== -->
   <div class="apanel" id="p-sx">
     <div class="card" style="--c:#2f6db5">
       <h3><span class="dot"></span>数学答案</h3>
@@ -610,9 +610,9 @@
     </div>
   </div>
 
-  <!-- ===== 英语答案：仅收录 Unit 7 When Tomorrow Comes 的英语试卷答案 ===== -->
+  <!-- ===== 英语答案：仅收录 Unit 7 When Tomorrow Comes 英语试卷答案 ===== -->
   <div class="apanel" id="p-yy">
-    <!-- 英语试卷答案：包含 Section A Period 1、Period 2 以及单元语法专练三部分 -->
+    <!-- 英语试卷答案：包含 Section A Period 1、Period 2 与单元语法专练三部分 -->
     <div class="card" style="--c:#6b4fa8">
       <h3><span class="dot"></span>英语试卷答案<em>Unit 7 When Tomorrow Comes</em></h3>
 
@@ -693,11 +693,11 @@
     </div>
   </div>
 
-  <!-- ===== 生物答案：以《消化与吸收》为中心主题的标准思维导图 ===== -->
+  <!-- ===== 生物答案：以《消化与吸收》为中心主题绘制标准思维导图 ===== -->
   <div class="apanel" id="p-sw">
     <div class="card" style="--c:#3f8a5a">
       <h3><span class="dot"></span>《消化与吸收》思维导图<em>可直接照此绘制</em></h3>
-      <!-- 思维导图：中心主题向左右展开六个一级分支，各分支以圆点列出要点。 -->
+      <!-- 思维导图：中心主题向左右展开六个一级分支，分支内以圆点列出知识要点。 -->
       <div class="mm-board">
         <svg class="mm-links" aria-hidden="true"></svg>
 
@@ -767,15 +767,30 @@
     </div>
   </div>
 
-  <!-- ===== 地理答案：本周答案暂未整理，此处仅作占位说明 ===== -->
+  <!-- ===== 地理答案：收录地理试卷选择题（1—30）和非选择题（31—32）参考答案 ===== -->
   <div class="apanel" id="p-dl">
     <div class="card" style="--c:#2f8089">
-      <h3><span class="dot"></span>地理答案</h3>
-      <div class="ans-text empty">地理答案待整理</div>
+      <h3><span class="dot"></span>地理试卷答案<em>选择题 · 非选择题</em></h3>
+
+      <div class="ans-h">选择题<span>1—30</span></div>
+      <ul class="ans-grid">
+        <li><b>1</b>A</li><li><b>2</b>B</li><li><b>3</b>B</li><li><b>4</b>C</li><li><b>5</b>A</li>
+        <li><b>6</b>B</li><li><b>7</b>C</li><li><b>8</b>A</li><li><b>9</b>D</li><li><b>10</b>C</li>
+        <li><b>11</b>C</li><li><b>12</b>B</li><li><b>13</b>B</li><li><b>14</b>C</li><li><b>15</b>D</li>
+        <li><b>16</b>C</li><li><b>17</b>B</li><li><b>18</b>C</li><li><b>19</b>D</li><li><b>20</b>D</li>
+        <li><b>21</b>D</li><li><b>22</b>C</li><li><b>23</b>D</li><li><b>24</b>C</li><li><b>25</b>D</li>
+        <li><b>26</b>D</li><li><b>27</b>C</li><li><b>28</b>B</li><li><b>29</b>B</li><li><b>30</b>C</li>
+      </ul>
+
+      <div class="ans-h">非选择题<span>31—32</span></div>
+      <ul class="ans-list">
+        <li><b>31</b>（1）沪。藏族。<br>（2）长江中下游平原、四川盆地、青藏高原。<br>（3）三峡水利枢纽位于我国地势第一、第二级阶梯的交界处，地势落差大，水流速度快，发电量大。<br>（4）沿线地形起伏大，跨越众多大江、大河，峡谷多，工程难度大；气候条件恶劣，途经高寒缺氧的青藏高原，冻土广布，施工和维护难度极大；地质灾害频繁，多地震、泥石流、滑坡等；生态环境脆弱。</li>
+        <li><b>32</b>（1）①山区地形，排水良好；②多云雾，湿度大，阴凉湿润；③环境洁净，污染少；④亚热带季风气候，水热充足等。（3点即可）<br>（2）①提高土地利用率，一地多收；②上层木本为下层遮阴，适配药材生长；③药蜂授粉，提高药材产量；④种养结合，生态与经济效益双赢；⑤出产多元，抗风险能力强等。（2点即可）<br>（3）主题一：探访林下药园，辨识道地药材；意图：了解药材生长习性，认识立体种养模式。主题二：体验药蜂养殖，探究种养协同；意图：理解授粉作用，感受林下经济多元价值。（其它回答合理亦可）<br>（4）①带动相关产业，促进经济增长；②增加就业，提高居民收入；③延长产业链，提升附加值；④打造特色品牌，助力乡村振兴等。（3点即可）</li>
+      </ul>
     </div>
   </div>
 
-  <!-- ===== 道法答案：收录道法试卷选择题（1—20）和非选择题（21—23）参考答案 ===== -->
+  <!-- ===== 道法答案：收录道法试卷选择题（1—20）及非选择题（21—23）参考答案 ===== -->
   <div class="apanel" id="p-df">
     <div class="card" style="--c:#a8742c">
       <h3><span class="dot"></span>道法试卷答案<em>选择题 · 非选择题</em></h3>
@@ -797,7 +812,7 @@
     </div>
   </div>
 
-  <!-- ===== 物理答案：本周暂无物理作业，以文字说明形式示出 ===== -->
+  <!-- ===== 物理答案：本周暂无物理作业，以文字说明形式呈现 ===== -->
   <div class="apanel" id="p-wl">
     <div class="card" style="--c:#21618c">
       <h3><span class="dot"></span>物理答案</h3>
@@ -805,7 +820,7 @@
     </div>
   </div>
 
-  <!-- ===== 历史答案：本周暂无历史作业，以文字说明形式示出 ===== -->
+  <!-- ===== 历史答案：本周暂无历史作业，以文字说明形式呈现 ===== -->
   <div class="apanel" id="p-ls">
     <div class="card" style="--c:#7d5a50">
       <h3><span class="dot"></span>历史答案</h3>
@@ -820,11 +835,11 @@
 <footer>
   <p><b>说明：</b>本页收录第 16 周作业清单与各科答案。</p>
   <p>页面支持打印：浏览器「打印 / 另存为 PDF」时会隐藏导航与按钮，可直接印成清单。</p>
-  <p><b>版本：</b>12 月 19 日最新版，已收录道法试卷答案与生物《消化与吸收》思维导图。</p>
+  <p><b>版本：</b>12 月 19 日最新版，已收录地理试卷答案、道法试卷答案与生物《消化与吸收》思维导图。</p>
 </footer>
 
 <script>
-  /* ===== 作业清单：负责读取、写入勾选状态，并保存到本机存储 ===== */
+  /* ===== 作业清单：负责勾选状态的读取与写入，并保存至本机存储 ===== */
   const STORE_TASK = 'hw-w15-done';
   const checks = Array.from(document.querySelectorAll('.task input'));
   const pgCount = document.getElementById('pgCount');
@@ -843,8 +858,8 @@
     try { localStorage.setItem(STORE_TASK, JSON.stringify(data)); } catch (e) {}
   }
 
-  /* 根据勾选结果同步更新条目样式、状态标签和进度面板数值。 */
-  /* 进度面板的数值包括已完成项数、完成百分比及进度条宽度。 */
+  /* 依据勾选结果同步更新条目样式、状态标签以及进度面板数值。 */
+  /* 进度面板的数值包含已完成项数、完成百分比与进度条宽度。 */
   function renderProgress(){
     const total = checks.length;
     let done = 0;
@@ -884,7 +899,7 @@
     renderProgress();
   });
 
-  /* ===== 视图切换：在作业清单与作业答案视图之间切换，并更新地址栏标识 ===== */
+  /* ===== 视图切换：切换作业清单与作业答案视图，并同步更新地址栏标识 ===== */
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const views = Array.from(document.querySelectorAll('.view'));
 
@@ -904,7 +919,7 @@
   const hash = (location.hash || '').replace('#', '');
   if (hash && document.getElementById(hash)) goView(hash, false);
 
-  /* ===== 学科切换：将各学科按钮绑定至相应答案面板，并处理切换交互 ===== */
+  /* ===== 学科切换：将各学科按钮绑定至对应答案面板，并处理切换交互 ===== */
   const sbtns = Array.from(document.querySelectorAll('.sbtn'));
   const apanels = Array.from(document.querySelectorAll('.apanel'));
 
@@ -913,7 +928,7 @@
     apanels.forEach(p => p.classList.toggle('on', p.id === btn.dataset.panel));
   }));
 
-  /* ===== 生物思维导图：测量中心主题与各分支卡片的位置并据此绘制连线 ===== */
+  /* ===== 生物思维导图：测量中心主题与各分支卡片的版面位置并绘制连线 ===== */
   const mmBoard = document.querySelector('.mm-board');
 
   if (mmBoard) {
@@ -922,7 +937,7 @@
     const SVG_NS = 'http://www.w3.org/2000/svg';
     let mmFrame = 0;
 
-    /* 绘制中心主题至各一级分支的贝塞尔曲线和端点圆点；纵向排版时略过。 */
+    /* 绘制中心主题至各一级分支的贝塞尔曲线与端点圆点，纵向排版时跳过。 */
     function drawMindMap(){
       if (!mmSvg || !mmCore) return;
       const board = mmBoard.getBoundingClientRect();
@@ -967,7 +982,7 @@
       });
     }
 
-    /* 将同一帧内的多次重绘请求合并处理，以减少重排次数。 */
+    /* 将同一帧内的多次重绘请求合并处理，避免频繁触发重排。 */
     function requestMindMapDraw(){
       cancelAnimationFrame(mmFrame);
       mmFrame = requestAnimationFrame(drawMindMap);
