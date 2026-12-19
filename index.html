@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第15周作业答案（已填入版）</title>
+<title>第16周周末作业答案</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
-  /* ===== 版式基础：定义配色变量、页面背景、全局字体与行高 ===== */
+  /* ===== 版式基础：定义配色变量、页面背景、全局字体及行高规范 ===== */
   :root{
     --paper:#f7f6f2;
     --card:#ffffff;
@@ -35,7 +35,7 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ===== 顶部标题区：呈现周次、日期范围与页面标题 ===== */
+  /* ===== 顶部标题区：呈现周次、日期范围及页面标题 ===== */
   .hero{max-width:900px;margin:0 auto;padding:52px 26px 24px;}
   .kicker{
     display:inline-flex;align-items:center;gap:9px;
@@ -54,7 +54,7 @@
     font-size:15px;font-weight:400;color:var(--ink-3);letter-spacing:.03em;
   }
 
-  /* ===== 进度面板：展示已完成项数、完成百分比与进度条 ===== */
+  /* ===== 进度面板：呈现已完成项数、完成百分比和进度条 ===== */
   .panel-progress{
     margin-top:24px;background:var(--card);border:1px solid var(--line);
     border-radius:16px;padding:18px 20px;
@@ -82,7 +82,7 @@
   }
   .meta span b{color:var(--accent);font-weight:600;}
 
-  /* ===== 导航栏：提供视图切换入口，页面滚动时吸附于顶部 ===== */
+  /* ===== 导航栏：提供视图切换入口，页面滚动时固定于视口顶部 ===== */
   .navwrap{
     position:sticky;top:0;z-index:20;
     background:rgba(247,246,242,.93);
@@ -110,7 +110,7 @@
   }
   .sec-head p{margin:0;font-size:13.5px;color:var(--ink-3);}
 
-  /* ===== 作业清单：以条目形式罗列作业，并支持逐项勾选 ===== */
+  /* ===== 作业清单：以列表条目列出各项作业，支持逐项勾选与状态切换 ===== */
   .tasks{display:flex;flex-direction:column;gap:10px;}
   .task{
     position:relative;display:flex;align-items:center;gap:14px;
@@ -158,7 +158,8 @@
   .reset:hover{color:var(--accent);border-color:var(--accent);}
   .tools .note-s{font-size:12.5px;color:var(--ink-3);}
 
-  /* ===== 作业答案：提供学科切换按钮与各学科独立的答案面板 ===== */
+  /* ===== 作业答案：设置学科切换按钮，为各学科配置独立答案面板 ===== */
+  /* 学科按钮的 data-panel 属性与答案面板的 id 属性保持一一对应。 */
   .subjbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
   .sbtn{
     appearance:none;font-family:inherit;cursor:pointer;
@@ -190,7 +191,7 @@
     color:var(--ink-3);margin-left:auto;
   }
 
-  /* ===== 生物思维导图：表达导图的主干、分支与流程关系 ===== */
+  /* ===== 生物思维导图：呈现导图的主干、分支结构与流程关系 ===== */
   .mm-root{
     display:inline-flex;align-items:center;gap:10px;
     background:linear-gradient(135deg,#3f8a5a,#2f6d4a);color:#fff;
@@ -240,7 +241,7 @@
   }
   .flow i{font-style:normal;color:#a9bcb0;font-size:13px;}
 
-  /* ===== 易错点提示：集中列出需要重点核对的内容 ===== */
+  /* ===== 易错点提示：汇总列出需重点核对的知识要点 ===== */
   .warn{
     background:#fdf1ee;border:1px solid #f2d9d2;border-radius:12px;
     padding:13px 16px;margin:0;
@@ -250,7 +251,7 @@
   .warn li{font-size:14px;color:#7c4a3f;line-height:1.8;margin-bottom:5px;}
   .warn li:last-child{margin-bottom:0;}
 
-  /* ===== 答案正文：定义分节标题、客观题标签与主观题答案列表的样式 ===== */
+  /* ===== 答案正文：规范分节标题、客观题标签及主观题答案列表样式 ===== */
   .ans-h{
     font-size:14.5px;font-weight:700;color:var(--ink);
     margin:20px 0 10px;letter-spacing:.02em;
@@ -289,7 +290,7 @@
   }
   .ans-note b{color:var(--ink);font-weight:600;}
 
-  /* ===== 答案正文块：以正文形式呈现答案，保留原有换行与空格 ===== */
+  /* ===== 答案正文块：以整段文本呈现答案内容，保留原始换行与空格 ===== */
   .ans-text{
     white-space:pre-wrap;font-size:14.5px;line-height:1.9;color:var(--ink-2);
     background:#fdfdfb;border:1px solid var(--line);border-radius:10px;
@@ -297,7 +298,8 @@
   }
   .ans-text.empty{color:var(--ink-3);font-size:14px;}
 
-  /* ===== 页脚：说明页面用途与打印方式 ===== */
+  /* ===== 页脚：说明页面用途和打印方式 ===== */
+  /* 页脚与主体保持相同宽度，底部预留适度留白。 */
   footer{
     max-width:900px;margin:0 auto;padding:20px 26px 64px;
     border-top:1px solid var(--line);
@@ -305,7 +307,7 @@
   }
   footer b{color:var(--ink-2);font-weight:600;}
 
-  /* ===== 打印样式：隐藏导航与交互控件，按纸面版式重新排版 ===== */
+  /* ===== 打印样式：隐藏导航和交互控件，按纸质版面重新排版 ===== */
   @media print{
     body{background:#fff;font-size:11.5pt;}
     .navwrap,.tools,.subjbar,.panel-progress .bar{display:none;}
@@ -313,7 +315,7 @@
     main{padding:0;max-width:none;}
     .task,.card,.branch{break-inside:avoid;box-shadow:none;}
   }
-  /* ===== 窄屏适配：压缩页面留白，并调整字号与间距 ===== */
+  /* ===== 窄屏适配：压缩页面留白，同步调整字号和间距 ===== */
   @media (max-width:640px){
     .hero{padding:36px 18px 18px;}
     main{padding:20px 16px 34px;}
@@ -325,7 +327,7 @@
     .tab{padding:7px 13px;font-size:14px;}
     .mm-root{font-size:16px;padding:9px 18px;}
   }
-  /* ===== 窄屏防溢出：约束元素宽度并允许长内容换行 ===== */
+  /* ===== 窄屏防溢出：限制元素最大宽度，使长内容可自动折行 ===== */
   html{overflow-x:hidden;}
   *,*::before,*::after{box-sizing:border-box;max-width:100%;}
   .ans-text,.ans-list li,.ans-note,.desc{word-break:break-word;}
@@ -333,9 +335,9 @@
 </head>
 <body>
 
-<!-- ===== 顶部区域：呈现周次、日期范围、完成进度与基本信息 ===== -->
+<!-- ===== 顶部区域：呈现周次、日期范围、完成进度及基本信息 ===== -->
 <header class="hero">
-  <div class="kicker">第 15 周 · 12.12 – 12.13 · 答案已填入版</div>
+  <div class="kicker">第16周周末作业答案</div>
   <h1>本周作业清单与答案
     <small>八科作业逐项列出，各科答案分栏存放</small>
   </h1>
@@ -347,17 +349,17 @@
       <span class="pct" id="pgPct">0%</span>
     </div>
     <div class="bar"><i id="pgBar"></i></div>
-    <p class="pg-hint" id="pgHint">本周共 8 项作业，逐项勾选即可记录进度。</p>
+    <p class="pg-hint" id="pgHint">本周共 8 科作业，逐项勾选即可记录进度。</p>
   </div>
 
   <div class="meta">
-    <span>截止时间 <b>周日 12.13</b></span>
+    <span>截止时间 <b>周日 12.21</b></span>
     <span>科目 <b>8 科</b></span>
     <span>答案 <b>按学科分栏</b></span>
   </div>
 </header>
 
-<!-- ===== 视图切换导航：用于在作业清单与作业答案之间切换 ===== -->
+<!-- ===== 视图切换导航：用于在作业清单与作业答案视图之间切换 ===== -->
 <div class="navwrap">
   <nav class="nav">
     <button class="tab on" data-view="v1" aria-controls="v1">作业清单</button>
@@ -367,10 +369,10 @@
 
 <main>
 
-<!-- ================= 视图一：第 15 周作业清单与完成进度 ================= -->
+<!-- ================= 视图一：第 16 周作业清单与完成进度 ================= -->
 <section class="view on" id="v1">
   <div class="sec-head">
-    <h2>第 15 周作业清单</h2>
+    <h2>第16周作业清单</h2>
     <p>点击条目即可勾选完成，勾选状态保存在本机浏览器中。</p>
   </div>
 
@@ -379,7 +381,8 @@
       <input type="checkbox" data-id="yuwen">
       <span class="box"></span>
       <span class="subj">语文</span>
-      <span class="desc">完成一张试卷</span>
+      <span class="desc">1.完成一张试卷</span>
+      <span class="desc">2.完成练习册109-110页</span>
       <span class="tag">未完成</span>
     </label>
 
@@ -395,7 +398,8 @@
       <input type="checkbox" data-id="yingyu">
       <span class="box"></span>
       <span class="subj">英语</span>
-      <span class="desc">完成一张试卷</span>
+      <span class="desc">1.完成一张试卷</span>
+      <span class="desc">2.新单词背诵抄写</span>
       <span class="tag">未完成</span>
     </label>
 
@@ -403,7 +407,7 @@
       <input type="checkbox" data-id="shengwu">
       <span class="box"></span>
       <span class="subj">生物</span>
-      <span class="desc">完成《植物》思维导图</span>
+      <span class="desc">完成《消化与吸收》思维导图</span>
       <span class="tag">未完成</span>
     </label>
 
@@ -411,7 +415,7 @@
       <input type="checkbox" data-id="daofa">
       <span class="box"></span>
       <span class="subj">道法</span>
-      <span class="desc">完成练习册第九课</span>
+      <span class="desc">完成一张试卷</span>
       <span class="tag">未完成</span>
     </label>
 
@@ -420,7 +424,7 @@
       <span class="box"></span>
       <span class="subj">物理</span>
       <span class="desc">无</span>
-      <span class="tag">未完成</span>
+      <span class="tag">已完成</span>
     </label>
 
     <label class="task" style="--c:#7d5a50;--cl:#f4ede9">
@@ -428,14 +432,14 @@
       <span class="box"></span>
       <span class="subj">历史</span>
       <span class="desc">无</span>
-      <span class="tag">未完成</span>
+      <span class="tag">已完成</span>
     </label>
 
     <label class="task" style="--c:#2f8089;--cl:#e5f2f3">
       <input type="checkbox" data-id="dili">
       <span class="box"></span>
       <span class="subj">地理</span>
-      <span class="desc">完成练习册 50–65 页</span>
+      <span class="desc">完成一张试卷</span>
       <span class="tag">未完成</span>
     </label>
   </div>
@@ -446,26 +450,230 @@
   </div>
 </section>
 
-<!-- ================= 视图二：第 15 周各学科作业答案 ================= -->
+<!-- ================= 视图二：第 16 周各学科作业答案（语数英生地道物历顺序） ================= -->
 <section class="view" id="v2">
   <div class="sec-head">
-    <h2>第 15 周作业答案</h2>
+    <h2>第 16 周作业答案</h2>
     <p>按学科切换查看，各科答案独立存放。</p>
   </div>
 
   <div class="subjbar">
-    <button class="sbtn on" data-panel="p-sw" style="--c:#3f8a5a">生物</button>
-    <button class="sbtn" data-panel="p-yw" style="--c:#b5483c">语文</button>
+    <button class="sbtn on" data-panel="p-yw" style="--c:#b5483c">语文</button>
     <button class="sbtn" data-panel="p-sx" style="--c:#2f6db5">数学</button>
     <button class="sbtn" data-panel="p-yy" style="--c:#6b4fa8">英语</button>
+    <button class="sbtn" data-panel="p-sw" style="--c:#3f8a5a">生物</button>
     <button class="sbtn" data-panel="p-dl" style="--c:#2f8089">地理</button>
+    <button class="sbtn" data-panel="p-df" style="--c:#a8742c">道法</button>
     <button class="sbtn" data-panel="p-wl" style="--c:#21618c">物理</button>
     <button class="sbtn" data-panel="p-ls" style="--c:#7d5a50">历史</button>
-    <button class="sbtn" data-panel="p-df" style="--c:#a8742c">道法</button>
   </div>
 
-  <!-- ===== 生物答案：以思维导图形式呈现《植物》的知识结构 ===== -->
-  <div class="apanel on" id="p-sw">
+  <!-- ===== 语文答案：收录语文练习册与语文试卷两份答案 ===== -->
+  <div class="apanel on" id="p-yw">
+    <!-- 语文练习册答案：依次编排课前预习、课堂探究、课后提升三个板块 -->
+    <div class="card" style="--c:#b5483c">
+      <h3><span class="dot"></span>语文练习册答案<em>《生于忧患，死于安乐》</em></h3>
+
+      <div class="ans-h">课前预习<span>1—2</span></div>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 8px">1.</div>
+      <ul class="ans-grid">
+        <li><b>（1）</b>兴起，指被任用</li>
+        <li><b>（2）</b>选拔，任用</li>
+        <li><b>（3）</b>使他经受饥饿之苦</li>
+        <li><b>（4）</b>使他身处贫困之中</li>
+        <li><b>（5）</b>违背</li>
+        <li><b>（6）</b>扰乱</li>
+        <li><b>（7）</b>使他的心灵受到震撼，使他的性格坚忍起来</li>
+        <li><b>（8）</b>同“增”</li>
+        <li><b>（9）</b>常常犯错误</li>
+        <li><b>（10）</b>同“横”，梗塞、不顺</li>
+        <li><b>（11）</b>奋起。这里指有所作为</li>
+        <li><b>（12）</b>了解，明白</li>
+        <li><b>（13）</b>指在国内</li>
+        <li><b>（14）</b>同“弼”，辅佐</li>
+        <li><b>（15）</b>指在国外</li>
+        <li><b>（16）</b>匹敌，相当</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">2.</div>
+      <ul class="ans-grid">
+        <li><b>（1）</b>摆事实</li>
+        <li><b>（2）</b>传说</li>
+        <li><b>（3）</b>管夷吾</li>
+        <li><b>（4）</b>百里奚</li>
+        <li><b>（5）</b>人恒过，改、作、喻</li>
+        <li><b>（6）</b>入则无法家拂士</li>
+      </ul>
+
+      <div class="ans-h">课堂探究<span>（1）—（9）</span></div>
+      <ul class="ans-list">
+        <li><b>（1）</b>天时、地利、人和，哪个更为重要</li>
+        <li><b>（2）</b>何为大丈夫</li>
+        <li><b>（3）</b>得道者、失道者、君子</li>
+        <li><b>（4）</b>舜、傅说、胶鬲、管夷吾、孙叔敖、百里奚</li>
+        <li><b>（5）</b>无原则顺从</li>
+        <li><b>（6）</b>出身卑微，经历磨难，最终成就大业</li>
+        <li><b>（7）</b>描述得道者、失道者、君子是为了从治国层面上说明“人和”的重要性，是由前面对战争的分析类比而得出的</li>
+        <li><b>（8）</b>孟子认为公孙衍、张仪之流曲意顺从君意，没有仁义道德原则谈不上是大丈夫，从而明确大丈夫的本质是对内心的仁、义、礼的坚守</li>
+        <li><b>（9）</b>类比、排比、对比、比喻</li>
+      </ul>
+
+      <div class="ans-h">课后提升<span>1—4</span></div>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 8px">1.</div>
+      <ul class="ans-grid">
+        <li><b>（1）</b>增　增加</li>
+        <li><b>（2）</b>横　梗塞、不顺</li>
+        <li><b>（3）</b>弼　辅佐</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">2.</div>
+      <ul class="ans-grid">
+        <li><b>（1）</b>用这些来……</li>
+        <li><b>（2）</b>征验、表现</li>
+        <li><b>（3）</b>势力、地位相当的国家</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">3.</div>
+      <ul class="ans-grid">
+        <li><b>（1）</b>兴起，指被任用　显露、流露　从……出发</li>
+        <li><b>（2）</b>增加　益处，好处　更加</li>
+        <li><b>（3）</b>违背　同“弼”，辅佐</li>
+        <li><b>（4）</b>犯错误　经过</li>
+        <li><b>（5）</b>征验、表现　出征</li>
+        <li><b>（6）</b>匹敌、相当　攻击</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">4.</div>
+      <ul class="ans-grid">
+        <li><b>（1）</b>指在国内</li>
+        <li><b>（2）</b>指在国外</li>
+        <li><b>（3）</b>犯错误</li>
+        <li><b>（4）</b>使……痛苦</li>
+        <li><b>（5）</b>使……劳累</li>
+        <li><b>（6）</b>使……饥饿</li>
+        <li><b>（7）</b>使……贫困</li>
+        <li><b>（8）</b>扰乱，使……不顺</li>
+        <li><b>（9）</b>使……受到震撼　使……坚忍</li>
+      </ul>
+    </div>
+
+    <!-- 语文试卷答案：按基础运用、阅读探究、名著阅读三大题整理 -->
+    <div class="card" style="--c:#b5483c">
+      <h3><span class="dot"></span>语文试卷答案<em>基础 · 阅读 · 名著</em></h3>
+      <!-- 试卷答案正文依照原卷题号顺序排列，换行与空格由样式保留。 -->
+      <div class="ans-text">一、
+1.（1）去年天气旧亭台　夕阳西下几时回　（2）晴川历历汉阳树　日暮乡关何处是　（3）天时不如地利　地利不如人和
+（4）大漠孤烟直　长河落日圆　甲光向日金鳞开　回清倒影　绝巘多生怪柏　山随平野尽
+2. A　【解析】A.有误。晏殊的《浣溪沙》并未运用典故，而是通过对常见意象，如“落花”“归燕”等的细腻描绘，抒发作者伤春怀旧之情，主要采用的是借景抒情、情景交融的手法，而非运用典故和白描手法，语言也非平实直白，而是清丽含蓄。故选A。
+3.（1）记载　（2）自出心裁　（3）斟酌
+4. C　【解析】第一空，渗透：比喻一种事物或势力逐渐进入到其他方面（多用于抽象事物）。浸透：比喻饱含（某种思想感情等）。语段中“诗词”与“血液”搭配，应用“渗透”。第二空，耳濡目染：形容听得多见得多了之后，无形之中受到影响。潜移默化：人的思想或性格受其他方面的感染而不知不觉地起了变化。语段中指诗词在不知不觉中对中华儿女产生了影响，应用“潜移默化”。第三空，依附：附着；依赖。依托：依靠；为达到一定目的而假借某种名义。语境中指成为心灵的依靠，应用“依托”。故选C。
+5. 应将“由于……所以”改为“虽然……但是”，在“重要”后加上“地位”（或“性”）。
+6. 示例：今年的“行通济”打造了一系列特色活动，实现传统民俗与现代生活的深度融合，这样的举措对传承与弘扬佛山传统民俗文化有怎样的意义呢？（围绕活动创新点，1分；围绕文化传承意义，1分）
+7. 示例：仿写：挂艾草，消疫邪。
+解释：在端午节，人们有挂艾草的习俗。艾草有特殊香气，能驱蚊除虫，在传统观念里还可辟邪驱疫。“挂艾草，消疫邪”寓意通过悬挂艾草，能消除疫病和邪气，保佑家人身体健康，表达了人们对健康平安生活的期盼。（仿写1分，解释1分）
+
+二、
+1. D　【解析】A.有误，“一天要接待1000多人”是列数字的说明方法；“比如用户需要一个退货的地址，机器人提供的速度远远要快于人工”是举例子、作比较的说明方法。没有使用打比方。B.有误，“秒回”写出了机器人回复快速高效，体现说明文语言的准确性，与“做到精准无误”无关。C.有误，结合第③段“消费者几乎发现不了和自己聊天的竟然是一个机器人”，第⑩段“通过不断训练，机器人更加像一个真人”可知，机器人只是“更加像一个真人”，但仍然不能做到跟真人一样。“消费者发现不了和自己聊天的是一个机器人”表述与内容不符。D.正确。
+2. 本文标题运用比喻、拟物（拟人）的修辞，（1分）生动形象地把给机器人输入数据这一工作比作喂养宠物，赋予机器人以生物的情态，（1分）激发读者的阅读兴趣，也交代了本文的说明内容。（1分）
+3. 示例一：选A，通过“喂养”“买家的心理和情绪”，来使“店小蜜”了解买家的内心需求和情绪变化，（2分）从而准确判断出需要推荐给顾客的产品等。（2分，言之有理即可）
+示例二：选B，通过“喂养”“买家的性别和年龄”，来使“店小蜜”了解买家购物的倾向，（2分）从而更准确地推荐适合其年龄和性别的商品。（2分，言之有理即可）
+
+三、
+1. B　【解析】A.“鹰愁涧”是《西游记》第十五回中小白龙被观音菩萨所救之后等待唐僧的地方；在“乌鸡国”的妖怪是青狮精；“盘丝洞”的妖精是七个蜘蛛精；由此可知“鹰愁涧”和“乌鸡国”并没有暗示这些地方妖怪的原形。C.《骆驼祥子》中刘四车厂名“人和”，但刘四为人苛刻、残忍、自私，并非本性善良，希望人心归向、上下团结。D.《红岩》中宋振中在狱中长期营养不良，因身体瘦弱、头大身细而得名“小萝卜头”，并非因生命力顽强而得名。故选B。
+2. 示例一：我选彭德怀。（选择，1分）彭德怀带领红军突破重重封锁，在长征途中始终保持着昂扬斗志。面对国民党军队的围追堵截和恶劣的自然环境，他指挥部队灵活作战，展现出卓越的军事才能和坚定的革命信念。即便在物资极度匮乏的情况下，彭德怀依然与战士们同甘共苦，用自己的实际行动诠释了革命者的坚韧品格。（结合名著内容分析，2分）彭德怀以顽强的意志经受住了革命征程中的种种考验，他经受住了生命的风暴，是当之无愧的革命战士。（结论，1分）
+示例二：我选江姐。（选择，1分）江姐在狱中遭受了敌人的残酷迫害，包括被钉竹签等极端刑罚，但她展现出了惊人的坚韧和勇气，反而更加坚定了自己的信仰和追求。她用自己的行动和言语激励着身边的同志们，让他们看到了希望和力量。江姐从未放弃过对革命胜利的追求，最终，她在烈火中得到了永生，成了一个永恒的革命者。（结合名著内容分析，2分）因此，江姐不仅经受住了生命的风暴，还成了一个激励后人的英雄人物。（结论，1分）</div>
+    </div>
+  </div>
+
+  <!-- ===== 数学答案：数学试卷答案待整理，此处仅作占位提示 ===== -->
+  <div class="apanel" id="p-sx">
+    <div class="card" style="--c:#2f6db5">
+      <h3><span class="dot"></span>数学答案</h3>
+      <div class="ans-text empty">数学试卷答案待整理</div>
+    </div>
+  </div>
+
+  <!-- ===== 英语答案：仅收录 Unit 7 When Tomorrow Comes 英语试卷答案 ===== -->
+  <div class="apanel" id="p-yy">
+    <!-- 英语试卷答案：涵盖 Section A Period 1、Period 2 与单元语法专练三个板块 -->
+    <div class="card" style="--c:#6b4fa8">
+      <h3><span class="dot"></span>英语试卷答案<em>Unit 7 When Tomorrow Comes</em></h3>
+
+      <div class="ans-h">Section A Period 1</div>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 8px">一、1~5</div>
+      <ul class="ans-grid">
+        <li><b>1</b>C</li><li><b>2</b>D</li><li><b>3</b>D</li><li><b>4</b>C</li><li><b>5</b>D</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">二、6~10</div>
+      <ul class="ans-grid">
+        <li><b>6</b>B</li><li><b>7</b>B</li><li><b>8</b>D</li><li><b>9</b>D</li><li><b>10</b>A</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">三、11~15</div>
+      <ul class="ans-grid">
+        <li><b>11</b>come out</li>
+        <li><b>12</b>was able to/could</li>
+        <li><b>13</b>took over</li>
+        <li><b>14</b>be positive about</li>
+        <li><b>15</b>Will we be able to live on earth in 100 years?</li>
+      </ul>
+
+      <div class="ans-h">Section A Period 2</div>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 8px">一、1~5</div>
+      <ul class="ans-grid">
+        <li><b>1</b>traffic</li>
+        <li><b>2</b>technology</li>
+        <li><b>3</b>education</li>
+        <li><b>4</b>partner（s）</li>
+        <li><b>5</b>video</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">二、6~10</div>
+      <ul class="ans-grid">
+        <li><b>6</b>C</li><li><b>7</b>B</li><li><b>8</b>C</li><li><b>9</b>A</li><li><b>10</b>D</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">三、11~15</div>
+      <ul class="ans-grid">
+        <li><b>11</b>live to be</li>
+        <li><b>12</b>anything else</li>
+        <li><b>13</b>sounds great</li>
+        <li><b>14</b>was interested in</li>
+        <li><b>15</b>There will be fewer traffic accidents in the future.</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">四、16~20</div>
+      <ul class="ans-grid">
+        <li><b>16</b>F</li><li><b>17</b>D</li><li><b>18</b>B</li><li><b>19</b>C</li><li><b>20</b>A</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">五、21~30</div>
+      <ul class="ans-grid">
+        <li><b>21</b>agree</li>
+        <li><b>22</b>important</li>
+        <li><b>23</b>Everything</li>
+        <li><b>24</b>Education</li>
+        <li><b>25</b>teachers</li>
+        <li><b>26</b>less</li>
+        <li><b>27</b>special</li>
+        <li><b>28</b>after</li>
+        <li><b>29</b>be</li>
+        <li><b>30</b>or</li>
+      </ul>
+
+      <div class="ans-h">单元语法专练</div>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 8px">一、1~5</div>
+      <ul class="ans-grid">
+        <li><b>1</b>B</li><li><b>2</b>C</li><li><b>3</b>C</li><li><b>4</b>A</li><li><b>5</b>B</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">二、6~10</div>
+      <ul class="ans-grid">
+        <li><b>6</b>won’t；any</li>
+        <li><b>7</b>there will</li>
+        <li><b>8</b>What will；do</li>
+        <li><b>9</b>How soon will</li>
+        <li><b>10</b>Where will；live</li>
+      </ul>
+      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">三、11~15</div>
+      <ul class="ans-grid">
+        <li><b>11</b>C</li><li><b>12</b>A</li><li><b>13</b>B</li><li><b>14</b>B</li><li><b>15</b>C</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 生物答案：以思维导图梳理《植物》知识结构并附易错点说明 ===== -->
+  <div class="apanel" id="p-sw">
     <div class="card" style="--c:#3f8a5a">
       <h3><span class="dot"></span>《植物》思维导图<em>可直接照此绘制</em></h3>
       <div class="mm-root">植物<span>PLANTS</span></div>
@@ -546,129 +754,7 @@
     </div>
   </div>
 
-  <!-- ===== 语文答案：以正文形式呈现《周末作业（十二）》的答案 ===== -->
-  <div class="apanel" id="p-yw">
-    <div class="card" style="--c:#b5483c">
-      <h3><span class="dot"></span>语文答案<em>周末作业（十二）</em></h3>
-      <!-- 答案正文依原稿分行排列，由样式保留其中的换行与空格。 -->
-      <div class="ans-text">一、
-1.（1）①月下飞天镜，云生结海楼　②孤山寺北贾亭西，水面初平云脚低
-（2）①无可奈何花落去，似曾相识燕归来　②攀条折其荣，将以遗所思
-（3）①素湍绿潭　②沉鳞竞跃　③无风水面琉璃滑，不觉船移
-2. 见
-3.（1）旁逸斜出（2）娑娑（3）洗涤
-4. B
-5. C
-6. 示例：①播放班级参加运动会、艺术节等重大活动的视频　②“礼赞青春”文艺汇演
-7. 示例：见证发展，展现建功担当
-
-二、
-1. B
-2. BD
-3.（1）使百姓定居（而不迁到别的地方去），不能靠疆域的边界。
-（2）因此，善于使民众归附的人，才是真正的善于用兵的人。
-4. 东风；建功立业；行仁政（或：得道）
-5. 一致观点：荀子与孟子都认为战争取胜的根本在于赢得民心，即“人和”。孟子强调“得道者多助”，荀子主张“善附民者，是乃善用兵者也”，二者都认为内部团结、民众亲附是取胜的关键。
-　不同之处：临武君认为“上得天时，下得地利”是用兵的关键，更重视“天时地利”。
-
-三、
-1. B
-2. 首先，“满脸含笑”“端起酒杯”等神态、动作描写，刻画了徐鹏飞表面热情殷勤的伪装；接着，通过“只要许云峰伸手……到手了”的心理描写，揭露其企图制造假新闻的险恶用心。这段文字展现了徐鹏飞表面友善、内心阴险，善于利用舆论工具达到政治目的的反面人物形象。</div>
-    </div>
-  </div>
-
-  <!-- ===== 数学答案：按题型分栏列出《二元一次方程组》单元测试卷的答案 ===== -->
-  <div class="apanel" id="p-sx">
-    <div class="card" style="--c:#2f6db5">
-      <h3><span class="dot"></span>数学答案<em>第五章 二元一次方程组</em></h3>
-
-      <div class="ans-h">一、选择题<span>1—10</span></div>
-      <ul class="ans-grid">
-        <li><b>1</b>C</li><li><b>2</b>D</li><li><b>3</b>A</li><li><b>4</b>C</li><li><b>5</b>D</li>
-        <li><b>6</b>A</li><li><b>7</b>A</li><li><b>8</b>B</li><li><b>9</b>B</li><li><b>10</b>B</li>
-      </ul>
-
-      <div class="ans-h">二、填空题<span>11—15</span></div>
-      <ul class="ans-grid">
-        <li><b>11</b>−6</li><li><b>12</b>3</li><li><b>13</b>7</li><li><b>14</b>8</li><li><b>15</b>60</li>
-      </ul>
-    </div>
-
-    <div class="card" style="--c:#2f6db5">
-      <h3><span class="dot"></span>解答题</h3>
-
-      <div class="ans-h">三、解答题（一）<span>16—18</span></div>
-      <ul class="ans-list">
-        <li><b>16</b>（1）加减消元法；等式的基本性质。（2）第二步。（3）x=4，y=4。</li>
-        <li><b>17</b>《遥远的回忆》15 元/本，《红星照耀中国》12 元/本。</li>
-        <li><b>18</b>原来的两位数是 26。</li>
-      </ul>
-
-      <div class="ans-h">四、解答题（二）<span>19—21</span></div>
-      <ul class="ans-list">
-        <li><b>19</b>（1）m=15，n=20。（2）① y=x（未购买 B、C 两种蛋糕）或 y=x+3（购买了 B、C 两种蛋糕）；② y 的最小值为 63 元，最大值为 112 元。</li>
-        <li><b>20</b>（1）① n+12；② 20。（2）第二步从左堆、右堆各取 1 枚、3 枚，或各取 2 枚、1 枚。</li>
-        <li><b>21</b>（1）240 元。（2）钥匙扣 50 个，玩偶 30 个。（3）共三种方案：钥匙扣 35 个、玩偶 70 个；钥匙扣 40 个、玩偶 62 个；钥匙扣 45 个、玩偶 54 个。</li>
-      </ul>
-
-      <div class="ans-h">五、解答题（三）<span>22—23</span></div>
-      <ul class="ans-list">
-        <li><b>22</b>（1）把 4x+3y 看作 m、6x−y 看作 n，原方程组化为 m/3+n/8=8 与 m/6+n/2=11，解得 m=18，n=16，进而求得 x=3，y=2。（2）m=8，n=−1，进而求得 x=3，y=2。（3）s=10，t=−5。</li>
-        <li><b>23</b>（1）m=2。（2）k=1/4，b=−1/4。（3）点 C 的坐标为 (0, 0) 或 (−2/7, −4/7)。</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- ===== 英语答案：涵盖听说应用、完形填空、阅读理解、短文填空与读写综合 ===== -->
-  <div class="apanel" id="p-yy">
-    <div class="card" style="--c:#6b4fa8">
-      <h3><span class="dot"></span>英语答案<em>选择题与填空题</em></h3>
-
-      <div class="ans-h">一、听说应用<span>1—15</span></div>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:10px 0 8px">A. 听对话（1—10）</div>
-      <ul class="ans-grid">
-        <li><b>1</b>C</li><li><b>2</b>B</li><li><b>3</b>B</li><li><b>4</b>B</li><li><b>5</b>C</li>
-        <li><b>6</b>C</li><li><b>7</b>B</li><li><b>8</b>A</li><li><b>9</b>C</li><li><b>10</b>A</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">B. 听短文（11—15）</div>
-      <ul class="ans-grid">
-        <li><b>11</b>A</li><li><b>12</b>C</li><li><b>13</b>B</li><li><b>14</b>C</li><li><b>15</b>C</li>
-      </ul>
-
-      <div class="ans-h">二、完形填空<span>16—25</span></div>
-      <ul class="ans-grid">
-        <li><b>16</b>B</li><li><b>17</b>A</li><li><b>18</b>A</li><li><b>19</b>B</li><li><b>20</b>C</li>
-        <li><b>21</b>C</li><li><b>22</b>B</li><li><b>23</b>D</li><li><b>24</b>A</li><li><b>25</b>C</li>
-      </ul>
-
-      <div class="ans-h">三、阅读理解<span>26—30</span></div>
-      <ul class="ans-grid">
-        <li><b>26</b>C</li><li><b>27</b>B</li><li><b>28</b>A</li><li><b>29</b>B</li><li><b>30</b>D</li>
-      </ul>
-
-      <div class="ans-h">四、短文填空<span>31—40</span></div>
-      <ul class="ans-grid">
-        <li><b>31</b>to</li><li><b>32</b>dreams</li><li><b>33</b>reporter</li><li><b>34</b>interesting</li><li><b>35</b>seemed</li>
-        <li><b>36</b>hard</li><li><b>37</b>her</li><li><b>38</b>went</li><li><b>39</b>experience</li><li><b>40</b>How</li>
-      </ul>
-    </div>
-
-    <div class="card" style="--c:#6b4fa8">
-      <h3><span class="dot"></span>五、读写综合</h3>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 10px">A. 回答问题</div>
-      <ul class="ans-list">
-        <li><b>41</b>Choosing the right job.</li>
-        <li><b>42</b>Four. / 4.</li>
-        <li><b>43</b>An interest.</li>
-        <li><b>44</b>To the library.</li>
-        <li><b>45</b>Skills with people. / Skills with information. / Skills with things.（言之有理即可）</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:20px 0 10px">B. 书面表达</div>
-      <p class="ans-note"><b>46.</b> 无唯一标准答案。参考范文为《I Want to Be a Reporter》，内容要点如下：做记者是因为这份工作有趣，能够周游世界、结识很多朋友；为实现梦想，每天多读书、练习写作，并向杂志和报纸投稿；高中毕业后去北京上大学，接受更好的教育。</p>
-    </div>
-  </div>
-
-  <!-- ===== 地理答案：本周答案尚未整理，仅作占位说明 ===== -->
+  <!-- ===== 地理答案：本周答案尚未整理，此处仅作占位说明 ===== -->
   <div class="apanel" id="p-dl">
     <div class="card" style="--c:#2f8089">
       <h3><span class="dot"></span>地理答案</h3>
@@ -676,40 +762,40 @@
     </div>
   </div>
 
-  <!-- ===== 物理答案：本周无作业，仅作占位说明 ===== -->
-  <div class="apanel" id="p-wl">
-    <div class="card" style="--c:#21618c">
-      <h3><span class="dot"></span>物理答案</h3>
-      <div class="ans-text empty">物理本周无作业</div>
-    </div>
-  </div>
-
-  <!-- ===== 历史答案：本周无作业，仅作占位说明 ===== -->
-  <div class="apanel" id="p-ls">
-    <div class="card" style="--c:#7d5a50">
-      <h3><span class="dot"></span>历史答案</h3>
-      <div class="ans-text empty">历史本周无作业</div>
-    </div>
-  </div>
-
-  <!-- ===== 道法答案：本周答案尚未整理，仅作占位说明 ===== -->
+  <!-- ===== 道法答案：本周答案尚未整理，此处仅作占位说明 ===== -->
   <div class="apanel" id="p-df">
     <div class="card" style="--c:#a8742c">
       <h3><span class="dot"></span>道法答案</h3>
       <div class="ans-text empty">道法答案待整理</div>
     </div>
   </div>
+  <!-- ===== 物理答案：本周暂无物理作业，以文字说明示出 ===== -->
+  <div class="apanel" id="p-wl">
+    <div class="card" style="--c:#21618c">
+      <h3><span class="dot"></span>物理答案</h3>
+      <div class="ans-text empty">本周暂时没有物理作业</div>
+    </div>
+  </div>
+
+  <!-- ===== 历史答案：本周暂无历史作业，以文字说明示出 ===== -->
+  <div class="apanel" id="p-ls">
+    <div class="card" style="--c:#7d5a50">
+      <h3><span class="dot"></span>历史答案</h3>
+      <div class="ans-text empty">本周暂时没有历史作业</div>
+    </div>
+  </div>
+
 </section>
 
 </main>
 
 <footer>
-  <p><b>说明：</b>本页收录第 15 周（12.12–12.13）作业清单与各科答案。</p>
+  <p><b>说明：</b>本页收录第 16 周作业清单与各科答案。</p>
   <p>页面支持打印：浏览器「打印 / 另存为 PDF」时会隐藏导航与按钮，可直接印成清单。</p>
 </footer>
 
 <script>
-  /* ===== 作业清单：处理勾选状态的读取、写入与本机保存 ===== */
+  /* ===== 作业清单：负责读取与写入勾选状态，并保存于本机存储 ===== */
   const STORE_TASK = 'hw-w15-done';
   const checks = Array.from(document.querySelectorAll('.task input'));
   const pgCount = document.getElementById('pgCount');
@@ -728,7 +814,7 @@
     try { localStorage.setItem(STORE_TASK, JSON.stringify(data)); } catch (e) {}
   }
 
-  /* 依据勾选状态同步条目样式、状态标签与进度面板数值。 */
+  /* 依据勾选结果同步更新条目样式、状态标签和进度面板数值。 */
   function renderProgress(){
     const total = checks.length;
     let done = 0;
@@ -768,7 +854,7 @@
     renderProgress();
   });
 
-  /* ===== 视图切换：在作业清单与作业答案之间切换，并同步地址栏中的标识 ===== */
+  /* ===== 视图切换：切换作业清单与作业答案视图，并同步地址栏标识 ===== */
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const views = Array.from(document.querySelectorAll('.view'));
 
@@ -788,7 +874,7 @@
   const hash = (location.hash || '').replace('#', '');
   if (hash && document.getElementById(hash)) goView(hash, false);
 
-  /* ===== 学科切换：为每个学科对应一个独立的答案面板 ===== */
+  /* ===== 学科切换：将学科按钮绑定至对应答案面板并处理切换交互 ===== */
   const sbtns = Array.from(document.querySelectorAll('.sbtn'));
   const apanels = Array.from(document.querySelectorAll('.apanel'));
 
