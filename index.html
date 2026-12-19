@@ -6,7 +6,7 @@
 <title>第16周周末作业答案</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
-  /* ===== 版式基础：统一配置配色变量、页面背景、全局字体与行高 ===== */
+  /* ===== 基础版式：集中定义配色变量、页面背景、全局字体及行高 ===== */
   :root{
     --paper:#f7f6f2;
     --card:#ffffff;
@@ -35,7 +35,7 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ===== 顶部标题区：负责显示周次、日期范围及页面标题 ===== */
+  /* ===== 页首标题区域：用于呈现周次、提交日期及页面主标题 ===== */
   .hero{max-width:900px;margin:0 auto;padding:52px 26px 24px;}
   .kicker{
     display:inline-flex;align-items:center;gap:9px;
@@ -54,7 +54,7 @@
     font-size:15px;font-weight:400;color:var(--ink-3);letter-spacing:.03em;
   }
 
-  /* ===== 进度面板：负责显示已完成项数、完成百分比和进度条 ===== */
+  /* ===== 学习进度面板：用于展示已完成任务数、完成比例及进度条状态 ===== */
   .panel-progress{
     margin-top:24px;background:var(--card);border:1px solid var(--line);
     border-radius:16px;padding:18px 20px;
@@ -82,7 +82,7 @@
   }
   .meta span b{color:var(--accent);font-weight:600;}
 
-  /* ===== 导航栏：提供视图切换入口，并在页面滚动时吸附于视口顶部 ===== */
+  /* ===== 视图导航栏：提供视图切换入口，并在页面滚动时固定于视口顶部 ===== */
   .navwrap{
     position:sticky;top:0;z-index:20;
     background:rgba(247,246,242,.93);
@@ -110,7 +110,7 @@
   }
   .sec-head p{margin:0;font-size:13.5px;color:var(--ink-3);}
 
-  /* ===== 作业清单：以列表条目展示各项作业，支持逐项勾选与状态切换 ===== */
+  /* ===== 作业清单区域：以列表条目呈现各项作业，并支持逐项勾选与状态更新 ===== */
   .tasks{display:flex;flex-direction:column;gap:10px;}
   .task{
     position:relative;display:flex;align-items:center;gap:14px;
@@ -158,8 +158,8 @@
   .reset:hover{color:var(--accent);border-color:var(--accent);}
   .tools .note-s{font-size:12.5px;color:var(--ink-3);}
 
-  /* ===== 作业答案：设置学科切换按钮，各学科分别配置独立答案面板 ===== */
-  /* 学科按钮的 data-panel 属性与答案面板的 id 属性保持一一对应。 */
+  /* ===== 作业答案区域：设置学科切换控件，并为各学科分别配置独立答案面板 ===== */
+  /* 学科切换按钮的 data-panel 属性与答案面板的 id 属性保持一一对应关系。 */
   .subjbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
   .sbtn{
     appearance:none;font-family:inherit;cursor:pointer;
@@ -191,8 +191,8 @@
     color:var(--ink-3);margin-left:auto;
   }
 
-  /* ===== 生物思维导图：以中心主题配合左右分支呈现《消化与吸收》知识体系 ===== */
-  /* 导图版面：采用三列网格布局，左右两列放置分支，中间一列放置中心主题。 */
+  /* ===== 生物思维导图区域：以中心主题和左右分支呈现《消化与吸收》知识体系 ===== */
+  /* 导图采用三列网格布局：左右两列承载知识分支，中间一列放置中心主题。 */
   .mm-board{
     position:relative;
     display:grid;
@@ -204,7 +204,7 @@
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
   }
-  /* 连线图层：由脚本依据中心主题与各分支卡片的实际位置绘制连接曲线。 */
+  /* 连线图层：由脚本根据中心主题与各分支卡片的实际位置绘制连接曲线。 */
   .mm-links{
     position:absolute;inset:0;width:100%;height:100%;
     pointer-events:none;z-index:0;overflow:visible;
@@ -212,7 +212,7 @@
   .mm-col{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;min-width:0;}
   .mm-l{grid-area:l;}
   .mm-r{grid-area:r;}
-  /* 中心主题：置于左右分支之间，作为整幅思维导图的起点。 */
+  /* 中心主题节点：位于左右分支之间，作为整幅思维导图的视觉起点。 */
   .mm-core{
     grid-area:c;position:relative;z-index:2;
     width:136px;height:136px;border-radius:50%;
@@ -224,7 +224,7 @@
   }
   .mm-core b{font-size:20px;font-weight:900;letter-spacing:.08em;line-height:1.3;}
   .mm-core span{font-size:10.5px;font-weight:400;letter-spacing:.14em;opacity:.85;line-height:1.4;}
-  /* 一级分支卡片：边框与标记颜色通过 --bc、--bl 两个变量设置。 */
+  /* 一级分支卡片：边框颜色与标记颜色由自定义属性 --bc 和 --bl 控制。 */
   .mm-branch{
     position:relative;background:#fff;
     border:1px solid var(--bl,#cfe2d6);border-radius:14px;
@@ -258,7 +258,7 @@
   }
   .mm-branch li b{color:var(--ink);font-weight:600;}
 
-  /* ===== 答案正文：规范分节标题、客观题标签以及主观题答案列表样式 ===== */
+  /* ===== 答案正文排版：统一规范分节标题、客观题标签及主观题答案列表的样式 ===== */
   .ans-h{
     font-size:14.5px;font-weight:700;color:var(--ink);
     margin:20px 0 10px;letter-spacing:.02em;
@@ -297,7 +297,7 @@
   }
   .ans-note b{color:var(--ink);font-weight:600;}
 
-  /* ===== 答案正文块：以整段文本形式呈现答案内容，保留原始换行与空格 ===== */
+  /* ===== 答案文本块：以连续文本形式展示答案内容，并保留原始换行与空格 ===== */
   .ans-text{
     white-space:pre-wrap;font-size:14.5px;line-height:1.9;color:var(--ink-2);
     background:#fdfdfb;border:1px solid var(--line);border-radius:10px;
@@ -305,8 +305,68 @@
   }
   .ans-text.empty{color:var(--ink-3);font-size:14px;}
 
-  /* ===== 页脚：说明页面用途及打印方式 ===== */
-  /* 页脚宽度与主体保持一致，底部预留适度留白。 */
+
+  /* ===== 数学答案排版：规范题号、答案结论、解析过程及数学公式的显示样式 ===== */
+  .m-sec{margin:0 0 22px;}
+  .m-sec:last-child{margin-bottom:0;}
+  .m-sec-title{
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;
+    margin:0 0 14px;padding:0 0 9px;border-bottom:1px solid var(--line);
+    font-family:"Noto Serif SC",serif;font-size:18px;font-weight:700;
+    color:var(--ink);letter-spacing:.02em;
+  }
+  .m-sec-title span{font-family:"Noto Sans SC",sans-serif;font-size:12.5px;font-weight:400;color:var(--ink-3);letter-spacing:.02em;}
+  .m-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;}
+  .m-item{
+    display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:11px;
+    padding:10px 13px;background:#fbfcfe;border:1px solid #e3e9f1;border-radius:10px;
+  }
+  .m-no{
+    display:flex;align-items:center;justify-content:center;
+    width:26px;height:26px;margin-top:2px;border-radius:8px;
+    background:#e8f0fa;color:var(--c,#2f6db5);
+    font:700 13.5px/1 "Times New Roman",serif;
+  }
+  .m-body{min-width:0;}
+  .m-row{margin:0;font-size:14.3px;line-height:1.88;color:var(--ink-2);}
+  .m-row + .m-row{margin-top:3px;}
+  .m-lab{
+    display:inline-block;margin-right:6px;padding:0 6px;border-radius:5px;
+    font-size:11.5px;font-weight:600;line-height:1.7;letter-spacing:.04em;
+    color:var(--c,#2f6db5);background:#e8f0fa;vertical-align:.08em;
+  }
+  .m-key{font-size:15px;font-weight:700;color:var(--ink);}
+  .m-sol b{color:var(--ink);font-weight:600;}
+  .m-title{font-size:14.6px;font-weight:700;color:var(--ink);}
+  .m-parts{margin:2px 0 0;padding:0;list-style:none;}
+  .m-parts li{position:relative;padding-left:34px;margin:0 0 4px;font-size:14.3px;line-height:1.88;color:var(--ink-2);}
+  .m-parts li:last-child{margin-bottom:0;}
+  .m-parts li > b{
+    position:absolute;left:0;top:0;
+    font-family:"Times New Roman",serif;font-size:13.5px;font-weight:700;
+    color:var(--c,#2f6db5);
+  }
+  /* 数学表达式样式：用于呈现分式、根式、方程组及上下标。 */
+  .f{font-family:"Times New Roman","Noto Serif SC",serif;color:var(--ink);letter-spacing:.005em;white-space:nowrap;}
+  .f.fw{white-space:normal;}
+  .f sup{font-size:.7em;line-height:.5;vertical-align:.58em;}
+  .f sub{font-size:.7em;line-height:.5;vertical-align:-.22em;}
+  .frac{
+    display:inline-flex;flex-direction:column;align-items:center;
+    margin:-.38em .12em;vertical-align:middle;
+    font-size:.92em;line-height:1.14;white-space:nowrap;
+  }
+  .frac > span:first-child{padding:0 .22em .04em;border-bottom:1px solid currentColor;}
+  .frac > span:last-child{padding:.04em .22em 0;}
+  .ov{border-top:1px solid currentColor;padding:0 .12em 0 .04em;margin-left:-.03em;white-space:nowrap;}
+  .nw{white-space:nowrap;}
+  .sys{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .18em;line-height:1.45;}
+  .sys::before{content:"{";font:400 2.4em/1 "Times New Roman",serif;margin-right:2px;transform:translateY(-.04em);}
+  .sys-rows{display:inline-flex;flex-direction:column;gap:1px;font-size:.96em;line-height:1.55;}
+  .sys-rows span{white-space:nowrap;}
+
+  /* ===== 页脚区域：说明页面用途、打印方式及版本信息 ===== */
+  /* 页脚宽度与主体内容保持一致，并在页面底部预留适当留白。 */
   footer{
     max-width:900px;margin:0 auto;padding:20px 26px 64px;
     border-top:1px solid var(--line);
@@ -314,15 +374,15 @@
   }
   footer b{color:var(--ink-2);font-weight:600;}
 
-  /* ===== 打印样式：隐藏导航与交互控件，并按纸质版面重新排版 ===== */
+  /* ===== 打印样式：打印时隐藏导航与交互控件，并按照纸质页面重新排版 ===== */
   @media print{
     body{background:#fff;font-size:11.5pt;}
     .navwrap,.tools,.subjbar,.panel-progress .bar{display:none;}
     .hero{padding:0 0 10px;}
     main{padding:0;max-width:none;}
-    .task,.card,.mm-board,.mm-branch{break-inside:avoid;box-shadow:none;}
+    .task,.card,.mm-board,.mm-branch,.m-item{break-inside:avoid;box-shadow:none;}
   }
-  /* ===== 导图窄屏适配：中心主题移至顶部，分支改为纵向依次排列 ===== */
+  /* ===== 导图窄屏适配：将中心主题移至顶部，并将各分支调整为纵向排列 ===== */
   @media (max-width:760px){
     .mm-board{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "r" "l";row-gap:14px;column-gap:0;padding:4px 0 2px;}
     .mm-core{
@@ -336,7 +396,7 @@
     .mm-branch{padding:11px 13px 11px 16px;border-radius:12px;}
     .mm-l .mm-branch::before{left:-1px;right:auto;border-radius:0 4px 4px 0;}
   }
-  /* ===== 窄屏适配：压缩页面留白，并相应调整字号与间距 ===== */
+  /* ===== 窄屏适配：缩减页面留白，并同步调整字号与间距 ===== */
   @media (max-width:640px){
     .hero{padding:36px 18px 18px;}
     main{padding:20px 16px 34px;}
@@ -347,7 +407,7 @@
     .card h3{font-size:16px;}
     .tab{padding:7px 13px;font-size:14px;}
   }
-  /* ===== 窄屏防溢出：限制元素最大宽度，使长内容能够自动折行 ===== */
+  /* ===== 窄屏防溢出处理：限制元素最大宽度，使长内容能够自动换行 ===== */
   html{overflow-x:hidden;}
   *,*::before,*::after{box-sizing:border-box;max-width:100%;}
   .ans-text,.ans-list li,.ans-note,.desc{word-break:break-word;}
@@ -355,7 +415,7 @@
 </head>
 <body>
 
-<!-- ===== 顶部区域：展示周次、日期范围、完成进度以及基本信息 ===== -->
+<!-- ===== 页首区域：展示周次、截止日期、完成进度及页面基本信息 ===== -->
 <header class="hero">
   <div class="kicker">第16周周末作业答案</div>
   <h1>本周作业清单与答案
@@ -380,7 +440,7 @@
   </div>
 </header>
 
-<!-- ===== 视图切换导航：用于在作业清单与作业答案两个视图之间切换 ===== -->
+<!-- ===== 视图切换导航：用于在作业清单视图与作业答案视图之间切换 ===== -->
 <div class="navwrap">
   <nav class="nav">
     <button class="tab on" data-view="v1" aria-controls="v1">作业清单</button>
@@ -390,7 +450,7 @@
 
 <main>
 
-<!-- ================= 视图一：第 16 周作业清单与完成进度 ================= -->
+<!-- ================= 视图一：第 16 周作业清单及完成进度展示 ================= -->
 <section class="view on" id="v1">
   <div class="sec-head">
     <h2>第16周作业清单</h2>
@@ -471,7 +531,7 @@
   </div>
 </section>
 
-<!-- ================= 视图二：第 16 周各学科作业答案（语数英生地道物历顺序） ================= -->
+<!-- ================= 视图二：第 16 周各学科作业答案（按语文、数学、英语、生物、地理、道法、物理、历史排序） ================= -->
 <section class="view" id="v2">
   <div class="sec-head">
     <h2>第 16 周作业答案</h2>
@@ -489,9 +549,9 @@
     <button class="sbtn" data-panel="p-ls" style="--c:#7d5a50">历史</button>
   </div>
 
-  <!-- ===== 语文答案：收录语文练习册与语文试卷两份答案 ===== -->
+  <!-- ===== 语文答案：收录语文练习册答案与语文试卷答案 ===== -->
   <div class="apanel on" id="p-yw">
-    <!-- 语文练习册答案：依次编排课前预习、课堂探究与课后提升三个板块 -->
+    <!-- 语文练习册答案：按照课前预习、课堂探究、课后提升三个板块依次编排 -->
     <div class="card" style="--c:#b5483c">
       <h3><span class="dot"></span>语文练习册答案<em>《生于忧患，死于安乐》</em></h3>
 
@@ -574,10 +634,10 @@
       </ul>
     </div>
 
-    <!-- 语文试卷答案：按基础运用、阅读探究、名著阅读三大题整理 -->
+    <!-- 语文试卷答案：按照基础运用、阅读探究、名著阅读三个板块整理 -->
     <div class="card" style="--c:#b5483c">
       <h3><span class="dot"></span>语文试卷答案<em>基础 · 阅读 · 名著</em></h3>
-      <!-- 试卷答案正文依原卷题号顺序排列，换行与空格由样式统一保留。 -->
+      <!-- 试卷答案正文依照原卷题号顺序排列，换行与空格由样式统一保留。 -->
       <div class="ans-text">一、
 1.（1）去年天气旧亭台　夕阳西下几时回　（2）晴川历历汉阳树　日暮乡关何处是　（3）天时不如地利　地利不如人和
 （4）大漠孤烟直　长河落日圆　甲光向日金鳞开　回清倒影　绝巘多生怪柏　山随平野尽
@@ -602,17 +662,224 @@
     </div>
   </div>
 
-  <!-- ===== 数学答案：数学试卷答案待整理，此处仅作占位提示 ===== -->
+  <!-- ===== 数学答案：收录数学试卷选择题、填空题及解答题参考答案与解析 ===== -->
   <div class="apanel" id="p-sx">
     <div class="card" style="--c:#2f6db5">
-      <h3><span class="dot"></span>数学答案</h3>
-      <div class="ans-text empty">数学试卷答案待整理</div>
+      <h3><span class="dot"></span>数学试卷答案<em>选择题 · 填空题 · 解答题</em></h3>
+
+      <!-- 第Ⅰ卷：收录单选题第 1 至 10 题的答案与解析 -->
+      <div class="m-sec">
+        <div class="m-sec-title">第Ⅰ卷（选择题）<span>一、单选题 · 第 1—10 题 · 每题 3 分 · 共 30 分</span></div>
+        <ul class="m-list">
+          <li class="m-item">
+            <span class="m-no">1</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">B</b></p>
+              <p class="m-row"><span class="m-lab">解析</span><span class="f">√<span class="ov">12</span></span> 可化简为 <span class="f">2√<span class="ov">3</span></span>，<span class="f">√<span class="ov">4</span></span> = 2，<span class="f">√<span class="ov"><span class="frac"><span>5</span><span>2</span></span></span></span> 的分母含根号，只有 <span class="f">√<span class="ov">2</span></span> 是最简二次根式。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">2</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">D</b></p>
+              <p class="m-row"><span class="m-lab">解析</span>第四象限内点的横坐标为正、纵坐标为负。该点到 <span class="f">x</span> 轴的距离为纵坐标的绝对值 4，到 <span class="f">y</span> 轴的距离为横坐标的绝对值 5，故该点坐标为 <span class="f">(5, −4)</span>。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">3</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">B</b></p>
+              <p class="m-row"><span class="m-lab">解析</span>一次函数 <span class="f nw">y = −4x + 1</span> 中，<span class="f nw">k = −4 &lt; 0</span>，<span class="f nw">b = 1 &gt; 0</span>，图象经过第一、二、四象限，不经过第三象限；<span class="f">y</span> 随 <span class="f">x</span> 增大而减小，代入验证可知其余选项错误。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">4</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">C</b></p>
+              <p class="m-row"><span class="m-lab">解析</span><span class="f">将 x = 2 代入 y = −2x + 2 得 y = −2</span>，故交点为 <span class="f">(2, −2)</span>。代入 <span class="f">y = kx − 1</span> 得 <span class="f">−2 = 2k − 1</span>，解得 <span class="f">k = −<span class="frac"><span>1</span><span>2</span></span></span>。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">5</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">A</b></p>
+              <p class="m-row"><span class="m-lab">解析</span><span class="f">k &lt; 0</span> 时 <span class="f">y</span> 随 <span class="f">x</span> 增大而减小。又 <span class="f">−3 &lt; 4</span>，故 <span class="f">y<sub>1</sub> &gt; y<sub>2</sub></span>。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">6</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">B</b></p>
+              <p class="m-row"><span class="m-lab">解析</span>结合一次函数和正比例函数的斜率、截距符号一致性判断，只有 B 选项符合逻辑。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">7</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">A</b></p>
+              <p class="m-row"><span class="m-lab">解析</span>根据题意直接列方程组 <span class="f"><span class="sys"><span class="sys-rows"><span>3x + 2y = 280</span><span>x + 4y = 260</span></span></span></span>。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">8</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">D</b></p>
+              <p class="m-row"><span class="m-lab">解析</span>平方后比较：<span class="f">a<sup>2</sup> = 10</span>，<span class="f">b<sup>2</sup> = 7 + 2√<span class="ov">10</span> ≈ 13.32</span>，<span class="f">c<sup>2</sup> = 16</span>，故 <span class="f">c &gt; b &gt; a</span>。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">9</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">B</b></p>
+              <p class="m-row"><span class="m-lab">解析</span>解方程组得 <span class="f">x = <span class="frac"><span>9 − k</span><span>3</span></span></span>，<span class="f">y = <span class="frac"><span>9 − k</span><span>3</span></span></span>。正整数解要求 <span class="f">9 − k</span> 是 3 的正倍数，故正整数 <span class="f">k</span> 可取 3、6，共 2 个。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">10</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">A</b></p>
+              <p class="m-row"><span class="m-lab">解析</span>先由勾股定理得 <span class="f">AC = 10</span>，<span class="f">AP + CP = AC = 10</span>。当 <span class="f">BP ⊥ AC</span> 时 <span class="f">BP</span> 最小，最小值为 <span class="f"><span class="frac"><span>6 × 8</span><span>10</span></span> = 4.8</span>，故 <span class="f">AP + BP + CP</span> 的最小值为 <span class="f">10 + 4.8 = 14.8</span>。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 第Ⅱ卷：收录填空题第 11 至 15 题及解答题第 16 至 23 题的答案与解析 -->
+      <div class="m-sec">
+        <div class="m-sec-title">第Ⅱ卷（非选择题）<span>填空题与解答题 · 共 90 分</span></div>
+
+        <div class="ans-h">二、填空题<span>第 11—15 题 · 每题 3 分 · 共 15 分</span></div>
+        <ul class="m-list">
+          <li class="m-item">
+            <span class="m-no">11</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">2√3</b></p>
+              <p class="m-row"><span class="m-lab">解析</span><span class="f">√<span class="ov">27</span> − √<span class="ov">3</span> = 3√<span class="ov">3</span> − √<span class="ov">3</span> = 2√<span class="ov">3</span></span>。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">12</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">a ≠ 1</b></p>
+              <p class="m-row"><span class="m-lab">解析</span>一次函数要求一次项系数不为 0，即 <span class="f">a − 1 ≠ 0</span>，解得 <span class="f">a ≠ 1</span>。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">13</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">3</b></p>
+              <p class="m-row"><span class="m-lab">解析</span>由二次根式有意义的条件，当 <span class="f">m = −6</span> 时，<span class="f">n = √<span class="ov">9</span> = 3</span>；当 <span class="f">m = 6</span> 时，二次根式无意义，故取 <span class="f">n = 3</span>。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">14</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">13</b></p>
+              <p class="m-row"><span class="m-lab">解析</span>构造直角三角形，两直角边分别为 12 和 <span class="f">2 + 3 = 5</span>，斜边为 <span class="f">√<span class="ov">12<sup>2</sup> + 5<sup>2</sup></span> = 13</span>。</p>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">15</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">①②④</b></p>
+              <p class="m-row"><span class="m-lab">解析</span>由图 2 得 <span class="f">AB = 8 cm</span>；运动 5 秒时面积为 40，此时速度为 <span class="f">2 cm/s</span>，<span class="f">BC = 3 cm</span>。经计算验证，①②④正确，③错误。</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="ans-h">三、解答题一<span>第 16—18 题 · 每题 8 分 · 共 24 分</span></div>
+        <ul class="m-list">
+          <li class="m-item">
+            <span class="m-no">16</span>
+            <div class="m-body">
+              <p class="m-row"><span class="m-title">解方程组</span></p>
+              <ul class="m-parts">
+                <li><b>（1）</b><span class="f"><span class="sys"><span class="sys-rows"><span>x + 2y = 7　①</span><span>3x − 4y = 1　②</span></span></span></span><br>由 ① × 2 + ②，得 <span class="f">5x = 15</span>，所以 <span class="f">x = 3</span>。将 <span class="f">x = 3</span> 代入 ①，得 <span class="f">y = 2</span>。故原方程组的解为 <span class="f"><span class="sys"><span class="sys-rows"><span>x = 3</span><span>y = 2</span></span></span></span>。</li>
+                <li><b>（2）</b><span class="f"><span class="sys"><span class="sys-rows"><span><span class="frac"><span>x</span><span>2</span></span> − <span class="frac"><span>y + 2</span><span>3</span></span> = −1　①</span><span>3x + 2y = 14　②</span></span></span></span><br>整理 ①，得 <span class="f">3x − 2y = −2</span>。将它与 ② 相加，得 <span class="f">6x = 12</span>，所以 <span class="f">x = 2</span>。将 <span class="f">x = 2</span> 代入 ②，得 <span class="f">y = 4</span>。故原方程组的解为 <span class="f"><span class="sys"><span class="sys-rows"><span>x = 2</span><span>y = 4</span></span></span></span>。</li>
+              </ul>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">17</span>
+            <div class="m-body">
+              <ul class="m-parts">
+                <li><b>（1）</b><span class="f">A<sub>1</sub>(−2, 4)</span>，<span class="f">B<sub>1</sub>(1, −2)</span>，<span class="f">C<sub>1</sub>(−4, −1)</span>。</li>
+                <li><b>（2）</b>按关于 <span class="f">x</span> 轴对称的坐标变换（横坐标不变，纵坐标取相反数）画出 <span class="f">△A<sub>2</sub>B<sub>2</sub>C<sub>2</sub></span> 即可。</li>
+              </ul>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">18</span>
+            <div class="m-body">
+              <ul class="m-parts">
+                <li><b>（1）</b>正比例函数要求常数项为 0，即 <span class="f">−m + 1 = 0</span>，解得 <span class="f">m = 1</span>，故该函数的解析式为 <span class="f">y = −2x</span>。</li>
+                <li><b>（2）</b>当 <span class="f">x = 2</span> 时，<span class="f">y = −4 ≠ −3</span>，故点 <span class="f">(2, −3)</span> 不在这个函数的图象上。</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+
+        <div class="ans-h">四、解答题二<span>第 19—21 题 · 每题 9 分 · 共 27 分</span></div>
+        <ul class="m-list">
+          <li class="m-item">
+            <span class="m-no">19</span>
+            <div class="m-body">
+              <ul class="m-parts">
+                <li><b>（1）</b>将 <span class="f">A(−5, 0)</span> 代入 <span class="f">y = kx + <span class="frac"><span>5</span><span>2</span></span></span>，得 <span class="f">0 = −5k + <span class="frac"><span>5</span><span>2</span></span></span>，解得 <span class="f">k = <span class="frac"><span>1</span><span>2</span></span></span>。</li>
+                <li><b>（2）</b>联立 <span class="f"><span class="sys"><span class="sys-rows"><span>y = <span class="frac"><span>1</span><span>2</span></span>x + <span class="frac"><span>5</span><span>2</span></span></span><span>y = −x + 1</span></span></span></span>，得 <span class="f">C(−1, 2)</span>；由 <span class="f">y = −x + 1</span> 得 <span class="f">B(1, 0)</span>。由两点间距离公式得 <span class="f nw">BC = √<span class="ov">(1 + 1)<sup>2</sup> + (0 − 2)<sup>2</sup></span> = 2√<span class="ov">2</span></span>。</li>
+              </ul>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">20</span>
+            <div class="m-body">
+              <ul class="m-parts">
+                <li><b>（1）</b>设 A 型号的单价为 <span class="f">a</span> 元，B 型号的单价为 <span class="f">b</span> 元。依题意得 <span class="f"><span class="sys"><span class="sys-rows"><span>4a + 5b = 955</span><span>2a + 6b = 810</span></span></span></span>，解得 <span class="f">a = 120</span>，<span class="f">b = 95</span>。即 A 型号单价 120 元，B 型号单价 95 元。</li>
+                <li><b>（2）</b>设采购 A 型号 <span class="f">m</span> 件，则采购 B 型号 <span class="f">(20 − m)</span> 件。由 <span class="f">80m + 60(20 − m) = 1400</span>，得 <span class="f">m = 10</span>。此时利润为 <span class="f fw">(120 − 80) × 10 + (95 − 60) × 10 = 750</span>（元），且 <span class="f">750 &gt; 700</span>，故能超过 700 元。</li>
+              </ul>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">21</span>
+            <div class="m-body">
+              <ul class="m-parts">
+                <li><b>（1）</b>由翻折得 <span class="f">∠EBD = ∠DBC = ∠EDB</span>，故 <span class="f">EB = ED</span>。设 <span class="f">CE = x</span>，则 <span class="f">EB = ED = 5 − x</span>。在 <span class="f">Rt△BCE</span> 中，<span class="f">x<sup>2</sup> + 3<sup>2</sup> = (5 − x)<sup>2</sup></span>，解得 <span class="f">x = <span class="frac"><span>8</span><span>5</span></span></span>，即 <span class="f">CE = <span class="frac"><span>8</span><span>5</span></span></span>。</li>
+                <li><b>（2）</b>由 <span class="f">DF = A′F</span>，<span class="f">∠A′ = ∠D = 90°</span>，<span class="f">∠A′FE = ∠DFP</span>，得 <span class="f">△A′EF ≌ △DPF</span>。设 <span class="f">CE = x</span>，通过勾股定理推导得 <span class="f">CE = <span class="frac"><span>5</span><span>2</span></span></span>。</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+
+        <div class="ans-h">五、解答题三<span>第 22—23 题 · 第 22 题 11 分，第 23 题 13 分 · 共 24 分</span></div>
+        <ul class="m-list">
+          <li class="m-item">
+            <span class="m-no">22</span>
+            <div class="m-body">
+              <ul class="m-parts">
+                <li><b>（1）</b>对偶式为 <span class="f">n = √<span class="ov">5</span> + √<span class="ov">3</span></span>，<span class="f">m × n = (√<span class="ov">5</span>)<sup>2</sup> − (√<span class="ov">3</span>)<sup>2</sup> = 2</span>。</li>
+                <li><b>（2）</b><span class="f fw"><span class="nw">(√<span class="ov">x + 32</span> + √<span class="ov">x + 12</span>)</span><span class="nw">(√<span class="ov">x + 32</span> − √<span class="ov">x + 12</span>)</span> = 20</span>。已知两式之和为 10，得两式之差为 2，联立解得 <span class="f">x = 4</span>。</li>
+                <li><b>（3）</b><span class="f fw"><span class="nw">(√<span class="ov">x<sup>2</sup> + 9</span> + √<span class="ov">x<sup>2</sup> + 2</span>)</span><span class="nw">(√<span class="ov">x<sup>2</sup> + 9</span> − √<span class="ov">x<sup>2</sup> + 2</span>)</span> = 7</span>。已知两式之和为 7，得两式之差为 1，联立得 <span class="f">√<span class="ov">x<sup>2</sup> + 9</span> = 4</span>，解得 <span class="f">x = ±√<span class="ov">7</span></span>。经检验，<span class="f">x = ±√<span class="ov">7</span></span> 为原方程的解。</li>
+              </ul>
+            </div>
+          </li>
+          <li class="m-item">
+            <span class="m-no">23</span>
+            <div class="m-body">
+              <ul class="m-parts">
+                <li><b>（1）</b>由 <span class="f">A(3, 0)</span>，<span class="f">B(0, 4)</span>，折叠得 <span class="f">AD = AB = 5</span>，故 <span class="f">D(8, 0)</span>。设 <span class="f">C(0, c)</span>，由 <span class="f">CD = BC</span> 得 <span class="f">8<sup>2</sup> + c<sup>2</sup> = (4 − c)<sup>2</sup></span>，解得 <span class="f nw">c = −6</span>，故 <span class="f nw">C(0, −6)</span>。</li>
+                <li><b>（2）</b><span class="f">S<sub>△OCD</sub> = <span class="frac"><span>1</span><span>2</span></span> × 8 × 6 = 24</span>，<span class="f">S<sub>△MAB</sub> = <span class="frac"><span>1</span><span>3</span></span> × 24 = 8</span>。设 <span class="f">M(0, m)</span>，则 <span class="f"><span class="frac"><span>1</span><span>2</span></span> × |4 − m| × 3 = 8</span>，解得 <span class="f nw">m = −<span class="frac"><span>4</span><span>3</span></span></span> 或 <span class="f nw">m = <span class="frac"><span>28</span><span>3</span></span></span>，故 <span class="f nw">M(0, −<span class="frac"><span>4</span><span>3</span></span>)</span> 或 <span class="f nw">M(0, <span class="frac"><span>28</span><span>3</span></span>)</span>。</li>
+                <li><b>（3）</b>存在，符合条件的 <span class="f">P</span> 点坐标为 <span class="f">(7, 3)</span>、<span class="f">(4, 7)</span>、<span class="f">(<span class="frac"><span>7</span><span>2</span></span>, <span class="frac"><span>7</span><span>2</span></span>)</span>。</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 
-  <!-- ===== 英语答案：仅收录 Unit 7 When Tomorrow Comes 英语试卷答案 ===== -->
+  <!-- ===== 英语答案：收录 Unit 7 When Tomorrow Comes 英语试卷答案 ===== -->
   <div class="apanel" id="p-yy">
-    <!-- 英语试卷答案：包含 Section A Period 1、Period 2 与单元语法专练三部分 -->
+    <!-- 英语试卷答案：包含 Section A Period 1、Section A Period 2 与单元语法专练三部分 -->
     <div class="card" style="--c:#6b4fa8">
       <h3><span class="dot"></span>英语试卷答案<em>Unit 7 When Tomorrow Comes</em></h3>
 
@@ -693,11 +960,11 @@
     </div>
   </div>
 
-  <!-- ===== 生物答案：以《消化与吸收》为中心主题绘制标准思维导图 ===== -->
+  <!-- ===== 生物答案：以《消化与吸收》为中心主题绘制思维导图 ===== -->
   <div class="apanel" id="p-sw">
     <div class="card" style="--c:#3f8a5a">
       <h3><span class="dot"></span>《消化与吸收》思维导图<em>可直接照此绘制</em></h3>
-      <!-- 思维导图：中心主题向左右展开六个一级分支，分支内以圆点列出知识要点。 -->
+      <!-- 思维导图：中心主题向左右两侧展开六个一级分支，各分支以列表形式呈现知识要点。 -->
       <div class="mm-board">
         <svg class="mm-links" aria-hidden="true"></svg>
 
@@ -767,7 +1034,7 @@
     </div>
   </div>
 
-  <!-- ===== 地理答案：收录地理试卷选择题（1—30）和非选择题（31—32）参考答案 ===== -->
+  <!-- ===== 地理答案：收录地理试卷选择题（第 1 至 30 题）及非选择题（第 31 至 32 题）参考答案 ===== -->
   <div class="apanel" id="p-dl">
     <div class="card" style="--c:#2f8089">
       <h3><span class="dot"></span>地理试卷答案<em>选择题 · 非选择题</em></h3>
@@ -790,7 +1057,7 @@
     </div>
   </div>
 
-  <!-- ===== 道法答案：收录道法试卷选择题（1—20）及非选择题（21—23）参考答案 ===== -->
+  <!-- ===== 道法答案：收录道法试卷选择题（第 1 至 20 题）及非选择题（第 21 至 23 题）参考答案 ===== -->
   <div class="apanel" id="p-df">
     <div class="card" style="--c:#a8742c">
       <h3><span class="dot"></span>道法试卷答案<em>选择题 · 非选择题</em></h3>
@@ -812,7 +1079,7 @@
     </div>
   </div>
 
-  <!-- ===== 物理答案：本周暂无物理作业，以文字说明形式呈现 ===== -->
+  <!-- ===== 物理答案：本周无物理作业，以文字说明形式呈现 ===== -->
   <div class="apanel" id="p-wl">
     <div class="card" style="--c:#21618c">
       <h3><span class="dot"></span>物理答案</h3>
@@ -820,7 +1087,7 @@
     </div>
   </div>
 
-  <!-- ===== 历史答案：本周暂无历史作业，以文字说明形式呈现 ===== -->
+  <!-- ===== 历史答案：本周无历史作业，以文字说明形式呈现 ===== -->
   <div class="apanel" id="p-ls">
     <div class="card" style="--c:#7d5a50">
       <h3><span class="dot"></span>历史答案</h3>
@@ -835,11 +1102,11 @@
 <footer>
   <p><b>说明：</b>本页收录第 16 周作业清单与各科答案。</p>
   <p>页面支持打印：浏览器「打印 / 另存为 PDF」时会隐藏导航与按钮，可直接印成清单。</p>
-  <p><b>版本：</b>12 月 19 日最新版，已收录地理试卷答案、道法试卷答案与生物《消化与吸收》思维导图。</p>
+  <p><b>版本：</b>12 月 19 日最新版，已新增数学试卷答案，涵盖选择题、填空题与解答题。</p>
 </footer>
 
 <script>
-  /* ===== 作业清单：负责勾选状态的读取与写入，并保存至本机存储 ===== */
+  /* ===== 作业清单：负责读取与写入勾选状态，并将状态保存至本机存储 ===== */
   const STORE_TASK = 'hw-w15-done';
   const checks = Array.from(document.querySelectorAll('.task input'));
   const pgCount = document.getElementById('pgCount');
@@ -858,8 +1125,8 @@
     try { localStorage.setItem(STORE_TASK, JSON.stringify(data)); } catch (e) {}
   }
 
-  /* 依据勾选结果同步更新条目样式、状态标签以及进度面板数值。 */
-  /* 进度面板的数值包含已完成项数、完成百分比与进度条宽度。 */
+  /* 根据勾选结果同步更新条目样式、状态标签以及进度面板数值。 */
+  /* 进度面板数值包括已完成项数、完成百分比与进度条宽度。 */
   function renderProgress(){
     const total = checks.length;
     let done = 0;
@@ -899,7 +1166,7 @@
     renderProgress();
   });
 
-  /* ===== 视图切换：切换作业清单与作业答案视图，并同步更新地址栏标识 ===== */
+  /* ===== 视图切换：在作业清单与作业答案之间切换，并同步更新地址栏标识 ===== */
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const views = Array.from(document.querySelectorAll('.view'));
 
@@ -928,7 +1195,7 @@
     apanels.forEach(p => p.classList.toggle('on', p.id === btn.dataset.panel));
   }));
 
-  /* ===== 生物思维导图：测量中心主题与各分支卡片的版面位置并绘制连线 ===== */
+  /* ===== 生物思维导图：测量中心主题与各分支卡片的版面位置并绘制连接线 ===== */
   const mmBoard = document.querySelector('.mm-board');
 
   if (mmBoard) {
@@ -937,7 +1204,7 @@
     const SVG_NS = 'http://www.w3.org/2000/svg';
     let mmFrame = 0;
 
-    /* 绘制中心主题至各一级分支的贝塞尔曲线与端点圆点，纵向排版时跳过。 */
+    /* 绘制中心主题至各一级分支的贝塞尔曲线与端点圆点；纵向排版时不绘制连线。 */
     function drawMindMap(){
       if (!mmSvg || !mmCore) return;
       const board = mmBoard.getBoundingClientRect();
@@ -982,7 +1249,7 @@
       });
     }
 
-    /* 将同一帧内的多次重绘请求合并处理，避免频繁触发重排。 */
+    /* 将同一帧内的多次重绘请求合并处理，以减少频繁重排。 */
     function requestMindMapDraw(){
       cancelAnimationFrame(mmFrame);
       mmFrame = requestAnimationFrame(drawMindMap);
