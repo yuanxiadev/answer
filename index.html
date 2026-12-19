@@ -6,7 +6,7 @@
 <title>第16周周末作业答案</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
-  /* ===== 版式基础：定义配色变量、页面背景、全局字体及行高规范 ===== */
+  /* ===== 版式基础：集中定义配色变量、页面背景、全局字体以及行高 ===== */
   :root{
     --paper:#f7f6f2;
     --card:#ffffff;
@@ -35,7 +35,7 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ===== 顶部标题区：呈现周次、日期范围及页面标题 ===== */
+  /* ===== 顶部标题区：呈现周次、日期范围与页面标题 ===== */
   .hero{max-width:900px;margin:0 auto;padding:52px 26px 24px;}
   .kicker{
     display:inline-flex;align-items:center;gap:9px;
@@ -82,7 +82,7 @@
   }
   .meta span b{color:var(--accent);font-weight:600;}
 
-  /* ===== 导航栏：提供视图切换入口，页面滚动时固定于视口顶部 ===== */
+  /* ===== 导航栏：提供视图切换入口，页面滚动时吸附于视口顶部 ===== */
   .navwrap{
     position:sticky;top:0;z-index:20;
     background:rgba(247,246,242,.93);
@@ -110,7 +110,7 @@
   }
   .sec-head p{margin:0;font-size:13.5px;color:var(--ink-3);}
 
-  /* ===== 作业清单：以列表条目列出各项作业，支持逐项勾选与状态切换 ===== */
+  /* ===== 作业清单：以列表条目展示各项作业，支持逐项勾选和状态切换 ===== */
   .tasks{display:flex;flex-direction:column;gap:10px;}
   .task{
     position:relative;display:flex;align-items:center;gap:14px;
@@ -158,8 +158,8 @@
   .reset:hover{color:var(--accent);border-color:var(--accent);}
   .tools .note-s{font-size:12.5px;color:var(--ink-3);}
 
-  /* ===== 作业答案：设置学科切换按钮，为各学科配置独立答案面板 ===== */
-  /* 学科按钮的 data-panel 属性与答案面板的 id 属性保持一一对应。 */
+  /* ===== 作业答案：设置学科切换按钮，为各学科分别配置独立的答案面板 ===== */
+  /* 学科按钮的 data-panel 属性与答案面板的 id 属性一一对应。 */
   .subjbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
   .sbtn{
     appearance:none;font-family:inherit;cursor:pointer;
@@ -191,67 +191,74 @@
     color:var(--ink-3);margin-left:auto;
   }
 
-  /* ===== 生物思维导图：呈现导图的主干、分支结构与流程关系 ===== */
-  .mm-root{
-    display:inline-flex;align-items:center;gap:10px;
-    background:linear-gradient(135deg,#3f8a5a,#2f6d4a);color:#fff;
-    font-family:"Noto Serif SC",serif;font-size:18px;font-weight:700;letter-spacing:.08em;
-    padding:10px 22px;border-radius:12px;margin-bottom:22px;
-    box-shadow:0 8px 20px -14px rgba(47,109,74,.9);
+  /* ===== 生物思维导图：以中心主题配合左右分支呈现《消化与吸收》的知识结构 ===== */
+  /* 导图版面：采用三列网格布局，左、右两列放置分支，中列放置中心主题。 */
+  .mm-board{
+    position:relative;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    grid-template-areas:"l c r";
+    align-items:center;
+    column-gap:44px;
+    padding:12px 4px 8px;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
   }
-  .mm-root span{font-size:11px;font-weight:400;letter-spacing:.14em;opacity:.85;}
-  .branches{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:12px;
+  /* 连线图层：由脚本按照中心主题与各分支卡片的实际位置绘制连接曲线。 */
+  .mm-links{
+    position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;z-index:0;overflow:visible;
   }
-  .branch{
-    position:relative;background:#fbfdfb;border:1px solid #dce8df;
-    border-left:3px solid #4b8f66;border-radius:0 12px 12px 0;
-    padding:14px 16px 13px;
+  .mm-col{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;min-width:0;}
+  .mm-l{grid-area:l;}
+  .mm-r{grid-area:r;}
+  /* 中心主题：位于左右分支之间，作为整幅思维导图的起点。 */
+  .mm-core{
+    grid-area:c;position:relative;z-index:2;
+    width:136px;height:136px;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    text-align:center;color:#fff;
+    background:radial-gradient(circle at 32% 28%,#4c9a6d,#2c6a48 74%);
+    box-shadow:0 0 0 7px rgba(63,138,90,.12),0 16px 28px -18px rgba(44,106,72,.95);
+    font-family:"Noto Serif SC","Songti SC",serif;
   }
-  .branch h4{
-    margin:0 0 9px;font-size:14.5px;font-weight:700;color:#2c5f42;
-    letter-spacing:.02em;display:flex;align-items:baseline;gap:8px;
+  .mm-core b{font-size:20px;font-weight:900;letter-spacing:.08em;line-height:1.3;}
+  .mm-core span{font-size:10.5px;font-weight:400;letter-spacing:.14em;opacity:.85;line-height:1.4;}
+  /* 一级分支卡片：边框与标记颜色由 --bc、--bl 两个变量控制。 */
+  .mm-branch{
+    position:relative;background:#fff;
+    border:1px solid var(--bl,#cfe2d6);border-radius:14px;
+    padding:11px 14px 12px 17px;
+    box-shadow:0 1px 2px rgba(26,34,48,.03),0 12px 24px -22px rgba(26,34,48,.45);
+    text-align:left;
   }
-  .branch h4 i{
-    font-style:normal;font-family:"Times New Roman",serif;
-    font-size:12px;color:#7da38c;letter-spacing:.06em;
+  .mm-branch::before{
+    content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:4px;
+    border-radius:0 4px 4px 0;background:var(--bc,#3f8a5a);
   }
-  .branch ul{margin:0;padding-left:16px;list-style:none;}
-  .branch li{
-    position:relative;font-size:14.2px;line-height:1.78;color:var(--ink-2);
-    margin-bottom:6px;
+  .mm-l .mm-branch::before{left:auto;right:-1px;border-radius:4px 0 0 4px;}
+  .mm-branch h4{
+    margin:0 0 7px;font-size:14.5px;font-weight:700;letter-spacing:.02em;line-height:1.4;
+    color:var(--bc,#2f5f45);display:flex;align-items:center;gap:8px;
   }
-  .branch li:last-child{margin-bottom:0;}
-  .branch li::before{
-    content:"";position:absolute;left:-13px;top:.68em;
-    width:5px;height:1px;background:#b9cdc0;
+  .mm-branch h4 i{
+    flex:none;width:20px;height:20px;border-radius:50%;
+    display:grid;place-items:center;
+    font-style:normal;font-family:"Times New Roman",serif;font-size:11.5px;font-weight:700;
+    color:#fff;background:var(--bc,#3f8a5a);
   }
-  .branch li b{color:#2f5f45;font-weight:600;}
-  .branch li ul{margin:5px 0 0;padding-left:14px;}
-  .branch li li{font-size:13.6px;color:var(--ink-3);}
-  .branch li li::before{background:#cfdcd3;}
-  .flow{
-    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-    font-size:14px;color:var(--ink-2);margin:0;
+  .mm-branch ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;}
+  .mm-branch li{
+    position:relative;padding-left:12px;
+    font-size:13.6px;line-height:1.72;color:var(--ink-2);
   }
-  .flow span{
-    background:#eef4f0;border:1px solid #d9e5dd;border-radius:8px;
-    padding:5px 11px;color:#2f5f45;font-weight:500;
+  .mm-branch li::before{
+    content:"";position:absolute;left:0;top:.74em;width:5px;height:5px;border-radius:50%;
+    background:var(--bc,#3f8a5a);opacity:.6;
   }
-  .flow i{font-style:normal;color:#a9bcb0;font-size:13px;}
+  .mm-branch li b{color:var(--ink);font-weight:600;}
 
-  /* ===== 易错点提示：汇总列出需重点核对的知识要点 ===== */
-  .warn{
-    background:#fdf1ee;border:1px solid #f2d9d2;border-radius:12px;
-    padding:13px 16px;margin:0;
-  }
-  .warn h4{margin:0 0 8px;font-size:14px;color:#a2503f;font-weight:700;letter-spacing:.02em;}
-  .warn ul{margin:0;padding-left:17px;}
-  .warn li{font-size:14px;color:#7c4a3f;line-height:1.8;margin-bottom:5px;}
-  .warn li:last-child{margin-bottom:0;}
-
-  /* ===== 答案正文：规范分节标题、客观题标签及主观题答案列表样式 ===== */
+  /* ===== 答案正文：规定分节标题、客观题标签与主观题答案列表的样式 ===== */
   .ans-h{
     font-size:14.5px;font-weight:700;color:var(--ink);
     margin:20px 0 10px;letter-spacing:.02em;
@@ -290,7 +297,7 @@
   }
   .ans-note b{color:var(--ink);font-weight:600;}
 
-  /* ===== 答案正文块：以整段文本呈现答案内容，保留原始换行与空格 ===== */
+  /* ===== 答案正文块：以整段文本形式呈现答案，并保留原始换行与空格 ===== */
   .ans-text{
     white-space:pre-wrap;font-size:14.5px;line-height:1.9;color:var(--ink-2);
     background:#fdfdfb;border:1px solid var(--line);border-radius:10px;
@@ -298,8 +305,8 @@
   }
   .ans-text.empty{color:var(--ink-3);font-size:14px;}
 
-  /* ===== 页脚：说明页面用途和打印方式 ===== */
-  /* 页脚与主体保持相同宽度，底部预留适度留白。 */
+  /* ===== 页脚：注明页面用途与打印方式 ===== */
+  /* 页脚保持与主体一致的宽度，底部预留适度留白。 */
   footer{
     max-width:900px;margin:0 auto;padding:20px 26px 64px;
     border-top:1px solid var(--line);
@@ -307,15 +314,29 @@
   }
   footer b{color:var(--ink-2);font-weight:600;}
 
-  /* ===== 打印样式：隐藏导航和交互控件，按纸质版面重新排版 ===== */
+  /* ===== 打印样式：隐藏导航与交互控件，按照纸质版面重新排版 ===== */
   @media print{
     body{background:#fff;font-size:11.5pt;}
     .navwrap,.tools,.subjbar,.panel-progress .bar{display:none;}
     .hero{padding:0 0 10px;}
     main{padding:0;max-width:none;}
-    .task,.card,.branch{break-inside:avoid;box-shadow:none;}
+    .task,.card,.mm-board,.mm-branch{break-inside:avoid;box-shadow:none;}
   }
-  /* ===== 窄屏适配：压缩页面留白，同步调整字号和间距 ===== */
+  /* ===== 导图窄屏适配：中心主题移至顶部，各分支改为纵向排列 ===== */
+  @media (max-width:760px){
+    .mm-board{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "r" "l";row-gap:14px;column-gap:0;padding:4px 0 2px;}
+    .mm-core{
+      justify-self:center;width:auto;height:auto;border-radius:14px;padding:10px 26px;
+      flex-direction:row;gap:9px;
+      box-shadow:0 0 0 5px rgba(63,138,90,.12),0 12px 22px -18px rgba(44,106,72,.95);
+    }
+    .mm-core b{font-size:18px;}
+    .mm-core span{font-size:10.5px;letter-spacing:.08em;}
+    .mm-links{display:none;}
+    .mm-branch{padding:11px 13px 11px 16px;border-radius:12px;}
+    .mm-l .mm-branch::before{left:-1px;right:auto;border-radius:0 4px 4px 0;}
+  }
+  /* ===== 窄屏适配：压缩页面留白，同时调整字号与间距 ===== */
   @media (max-width:640px){
     .hero{padding:36px 18px 18px;}
     main{padding:20px 16px 34px;}
@@ -325,9 +346,8 @@
     .card{padding:16px 16px;border-radius:14px;}
     .card h3{font-size:16px;}
     .tab{padding:7px 13px;font-size:14px;}
-    .mm-root{font-size:16px;padding:9px 18px;}
   }
-  /* ===== 窄屏防溢出：限制元素最大宽度，使长内容可自动折行 ===== */
+  /* ===== 窄屏防溢出：限制元素最大宽度，使长内容可以自动折行 ===== */
   html{overflow-x:hidden;}
   *,*::before,*::after{box-sizing:border-box;max-width:100%;}
   .ans-text,.ans-list li,.ans-note,.desc{word-break:break-word;}
@@ -335,7 +355,7 @@
 </head>
 <body>
 
-<!-- ===== 顶部区域：呈现周次、日期范围、完成进度及基本信息 ===== -->
+<!-- ===== 顶部区域：展示周次、日期范围、完成进度和基本信息 ===== -->
 <header class="hero">
   <div class="kicker">第16周周末作业答案</div>
   <h1>本周作业清单与答案
@@ -356,10 +376,11 @@
     <span>截止时间 <b>周日 12.21</b></span>
     <span>科目 <b>8 科</b></span>
     <span>答案 <b>按学科分栏</b></span>
+    <span>版本 <b>12.19 最新版</b></span>
   </div>
 </header>
 
-<!-- ===== 视图切换导航：用于在作业清单与作业答案视图之间切换 ===== -->
+<!-- ===== 视图切换导航：用于切换作业清单与作业答案两个视图 ===== -->
 <div class="navwrap">
   <nav class="nav">
     <button class="tab on" data-view="v1" aria-controls="v1">作业清单</button>
@@ -369,7 +390,7 @@
 
 <main>
 
-<!-- ================= 视图一：第 16 周作业清单与完成进度 ================= -->
+<!-- ================= 视图一：第 16 周作业清单及完成进度 ================= -->
 <section class="view on" id="v1">
   <div class="sec-head">
     <h2>第16周作业清单</h2>
@@ -450,7 +471,7 @@
   </div>
 </section>
 
-<!-- ================= 视图二：第 16 周各学科作业答案（语数英生地道物历顺序） ================= -->
+<!-- ================= 视图二：第 16 周各学科作业答案（按语数英生地道物历排序） ================= -->
 <section class="view" id="v2">
   <div class="sec-head">
     <h2>第 16 周作业答案</h2>
@@ -468,9 +489,9 @@
     <button class="sbtn" data-panel="p-ls" style="--c:#7d5a50">历史</button>
   </div>
 
-  <!-- ===== 语文答案：收录语文练习册与语文试卷两份答案 ===== -->
+  <!-- ===== 语文答案：收录语文练习册答案与语文试卷答案 ===== -->
   <div class="apanel on" id="p-yw">
-    <!-- 语文练习册答案：依次编排课前预习、课堂探究、课后提升三个板块 -->
+    <!-- 语文练习册答案：按课前预习、课堂探究、课后提升三个板块依次编排 -->
     <div class="card" style="--c:#b5483c">
       <h3><span class="dot"></span>语文练习册答案<em>《生于忧患，死于安乐》</em></h3>
 
@@ -553,10 +574,10 @@
       </ul>
     </div>
 
-    <!-- 语文试卷答案：按基础运用、阅读探究、名著阅读三大题整理 -->
+    <!-- 语文试卷答案：按基础运用、阅读探究和名著阅读三大题整理 -->
     <div class="card" style="--c:#b5483c">
       <h3><span class="dot"></span>语文试卷答案<em>基础 · 阅读 · 名著</em></h3>
-      <!-- 试卷答案正文依照原卷题号顺序排列，换行与空格由样式保留。 -->
+      <!-- 试卷答案正文依原卷题号顺序排列，原有换行与空格由样式保留。 -->
       <div class="ans-text">一、
 1.（1）去年天气旧亭台　夕阳西下几时回　（2）晴川历历汉阳树　日暮乡关何处是　（3）天时不如地利　地利不如人和
 （4）大漠孤烟直　长河落日圆　甲光向日金鳞开　回清倒影　绝巘多生怪柏　山随平野尽
@@ -581,7 +602,7 @@
     </div>
   </div>
 
-  <!-- ===== 数学答案：数学试卷答案待整理，此处仅作占位提示 ===== -->
+  <!-- ===== 数学答案：数学试卷答案待整理，此处仅作占位说明 ===== -->
   <div class="apanel" id="p-sx">
     <div class="card" style="--c:#2f6db5">
       <h3><span class="dot"></span>数学答案</h3>
@@ -589,9 +610,9 @@
     </div>
   </div>
 
-  <!-- ===== 英语答案：仅收录 Unit 7 When Tomorrow Comes 英语试卷答案 ===== -->
+  <!-- ===== 英语答案：仅收录 Unit 7 When Tomorrow Comes 的英语试卷答案 ===== -->
   <div class="apanel" id="p-yy">
-    <!-- 英语试卷答案：涵盖 Section A Period 1、Period 2 与单元语法专练三个板块 -->
+    <!-- 英语试卷答案：包含 Section A Period 1、Period 2 以及单元语法专练三部分 -->
     <div class="card" style="--c:#6b4fa8">
       <h3><span class="dot"></span>英语试卷答案<em>Unit 7 When Tomorrow Comes</em></h3>
 
@@ -672,89 +693,81 @@
     </div>
   </div>
 
-  <!-- ===== 生物答案：以思维导图梳理《植物》知识结构并附易错点说明 ===== -->
+  <!-- ===== 生物答案：以《消化与吸收》为中心主题的标准思维导图 ===== -->
   <div class="apanel" id="p-sw">
     <div class="card" style="--c:#3f8a5a">
-      <h3><span class="dot"></span>《植物》思维导图<em>可直接照此绘制</em></h3>
-      <div class="mm-root">植物<span>PLANTS</span></div>
+      <h3><span class="dot"></span>《消化与吸收》思维导图<em>可直接照此绘制</em></h3>
+      <!-- 思维导图：中心主题向左右展开六个一级分支，各分支以圆点列出要点。 -->
+      <div class="mm-board">
+        <svg class="mm-links" aria-hidden="true"></svg>
 
-      <div class="branches">
-        <div class="branch">
-          <h4>一、植物的主要类群<i>01</i></h4>
-          <ul>
-            <li><b>藻类植物</b>：无根、茎、叶的分化，多生活在水中，如衣藻、水绵、海带</li>
-            <li><b>苔藓植物</b>：有茎和叶，只有假根，体内无输导组织，可作空气污染指示植物，如葫芦藓</li>
-            <li><b>蕨类植物</b>：有根、茎、叶，有输导组织和机械组织，靠孢子繁殖，如蕨、贯众、满江红</li>
-            <li><b>种子植物</b>：能产生种子
-              <ul>
-                <li>裸子植物：种子裸露，无果皮包被，如松、杉、柏、银杏</li>
-                <li>被子植物：种子外有果皮包被，有花和果实，种类最多、分布最广</li>
-              </ul>
-            </li>
-          </ul>
+        <div class="mm-col mm-l">
+          <div class="mm-branch" style="--bc:#6b4fa8;--bl:#e2dbf0">
+            <h4><i>四</i>营养物质的吸收</h4>
+            <ul>
+              <li><b>胃</b>：吸收少量水、无机盐和酒精</li>
+              <li><b>小肠</b>：吸收葡萄糖、氨基酸、甘油、脂肪酸、水、无机盐和维生素，是吸收的主要场所</li>
+              <li><b>大肠</b>：吸收少量水、无机盐和部分维生素</li>
+              <li>水、无机盐、维生素等小分子物质可不经消化直接被吸收</li>
+            </ul>
+          </div>
+          <div class="mm-branch" style="--bc:#a8742c;--bl:#eee0c9">
+            <h4><i>五</i>小肠适于消化吸收的特点</h4>
+            <ul>
+              <li><b>长</b>：成人小肠长 5～6 米</li>
+              <li><b>大</b>：内表面有许多环形皱襞和小肠绒毛，大大增加消化吸收的表面积</li>
+              <li><b>薄</b>：小肠绒毛壁和毛细血管壁都很薄，只由一层上皮细胞构成</li>
+              <li><b>多</b>：小肠内有肠液、胰液、胆汁等多种消化液，绒毛内有丰富的毛细血管</li>
+            </ul>
+          </div>
+          <div class="mm-branch" style="--bc:#9e3d52;--bl:#f0d5dc">
+            <h4><i>六</i>易错辨析</h4>
+            <ul>
+              <li>肝脏是人体最大的消化腺，分泌的胆汁<b>不含消化酶</b>，只能乳化脂肪</li>
+              <li>淀粉在<b>口腔</b>开始消化，蛋白质在<b>胃</b>开始消化，脂肪在<b>小肠</b>开始消化</li>
+              <li>胆囊只储存胆汁，并不分泌胆汁</li>
+              <li>咽和食道基本没有消化、吸收功能</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="branch">
-          <h4>二、植物体的结构层次<i>02</i></h4>
-          <p class="flow">
-            <span>细胞</span><i>→</i><span>组织</span><i>→</i><span>器官</span><i>→</i><span>植物体</span>
-          </p>
-          <ul>
-            <li><b>组织</b>：保护组织、营养组织、输导组织、机械组织、分生组织</li>
-            <li><b>营养器官</b>：根、茎、叶，负责吸收、运输和制造有机物</li>
-            <li><b>生殖器官</b>：花、果实、种子，与繁殖后代有关</li>
-            <li>植物体没有“系统”这一层次，这是与动物体的主要区别</li>
-          </ul>
-        </div>
+        <div class="mm-core"><b>消化与吸收</b><span>七年级下册</span></div>
 
-        <div class="branch">
-          <h4>三、被子植物的一生<i>03</i></h4>
-          <ul>
-            <li><b>种子萌发</b>：需要一定的水分、充足的空气和适宜的温度，与光照无关</li>
-            <li><b>植株生长</b>：根尖的分生区细胞分裂、伸长区细胞伸长；芽发育成枝条</li>
-            <li><b>开花结果</b>：传粉 → 受精 → 子房发育成果实、胚珠发育成种子</li>
-            <li>缺少含氮、磷、钾的无机盐时，植株会出现相应的生长不良</li>
-          </ul>
+        <div class="mm-col mm-r">
+          <div class="mm-branch" style="--bc:#2f7a52;--bl:#cfe4d6">
+            <h4><i>一</i>消化系统的组成</h4>
+            <ul>
+              <li><b>消化道</b>：口腔→咽→食道→胃→小肠→大肠→肛门</li>
+              <li><b>消化道外的消化腺</b>：唾液腺、肝脏、胰腺，经导管开口于消化道</li>
+              <li><b>消化道壁内的消化腺</b>：胃腺、肠腺，直接开口于消化道</li>
+            </ul>
+          </div>
+          <div class="mm-branch" style="--bc:#c0562f;--bl:#f3d9cf">
+            <h4><i>二</i>食物的消化</h4>
+            <ul>
+              <li><b>物理性消化</b>：牙齿的咀嚼、舌的搅拌、胃肠的蠕动</li>
+              <li><b>化学性消化</b>：消化液中的酶把大分子有机物分解为小分子物质</li>
+              <li><b>淀粉</b>：口腔（唾液）→麦芽糖 → 小肠（胰液、肠液）→葡萄糖</li>
+              <li><b>蛋白质</b>：胃（胃液）→多肽 → 小肠（胰液、肠液）→氨基酸</li>
+              <li><b>脂肪</b>：小肠（胆汁乳化）→脂肪微粒 → 小肠（胰液、肠液）→甘油和脂肪酸</li>
+            </ul>
+          </div>
+          <div class="mm-branch" style="--bc:#2a6f97;--bl:#d3e4ee">
+            <h4><i>三</i>消化腺与消化液</h4>
+            <ul>
+              <li><b>唾液腺→唾液</b>：含唾液淀粉酶，能把淀粉初步分解为麦芽糖</li>
+              <li><b>胃腺→胃液</b>：含胃蛋白酶，能初步消化蛋白质</li>
+              <li><b>肝脏→胆汁</b>：人体最大的消化腺，胆汁不含消化酶，能乳化脂肪</li>
+              <li><b>胰腺→胰液</b>：含消化糖类、蛋白质和脂肪的多种酶</li>
+              <li><b>肠腺→肠液</b>：含消化糖类、蛋白质和脂肪的多种酶</li>
+            </ul>
+          </div>
         </div>
-
-        <div class="branch">
-          <h4>四、三大生理作用<i>04</i></h4>
-          <ul>
-            <li><b>光合作用</b>：在叶绿体中进行，原料是二氧化碳和水，产物是有机物和氧气，把光能转变成化学能</li>
-            <li><b>呼吸作用</b>：在线粒体中进行，分解有机物、释放能量，所有活细胞昼夜都在进行</li>
-            <li><b>蒸腾作用</b>：水分以水蒸气的形式从气孔散失，促进水分吸收与运输，降低叶片温度</li>
-            <li>三者关系：光合作用制造并储存有机物，呼吸作用分解有机物供能，蒸腾作用为水分运输提供动力</li>
-          </ul>
-        </div>
-
-        <div class="branch">
-          <h4>五、植物在生物圈中的作用<i>05</i></h4>
-          <ul>
-            <li><b>生产者</b>：通过光合作用制造有机物，为其他生物提供食物和能量</li>
-            <li><b>维持碳氧平衡</b>：吸收二氧化碳、释放氧气</li>
-            <li><b>参与水循环</b>：蒸腾作用提高大气湿度、增加降水</li>
-            <li><b>保持水土</b>：根系固着土壤，枝叶减缓雨水冲刷</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3><span class="dot" style="background:#a2503f"></span>思维导图易错点</h3>
-      <div class="warn">
-        <h4>绘制与作答时重点核对</h4>
-        <ul>
-          <li>苔藓植物只有<b>假根</b>，没有真正的根，体内也没有输导组织，不要与蕨类混为一谈。</li>
-          <li>蕨类植物靠<b>孢子</b>繁殖，不属于种子植物；“松果”不是果实，裸子植物没有果实。</li>
-          <li>光合作用只在<b>有叶绿体的细胞</b>且<b>有光</b>时进行；呼吸作用所有活细胞昼夜进行。</li>
-          <li>植物体的结构层次中没有<b>系统</b>，写成“细胞→组织→器官→系统→植物体”即失分。</li>
-          <li>种子萌发不需要光照，但必须有水分、空气和适宜温度，三者缺一不可。</li>
-        </ul>
       </div>
     </div>
   </div>
 
-  <!-- ===== 地理答案：本周答案尚未整理，此处仅作占位说明 ===== -->
+  <!-- ===== 地理答案：本周答案暂未整理，此处仅作占位说明 ===== -->
   <div class="apanel" id="p-dl">
     <div class="card" style="--c:#2f8089">
       <h3><span class="dot"></span>地理答案</h3>
@@ -762,14 +775,29 @@
     </div>
   </div>
 
-  <!-- ===== 道法答案：本周答案尚未整理，此处仅作占位说明 ===== -->
+  <!-- ===== 道法答案：收录道法试卷选择题（1—20）和非选择题（21—23）参考答案 ===== -->
   <div class="apanel" id="p-df">
     <div class="card" style="--c:#a8742c">
-      <h3><span class="dot"></span>道法答案</h3>
-      <div class="ans-text empty">道法答案待整理</div>
+      <h3><span class="dot"></span>道法试卷答案<em>选择题 · 非选择题</em></h3>
+
+      <div class="ans-h">选择题<span>1—20</span></div>
+      <ul class="ans-grid">
+        <li><b>1</b>B</li><li><b>2</b>B</li><li><b>3</b>A</li><li><b>4</b>D</li><li><b>5</b>C</li>
+        <li><b>6</b>B</li><li><b>7</b>B</li><li><b>8</b>D</li><li><b>9</b>D</li><li><b>10</b>C</li>
+        <li><b>11</b>A</li><li><b>12</b>A</li><li><b>13</b>A</li><li><b>14</b>C</li><li><b>15</b>C</li>
+        <li><b>16</b>B</li><li><b>17</b>D</li><li><b>18</b>D</li><li><b>19</b>B</li><li><b>20</b>B</li>
+      </ul>
+
+      <div class="ans-h">非选择题<span>21—23</span></div>
+      <ul class="ans-list">
+        <li><b>21</b>（1）①网络暴力、“开盒”、AI换脸诈骗等乱象，会侵犯公民的个人信息、人格尊严、财产权益，损害个人合法利益；②网络谣言、网络水军、低俗戾气内容，污染网络生态环境，扰乱正常的网络公共秩序，消解社会善意；③容易误导公众认知，败坏社会风气，不利于凝聚社会共识，危害社会和谐稳定。<br>（2）①提高媒介素养，培养独立思辨能力，学会辨别各类网络信息，自觉抵制谣言、低俗、网暴等不良信息；②恪守道德，遵守法律；网络无限，自由有界；网络不是法外之地，每个人都应该对自己的网络言论负责；我们要文明互动、理性表达，拒绝网络暴力和欺凌；③积极传播网络正能量，主动分享正向内容；发现网络违法和不良信息，及时向有关部门举报。</li>
+        <li><b>22</b>（1）法律、纪律。<br>（2）小东的观点是错误的。①社会规则划定了自由的边界。自由不是随心所欲，它受道德、纪律、法律等社会规则的约束。公民在行使自由和权利的时候，不得损害国家的、社会的、集体的利益和其他公民的合法的自由和权利。②社会规则是人们享有自由的保障。人们建立规则的目的不是限制自由，而是保证每个人不越过自由的边界，促进社会有序运行。③小东认为“带不带电话手表是个人自由，学校无权约束”，忽视了自由受规则约束的事实。学校制定管理办法，是为了维护正常的教学秩序，保障学生的学习环境，并非限制自由，而是保障学生更好地享有学习自由。</li>
+        <li><b>23</b>（1）①珍视自由，就要珍惜宪法和法律赋予我们的权利。②珍视自由，必须依法行使权利。<br>（2）①公平是个人生存和发展的重要保障，能让人感受到尊严，激发潜能；公平是社会稳定和进步的重要基础，有利于协调利益关系、营造良好环境。②正义是社会文明的尺度，是法治追求的基本价值目标，是社会制度的重要价值，是社会和谐的基本条件。③法律是维护公平正义的有力保障，《无障碍环境建设法》为保障残疾人、老年人平等参与社会生活，促进全体成员共享发展成果提供了坚实法治保障。<br>（3）①践行平等，就要敢于抵制不平等的行为。②面对不平等现象，我们不能听之任之，应据理力争，必要时依法维权。</li>
+      </ul>
     </div>
   </div>
-  <!-- ===== 物理答案：本周暂无物理作业，以文字说明示出 ===== -->
+
+  <!-- ===== 物理答案：本周暂无物理作业，以文字说明形式示出 ===== -->
   <div class="apanel" id="p-wl">
     <div class="card" style="--c:#21618c">
       <h3><span class="dot"></span>物理答案</h3>
@@ -777,7 +805,7 @@
     </div>
   </div>
 
-  <!-- ===== 历史答案：本周暂无历史作业，以文字说明示出 ===== -->
+  <!-- ===== 历史答案：本周暂无历史作业，以文字说明形式示出 ===== -->
   <div class="apanel" id="p-ls">
     <div class="card" style="--c:#7d5a50">
       <h3><span class="dot"></span>历史答案</h3>
@@ -792,10 +820,11 @@
 <footer>
   <p><b>说明：</b>本页收录第 16 周作业清单与各科答案。</p>
   <p>页面支持打印：浏览器「打印 / 另存为 PDF」时会隐藏导航与按钮，可直接印成清单。</p>
+  <p><b>版本：</b>12 月 19 日最新版，已收录道法试卷答案与生物《消化与吸收》思维导图。</p>
 </footer>
 
 <script>
-  /* ===== 作业清单：负责读取与写入勾选状态，并保存于本机存储 ===== */
+  /* ===== 作业清单：负责读取、写入勾选状态，并保存到本机存储 ===== */
   const STORE_TASK = 'hw-w15-done';
   const checks = Array.from(document.querySelectorAll('.task input'));
   const pgCount = document.getElementById('pgCount');
@@ -814,7 +843,8 @@
     try { localStorage.setItem(STORE_TASK, JSON.stringify(data)); } catch (e) {}
   }
 
-  /* 依据勾选结果同步更新条目样式、状态标签和进度面板数值。 */
+  /* 根据勾选结果同步更新条目样式、状态标签和进度面板数值。 */
+  /* 进度面板的数值包括已完成项数、完成百分比及进度条宽度。 */
   function renderProgress(){
     const total = checks.length;
     let done = 0;
@@ -854,7 +884,7 @@
     renderProgress();
   });
 
-  /* ===== 视图切换：切换作业清单与作业答案视图，并同步地址栏标识 ===== */
+  /* ===== 视图切换：在作业清单与作业答案视图之间切换，并更新地址栏标识 ===== */
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const views = Array.from(document.querySelectorAll('.view'));
 
@@ -874,7 +904,7 @@
   const hash = (location.hash || '').replace('#', '');
   if (hash && document.getElementById(hash)) goView(hash, false);
 
-  /* ===== 学科切换：将学科按钮绑定至对应答案面板并处理切换交互 ===== */
+  /* ===== 学科切换：将各学科按钮绑定至相应答案面板，并处理切换交互 ===== */
   const sbtns = Array.from(document.querySelectorAll('.sbtn'));
   const apanels = Array.from(document.querySelectorAll('.apanel'));
 
@@ -882,6 +912,73 @@
     sbtns.forEach(b => b.classList.toggle('on', b === btn));
     apanels.forEach(p => p.classList.toggle('on', p.id === btn.dataset.panel));
   }));
+
+  /* ===== 生物思维导图：测量中心主题与各分支卡片的位置并据此绘制连线 ===== */
+  const mmBoard = document.querySelector('.mm-board');
+
+  if (mmBoard) {
+    const mmSvg = mmBoard.querySelector('.mm-links');
+    const mmCore = mmBoard.querySelector('.mm-core');
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    let mmFrame = 0;
+
+    /* 绘制中心主题至各一级分支的贝塞尔曲线和端点圆点；纵向排版时略过。 */
+    function drawMindMap(){
+      if (!mmSvg || !mmCore) return;
+      const board = mmBoard.getBoundingClientRect();
+      const core = mmCore.getBoundingClientRect();
+      if (!board.width || !core.width) return;
+
+      mmSvg.setAttribute('viewBox', '0 0 ' + board.width + ' ' + board.height);
+      while (mmSvg.firstChild) mmSvg.removeChild(mmSvg.firstChild);
+      if (window.matchMedia('(max-width: 760px)').matches) return;
+
+      const cx = core.left - board.left + core.width / 2;
+      const cy = core.top - board.top + core.height / 2;
+      const radius = core.width / 2 + 3;
+
+      mmBoard.querySelectorAll('.mm-col').forEach(col => {
+        const isLeft = col.classList.contains('mm-l');
+        const startX = cx + (isLeft ? -radius : radius);
+
+        col.querySelectorAll('.mm-branch').forEach(card => {
+          const rect = card.getBoundingClientRect();
+          const endX = (isLeft ? rect.right : rect.left) - board.left;
+          const endY = rect.top - board.top + rect.height / 2;
+          const midX = (startX + endX) / 2;
+          const color = getComputedStyle(card).getPropertyValue('--bc').trim() || '#3f8a5a';
+
+          const path = document.createElementNS(SVG_NS, 'path');
+          path.setAttribute('d', 'M' + startX + ' ' + cy + ' C' + midX + ' ' + cy + ' ' + midX + ' ' + endY + ' ' + endX + ' ' + endY);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', color);
+          path.setAttribute('stroke-width', '2.6');
+          path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('opacity', '.55');
+          mmSvg.appendChild(path);
+
+          const dot = document.createElementNS(SVG_NS, 'circle');
+          dot.setAttribute('cx', endX);
+          dot.setAttribute('cy', endY);
+          dot.setAttribute('r', '3.2');
+          dot.setAttribute('fill', color);
+          mmSvg.appendChild(dot);
+        });
+      });
+    }
+
+    /* 将同一帧内的多次重绘请求合并处理，以减少重排次数。 */
+    function requestMindMapDraw(){
+      cancelAnimationFrame(mmFrame);
+      mmFrame = requestAnimationFrame(drawMindMap);
+    }
+
+    if (window.ResizeObserver) new ResizeObserver(requestMindMapDraw).observe(mmBoard);
+    window.addEventListener('resize', requestMindMapDraw);
+    window.addEventListener('beforeprint', drawMindMap);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(requestMindMapDraw);
+    requestMindMapDraw();
+  }
 
 </script>
 </body>
