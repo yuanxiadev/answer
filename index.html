@@ -246,11 +246,48 @@
   .m-sol b{font-weight:600;color:var(--ink);}
   .m-title{font-size:13.5px;font-weight:700;color:var(--ink);}
   .m-essay-title{margin:0 0 8px;font-size:15px;line-height:1.6;}
+
+  /* ===== 作文横滑卡：多篇范文左右切换、页码圆点与翻页按钮 ===== */
+  .essay-wrap{position:relative;}
+  .essay-stage{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    scroll-padding-left:0;scroll-padding-right:0;
+  }
+  .essay-stage::-webkit-scrollbar{display:none;}
+  .essay-slide{flex:none;width:100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;}
+  .essay-slide .m-essay-title{margin:0 0 8px;font-size:15px;line-height:1.6;}
+  .essay-slide .essay-tag{
+    display:inline-flex;align-items:center;margin:0 0 10px;padding:2px 9px;border-radius:7px;
+    background:var(--accent-soft);color:var(--accent-ink);font-size:11px;font-weight:600;letter-spacing:.02em;
+  }
+  .essay-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;}
+  .essay-dots{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .essay-dot{
+    flex:none;width:6px;height:6px;padding:0;border:0;border-radius:50%;background:var(--line-2);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s var(--ease),transform .25s var(--spring);
+  }
+  .essay-dot.on{background:var(--accent);transform:scale(1.25);}
+  .essay-count{font-size:12px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+  .essay-arrows{display:flex;align-items:center;gap:8px;}
+  .essay-arrow{
+    display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:9px;
+    background:var(--card-2);color:var(--ink-2);cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),transform .14s var(--ease);
+  }
+  .essay-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .essay-arrow:hover{background:var(--card-3);color:var(--ink);}
+  .essay-arrow:active{transform:scale(.94);}
+  .essay-arrow[disabled]{opacity:.35;pointer-events:none;}
   .m-parts{margin:2px 0 0;padding:0;list-style:none;}
   .m-parts li{position:relative;margin:0 0 5px;padding-left:34px;font-size:13.5px;line-height:1.85;color:var(--ink);}
   .ans-grid + .m-list,.m-list + .ans-grid{margin-top:8px;}
   .m-table{width:100%;margin:8px 0 4px;border-collapse:collapse;font-size:13px;line-height:1.6;color:var(--ink);}
-  .m-table th,.m-table td{padding:5px 8px;border:1px solid var(--line-2);text-align:center;}
+  .table-scroll{overflow-x:auto;margin:8px -14px 4px;padding:0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .table-scroll::-webkit-scrollbar{display:none;}
+  .table-scroll .m-table{min-width:480px;margin:0;}
+  .m-table th,.m-table td{padding:7px 10px;border:1px solid var(--line-2);text-align:center;vertical-align:middle;word-break:break-word;}
+  .m-table td:first-child{font-weight:600;color:var(--ink-2);white-space:nowrap;}
   .m-table th{font-weight:600;color:var(--ink-2);background:var(--card-3);}
   .m-parts li:last-child{margin-bottom:0;}
   .m-parts li > b{position:absolute;left:0;top:1px;font-size:12px;font-weight:700;line-height:1.8;color:var(--accent);}
@@ -480,8 +517,7 @@
     <!-- 学科：语文 -->
     <div class="apanel on" id="p-yw" role="tabpanel" aria-label="语文答案">
       <div class="card">
-        <h3><span class="dot"></span>语文答案<em>试卷 · 作文</em></h3>
-
+        <h3><span class="dot"></span>语文答案<em>试卷</em></h3>
         <!-- 试卷答案 -->
         <section class="m-sec">
           <h4 class="m-sec-title">试卷<span>第 1–4 题</span></h4>
@@ -517,26 +553,92 @@
             </li>
           </ul>
         </section>
-
-        <!-- 作文 -->
-        <section class="m-sec">
-          <h4 class="m-sec-title">作文<span>《有志者事竟成——读〈愚公移山〉有感》</span></h4>
-          <div class="m-title m-essay-title">有志者事竟成——读《愚公移山》有感</div>
-          <div class="ans-text">太行、王屋两座大山横在门前，年近九十的愚公扛起锄头，“叩石垦壤”。小时候读到这里只觉得可笑：一个老人，一把铁锄，怎么搬得动大山？重读之后才明白，那把锄头里藏着两个字：有志。
-
-愚公的志，不是一时豪言。他“惩山北之塞”，出门要绕远路，这是切身的痛；他“聚室而谋”，想清楚了才动手。他把目标拆成日子，今日一筐，明日一筐；又把行动传给后代，“子子孙孙无穷匮也，而山不加增”。他始终相信山挖得完，也一直挖下去；他的志向，也就到了这个地步。
-
-智叟笑他“不惠”，算的是一个人一生的账；愚公算的是几代人的账。愚公只答一句“汝心之固，固不可彻”，便低头继续挖。有志者不与人争辩，手上的活已替他把话说完。
-
-我不禁想起自己。去年练长跑，起初每天四圈，遇着降温便歇一天，歇着歇着就再没起来；背单词的本子，前面工整，后面空了一半。我也常说“立志”，立的却是风一吹就灭的火苗。
-
-当然，有志者事竟成，并非咬牙硬干就能天上掉下神来帮忙。愚公看准了“山不加增”，用时间换空间，目标清楚，办法实在。神话结尾天帝派人背走两山，可决定结局的其实是那一声声锄头响——它一直响，山才让了路。
-
-我们面前也各有两座山：怯懦与懈怠。山不会自己挪开，锄头握在自己手里。</div>
-        </section>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>作文<em>《有志者事竟成》· 多篇范文</em></h3>
+        <div class="essay-wrap">
+          <div class="essay-stage" id="essayStage">
+        <article class="essay-slide">
+          <span class="essay-tag">范文一</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">太行、王屋两座大山横在门前，年近九十的愚公扛起锄头，“叩石垦壤”。小时候读到这里只觉得可笑：一个老人，一把铁锄，怎么搬得动大山？重读之后才明白，那把锄头里藏着两个字：有志。<br><br>愚公的志，不是一时豪言。他“惩山北之塞”，出门要绕远路，这是切身的痛；他“聚室而谋”，想清楚了才动手。他把目标拆成日子，今日一筐，明日一筐；又把行动传给后代，“子子孙孙无穷匮也，而山不加增”。他始终相信山挖得完，也一直挖下去；他的志向，也就到了这个地步。<br><br>智叟笑他“不惠”，算的是一个人一生的账；愚公算的是几代人的账。愚公只答一句“汝心之固，固不可彻”，便低头继续挖。有志者不与人争辩，手上的活已替他把话说完。<br><br>我不禁想起自己。去年练长跑，起初每天四圈，遇着降温便歇一天，歇着歇着就再没起来；背单词的本子，前面工整，后面空了一半。我也常说“立志”，立的却是风一吹就灭的火苗。<br><br>当然，有志者事竟成，并非咬牙硬干就能天上掉下神来帮忙。愚公看准了“山不加增”，用时间换空间，目标清楚，办法实在。神话结尾天帝派人背走两山，可决定结局的其实是那一声声锄头响——它一直响，山才让了路。<br><br>我们面前也各有两座山：怯懦与懈怠。山不会自己挪开，锄头握在自己手里。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">范文二</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">《愚公移山》选自《列子·汤问》。太行、王屋两座大山挡在愚公家门前，出入都要绕远路。年近九十的老人于是召集全家商议，要把山铲平，开出直通豫南、汉阴的大道。这个故事流传了千百年，也让我对“有志者事竟成”有了新的体会。<br><br>人们笑愚公“愚”，是觉得他自不量力：年纪这般大，工具不过锄头簸箕，一年才往返一次，怎能撼动大山？可在愚公看来，困难虽大，却压不住一代代人的决心。“虽我之死，有子存焉；子又生孙，孙又生子”，他把一座山放进漫长的时间里去对付。山不会再增高，而人丁代代延续，再厚的土石，也终有搬完的一天。这份认准目标、不计一时得失的远见，恰是所谓“聪明人”所缺少的。<br><br>况且，愚公的决心并未停留在口头。他带领家人叩石垦壤，把土石一簸箕一簸箕运到渤海边上，邻居家的孩子也跳出来帮忙，寒暑换季才回家一次。可见立志之后，还得低下头去做，把宏大的愿望拆成眼前一锹一筐的具体劳作，再远大的志向才不会落空。<br><br>这让我想起自己背英语单词的经历。起初词汇量薄弱，课本后面的生词表密密麻麻，我翻开就头疼，觉得一时半会儿补不上来，几次想打退堂鼓。读完这篇课文后，我给自己定下小目标：每天新学十个词，再复习前一天的旧词，记在随身的小本子上，排队、课间都拿出来过一遍；实在记不住的，就第二天再背，不跟自己赌气。坚持了大半个学期，月考时阅读理解明显顺畅了许多。我没有一下子移走什么大山，却真切体会到：看似跨不过去的难关，只要天天挪一点，就没有那么可怕。<br><br>其实每个人面前都有自己的“太行、王屋”：一道难题、一门薄弱的功课、一项想学会的本领。愚公的故事告诉我们，志立住了，心就不慌；路走下去，山就不远。愿我也能凭着这份志气和韧劲，一锹一筐地，走好自己的路。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">范文三</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">翻开《愚公移山》，最先打动我的不是神话结局，而是那个白发老人面对两座大山时说出的第一句话。他痛感大山挡路、出入迂回，于是主动提出：“吾与汝毕力平险，指通豫南，达于汉阴。”一座七百里见方、高万仞的山，旁人只会想着搬家，愚公想到的却是移山。这份先把志向立起来的勇气，正是“有志者事竟成”的开端。<br><br>移山的路上，嘲笑从来没有缺席。河曲智叟讥笑他，说他以残年余力，连山上一根草都动不了，又能把土石怎样？这样的声音我们都不陌生：一句“你不行”，往往比困难本身更让人泄气。愚公不作多余辩解，只平静讲清道理，便继续带着家人挖山不止。故事最后，智叟哑口无言。可见真正能反驳嘲讽的，从来不是几句辩解，而是一步不停的行动。<br><br>愚公另一点可贵之处，是懂得合力。他并非独自硬扛：全家老小一同出力，邻居的孩子也来帮忙，挖下的土石一筐筐送往渤海边上。一个人的力量或许有限，可志向一旦感染身边人，众人往一处使劲，再大的山也会被一点点削低。立志从不是孤军奋战，把目标说出来、做下去，本身就会带来同行者。<br><br>今年暑假学骑自行车，我对此深有体会。刚上车时车子东倒西歪，摔了两回后，我坐在地上不肯起来，满脑子都是“我肯定学不会”。父亲没有催我，只让我先把车推稳、再慢慢找平衡。我重新扶起车，每天傍晚练半小时：先溜车，再单脚滑行，最后试着双脚蹬踏板。歪过、摔过，也撞过路边的花坛，可当我第一次独自骑出几十米时，风从耳边吹过，之前觉得翻不过去的那道坎，其实只隔着一次次上车。<br><br>生活中的“大山”未必高耸入云，却常让人望而却步：学不会的本领，补不上的短板。愚公留给我们的，正是这样一种态度——不绕道，不退缩，先立志，再迈步。山再高，一锹一锹总能挖；路再远，一步一步总能到。这，便是“有志者事竟成”最朴素的答案。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">备选一 · 日积月累，贵在有恒</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">《愚公移山》里最打动我的，不是最后山神受惊、天帝搬山的神话，而是愚公一家日复一日挖山的场面。石头一块块敲下，土石一筐筐运走，路途遥远，寒来暑往才往返一趟。可愚公从不觉得今天多挖一筐没有意义。这座故事告诉我们：所谓大事，往往是由无数件不起眼的小事堆成的。<br><br>很多时候，我们缺少的不是聪明，而是把一件小事坚持下去的恒心。一道题今天弄懂一点，一个字今天练好一笔，看似进展缓慢，可日子一长，差距就显出来了。愚公看得很明白：山不会再长高，只要人不停手，被挖掉的土石只会一天比一天多。困难也是这样，你越是绕着它走，它越显得高大；你每天挪它一点，它就一天天变小。<br><br>这让我想起练毛笔字的经历。初学那会儿，我的字横不平、竖不直，悬腕时手一直发抖，写完一张纸自己都看不下去，真想把笔一扔。老师却让我先从基本笔画练起：一横练上几十遍，一竖再练几十遍，不急于写整幅作品。我抱着试试看的态度，每天放学后临帖二十分钟，写得不好就擦掉重来。几个月后再翻开最初的作业本，那些歪歪扭扭的笔画，已经变得端正有力；期末书法展示时，我的作品还贴在了教室后面的墙上。<br><br>我当然没有移走什么大山，却真切体会到愚公的道理：不怕慢，就怕站。再厚的纸，也架不住每天写一页；再高的山，也扛不住每天挖一筐。<br><br>生活中要翻越的困难还有很多，成绩的短板、生疏的本领，都像一座座小山。愿我能守住这份恒心，像愚公那样，一筐一筐地挖，一步一步地走，相信时间终会给出答案。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">备选二 · 志向引路，目标拆解</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">愚公下决心移山之前，先想清楚了自己要去哪里：“指通豫南，达于汉阴。”方向一定，全家老小便跟着动手，而不是今天挖这里、明天搬那里。这让我明白，立志不光是喊一句豪言壮语，更是先给自己认准方向，再把大目标拆成一件件做得到的小事。<br><br>人如果没有志向，做起事来就容易半途而废：遇到一点难处，马上就想退路；看见一点辛苦，立刻打退堂鼓。有了明确的目标，心里才有一杆秤——眼下的累是为了走向哪里，眼前的坎值不值得跨过去。愚公的高明之处，还在于他没有把“移走两座大山”压在自己一个人身上，而是带着子孙一辈辈接着干，宏大的愿望被拆进了漫长的岁月里。<br><br>我的数学曾是弱项，尤其是几何证明题，题目读几遍都摸不着头绪，考试时常常空着一大片。后来我学着愚公的办法，先定下目标：把薄弱的几何部分补上来。大目标不好下手，我就拆成每天的小事：当天的错题当天抄进错题本，先写清已知条件，再一步步写出证明思路；每周再把旧题重做一遍，看哪里还卡壳。起初错题本写得密密麻麻，重做时仍有不少卡住的地方，我就只问老师一步，不依赖现成答案。半个学期下来，同样类型的题目，我已经能独立写出完整过程。<br><br>这件事让我懂得，远大的志向并不遥远，它就藏在每天完成的小题、改对的错题里。立志为我们指明方向，坚持让我们一步步靠近。<br><br>今后我还会遇到新的“大山”，但我愿意先认准方向，再低头赶路，把大志向拆成每天的小步子，走稳每一步。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">备选三 · 不怕起点低，基础弱也能成事</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">愚公年近九十，力气不如年轻人，工具也十分简陋，按常人的眼光看，他几乎没有成功的条件。可正是这样一位老人，立下了移山的大志。故事让我懂得：一个人起点高低、基础好坏，并不决定最终能走多远；肯不肯立志、敢不敢开始，才是关键。<br><br>智叟只看见愚公“残年余力”，算得出他一天能挖多少土，却算不出他心里的那股劲。现实里也是这样，我们常常还没动手，就先被自己的条件吓住：基础差一点，便觉得学不会；学得慢一些，便认定自己不行。可愚公偏不信这个理，年纪大、条件差，都没有成为他绕道的理由。起点低并不可怕，可怕的是站在原地，把困难当成放弃的借口。<br><br>我学游泳时，正是这样一个“起点很低”的人。第一次下水，我紧紧抓住池边，腿一蹬就往下沉，换气时总呛水，两节课下来，心里全是害怕。看着别的同学已经能游过一条泳道，我差点退到岸上。教练没有批评我，只让我先练憋气、扶板打腿，把最基础的动作一个个做熟。我咬着牙反复练：在岸边练打水，扶着池边练换气，再慢慢松手漂出去。呛过水，也累过，可一节课比一节课敢往前游。期末考核时，我终于独立游完了五十米。<br><br>站在岸上看，水仿佛深得吓人；真正下到水里、一步一步练，才发现那道坎并没有想象中高。愚公的山靠一筐筐土石挖平，我的本领靠一次次练习攒起来。<br><br>往后遇到不擅长的事，我也不想再先说“我不行”。条件不足，可以慢慢补；基础薄弱，可以一点点打。只要肯立志、肯下水，再宽的河，也能游到对岸。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">备选四 · 分工合作，众人移山</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">移山这样浩大的工程，愚公从来没有打算一个人包揽。他召集全家商议，率领子孙中能挑担子的人一起开挖，连邻居家的孤儿也跳过来帮忙。读这篇课文我最深的体会是：志向是一个人的勇气，而做成事，常常靠一群人的合力。<br><br>一个人的力气终究有限，可当同一个目标把大家聚在一起，各人出一份力，进展就大不一样。有人负责敲石，有人负责运土，有人往返奔波，分工虽不同，方向却只有一个。愚公之所以敢立移山之志，也正因为他相信：这件事不是靠自己这双手，而是靠一家人、一代代人的持续努力。可见真正聪明的立志，从不逞个人英雄，而懂得把身边的人团结到同一条路上。<br><br>这一点，在我们班级出科技节板报时我感受很深。接到任务时，离比赛只剩一周，板面又大，单靠一个同学根本画不完。我们先一起定下主题和版式，再分头动手：擅长绘画的同学负责插图，写字工整的同学抄写标题和说明，手巧的同学剪贴装饰，其余同学帮忙找资料、擦边框。中途有的画稿要返工，有的文字临时补充，大家没有互相推诿，而是哪里缺人就补到哪里。最后板报按时完成，还拿到了年级二等奖。回头看，这幅板报没有哪一笔是我一个人画成的，可每个人都觉得自己出了力。<br><br>愚公移山如此，集体中的事情也是如此：人心齐了，再重的活也能分担；方向一致了，再远的路也能走完。<br><br>今后无论在班级还是在家庭，我都愿做那个主动搭把手的人，既守得住自己的志向，也懂得与同伴并肩，众人合力，山再高也能移。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">备选五 · 智叟看眼前，愚公看长远</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">河曲智叟自以为精明，句句都在算账：山那么大，人这么老，挖到哪一年是个头？可他的目光只停在愚公这一辈子；愚公却把山放在子孙后代的年月里去看。一短一长之间，“智”与“愚”的位置恰好颠倒过来。这让我明白，立志要看得长远，不能被眼前的辛苦吓住。<br><br>智叟式的想法很常见：这件事短期内看不出效果，算了；这样努力暂时没有回报，不值。于是许多原本可以做成的事，就在“现在看不划算”中被放弃。愚公不一样，他知道山不会一夜被挖平，也不指望自己活着看见大路贯通，他甘愿做铺路的人。正因为看得长远，眼下的一筐土、一身汗，在他眼里才有了意义。<br><br>这种长远的眼光，在我练跳绳时帮了大忙。体测要求一分钟跳绳满分，我刚达标时只能跳一百二十多个，姿势僵硬，跳快了绳子还总绊脚。按眼前的成绩算，离满分差了一大截，我一度觉得短期根本追不上。体育老师让我别急着冲数量，先把动作练规范：手腕摇绳，前脚掌着地，每天放学加练十分钟，记录自己最好的一次成绩。日子一天天过去，成绩从一百二到一百四，再到一百六，中途也有平台期，怎么练都不动。我想起愚公不看一天挖多少，只看山一点点变矮，于是沉住气继续练。体测那天，我一分钟跳到了一百七十多下，拿到了满分。<br><br>分数不是一天涨上去的，山也不是一筐移走的。眼光放长远，才能忍受暂时没有起色的日子。<br><br>今后学习和练本领时，我也想学着愚公的样子，把目光放远一点：不为一时的名次焦虑，只问今天有没有比昨天多走一步。路在远处，功在日常。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">备选六 · 先移走心里的“山”</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">愚公门前的太行、王屋是看得见的山，可每个人心里还压着一座看不见的山，名叫“我怕”。怕做不好，怕被笑话，怕开头就失败。《愚公移山》之所以动人，正是因为老人先跨过了心里这座山，才敢在众人面前说出移山的志向。移山要从移心开始。<br><br>故事里，真正挡住愚公去路的，起初并不是山有多高，而是出入迂回带来的不便和旁人的嘲笑。可他没有让恐惧替自己做决定，而是直面问题，召集家人商量出路。一个人如果心里先服了软，再平的路也走不动；心里那股不服输的劲立住了，眼前的困难才有可能被一步步解决。<br><br>我最怕的事，是站在讲台上当众发言。平时和同学聊天我很自在，可一上台，看见下面一排眼睛，声音就发紧，手也不知道往哪放。得知语文课要轮到我做课前演讲，我整整紧张了一周，脑子里反复出现忘词、被哄笑的画面，简直像有座山堵在胸口。后来我对自己说：先别怕，做了再说。我把演讲稿改到顺口，对着镜子练了几遍，又请妈妈当听众听我讲完。轮到我上台那天，腿还有点抖，但我按准备好的内容慢慢讲完，掌声响起来时，我才发现：让我害怕的，多半只是我自己想象出来的场面。<br><br>那座压在心里的山，并不像看上去那样坚不可摧；你一退缩，它就变高；你一迈步，它就变低。<br><br>以后还会有让我发怵的场合，我希望自己记得这次演讲：先把心里的山移开，再去走脚下的路。有志气的人，不是不害怕，而是带着害怕仍然上前。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">备选七 · 耐住枯燥与非议，把事做长久</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">移山是一件极枯燥的事：敲石、装筐、运土，往复循环，路上要走很远，一年才回一趟家。身边还有人不断泼冷水。愚公的可贵，在于他既能忍受重复的劳作，也没有被嘲笑的话搅乱心思。世上许多事，败就败在耐不住这份平淡和非议。<br><br>我们总想看到立竿见影的结果：今天努力，明天就见效；稍稍辛苦，立刻要回报。可真正值得做的事，往往都有一段看不到起色的日子。愚公明白这个过程，所以不贪快、不赌气，别人说什么，他只管挖自己的山。把一件朴素的事长久地做下去，本身就是一种了不起的志向。<br><br>我跟着奶奶学做家常菜，就尝到了这份枯燥。最初想学番茄炒蛋，光打蛋、切葱花、掌握火候就练了好几回：蛋液打不均匀，盐放多了，鸡蛋炒老了。亲戚来家里吃饭时还打趣，说我一个学生学做菜有什么用。我没有争辩，周末有空就进厨房：先把刀工练稳，再一样样试调料的比例，一道菜做熟了，再学下一道。日子久了，番茄炒蛋、炒青菜、煮面条都像模像样，爸妈加班晚归时，我已经能自己弄一顿热饭。回头看，那些被说“没用”的练习，其实都悄悄长成了我的本事。<br><br>一件事能不能做成，常常不取决于开头有多热闹，而取决于冷清的日子里你还愿不愿意接着做。<br><br>往后无论学习还是生活，我都希望自己有这份定力：不羡慕旁人的捷径，不惧怕耳边的闲话，认准了就安安静静做下去，日久自见功夫。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">备选八 · 志向的传承与担当</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">愚公说，自己死了还有儿子，儿子又生孙子，孙子又有儿子，一代代接下去，山却不会增高。这席话里，不只是坚持，还有一份担当：把自己认定的事，交给后来的人继续完成。读罢我想到，志向从来不是一时的热血，它可以像火种一样传下去。<br><br>一个人的生命有限，可有些值得做的事，往往要超过一个人的年月才能完成。愚公没有因为自己看不到结局就放弃，而是甘愿做其中一锹土、一块石。这份把眼光放到身后的胸怀，让“移山”从一个人的执念，变成一家人共同的方向。我们今天读书、练本领，其实也在承接前人积累下来的东西，同时为自己的将来打底。<br><br>在语文学习上，我渐渐有了类似的体会。课本里的古诗文，一篇两篇读下来，并不觉得有多大用处，考试却常常要默写、要理解。我便给自己定了个长期的习惯：每周背熟一首古诗或一段古文，遇到好句子就抄在积累本上，顺带记下作者和背景。起初本子上只有零星几行，学期末却写满了大半本；做阅读理解时，曾经觉得陌生的意象和典故，慢慢眼熟起来，写作文时也能顺手引用一两句。这些功夫未必立刻换来分数，却像前人留给我们的积累一样，一点点变成自己的底子。<br><br>我开始明白，今天多读的一篇古文、多记的一个知识点，都是在为将来的自己铺路；而今天立下的志向，也会在以后的日子里，一点点长成更结实的样子。<br><br>愿我既能接住前辈留下的学问，也能立好自己的志向，踏踏实实积累，让这份努力在往后继续生长。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">备选九 · 主动出击，不绕道搬家</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">面对挡路的大山，其实有两条路可选：一是搬家，绕开这座山；二是留下，把山移走。愚公偏偏选了最难的那条。课文里这一选择，让我懂得遇到困难不能总想着绕道，主动迎上去，才是真正有志气的表现。<br><br>搬家当然省力，山还是那座山，只是把麻烦挪到了身后。可现实里有些“山”是搬不走的：落下的功课、薄弱的技能、性格里的弱点，躲到哪里它们都跟到哪里。愚公的选择，是不回避问题本身，而是想办法改变它。这种直面困难的劲头，比任何聪明的绕路都更有力量。<br><br>我在绘画上偏科，就是一座想绕开的山。美术课上，别人寥寥几笔就能勾出轮廓，我画什么都比例失调，线条发软。一开始我总找借口：自己没有天赋，不是这块料，作业能交差就行，平时也不愿动笔。看完《愚公移山》，我反问自己：这不就是在“搬家”吗？明明是基础不牢，却拿天赋当理由。我于是改变态度，从最基础的几何体素描练起：先观察比例，再打草稿，线条画歪了就重来，每周抽两个晚上练习。进步依然不快，一张画常常改好几遍，但半个学期后，我的静物作业第一次得到了老师的好评。<br><br>困难并没有因为我躲开就消失，反而在我敢面对它之后，一点点变得可以下手。<br><br>往后再遇到不擅长的事，我希望自己不再先找退路。与其绕着山走，不如拿出愚公的勇气，正视它、动手做，山总有被挖平的一天。</div>
+        </article>
+        <article class="essay-slide">
+          <span class="essay-tag">备选十 · 简单事做到底，耐心出成果</span>
+          <h4 class="m-essay-title">有志者事竟成——读《愚公移山》有感</h4>
+          <div class="ans-text">愚公移山的工具，不过锄头和簸箕；他做的事情，也只是最朴素的挖土、运土。没有什么惊天动地的绝招，靠的就是一遍一遍重复。这篇课文让我明白：很多成功的背后，并没有秘诀，只是把简单的事耐心做到了底。<br><br>我们常羡慕别人做得又快又好，以为对方有独特的窍门，却忽略了那背后重复过多少次。愚公不寻找捷径，也不幻想山神帮忙，他把力气落在每一筐土石上。山被削低，不是哪一筐土的功劳，而是无数次普通劳作相加的结果。耐心，看起来最慢，实际上最稳。<br><br>拼装航模时，我对这份慢有了切身体会。科技节前，我选了一架木制飞机模型，零件细小，说明书上的步骤密密麻麻。刚拼到一半，机翼就粘歪了，尾翼也对不对称，我急得想把模型摔在一边，觉得还不如直接买成品。可静下来想想，愚公一筐一筐运土都不嫌烦，我这点工序又算什么？我重新对照说明书，把粘错的部分小心拆开，一个零件一个零件核对位置：先拼机身，再装机翼，最后贴蒙皮、调重心。中间有几步反复拆装了三四遍，手指都磨出了红印。模型终于能平稳脱手滑翔时，我心里的轻松，比一次顺利完成还要踏实。<br><br>航模上没有哪一步是绝招，胜在每一步都没有糊弄；愚公的山里也没有哪一筐土神奇，赢在始终没有停手。<br><br>今后对待学习和爱好，我也想保有这份耐心：不怕步骤简单，只怕敷衍了事；不怕进度慢，只怕中途放弃。把简单的事做到底，有志者，事竟成。</div>
+        </article>
+          </div>
+          <div class="essay-nav">
+            <div class="essay-dots" id="essayDots" role="tablist" aria-label="范文切换"></div>
+            <div class="essay-arrows">
+              <span class="essay-count" id="essayCount">1 / 13</span>
+              <button class="essay-arrow" type="button" id="essayPrev" aria-label="上一篇">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <button class="essay-arrow" type="button" id="essayNext" aria-label="下一篇">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-
     <!-- 学科：数学 -->
     <div class="apanel" id="p-sx" role="tabpanel" aria-label="数学答案">
       <div class="card">
@@ -988,16 +1090,426 @@
     <!-- 学科：英语 -->
     <div class="apanel" id="p-yy" role="tabpanel" aria-label="英语答案">
       <div class="card">
-        <h3><span class="dot"></span>英语答案</h3>
-        <div class="ans-text empty">待整理</div>
+        <h3><span class="dot"></span>英语答案<em>Reading Plus</em></h3>
+
+        <!-- 教材 P82 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">Reading Plus<span>教材 P82</span></h4>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">1</span>
+              <div class="m-body">
+                <ul class="m-parts">
+                  <li><b>1</b>At the Tian'anmen Square.</li>
+                  <li><b>2</b>His parents.</li>
+                  <li><b>3</b>In a town beside the ocean.</li>
+                  <li><b>4</b>In order to do scuba diving in the ocean.</li>
+                  <li><b>5</b>She was stunned.</li>
+                </ul>
+              </div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">2</span>
+              <div class="m-body">
+                <div class="ans-sub">Holiday experience 对照表</div>
+                <div class="table-scroll">
+                  <table class="m-table">
+                    <thead><tr><th>Holiday experience</th><th>Lin Tao</th><th>Amanda</th></tr></thead>
+                    <tbody>
+                      <tr><td>did the activity outside</td><td>√</td><td>√</td></tr>
+                      <tr><td>did the activity with family</td><td></td><td>√</td></tr>
+                      <tr><td>did the activity with friends</td><td>√</td><td></td></tr>
+                      <tr><td>felt the activity was sometimes very hard</td><td>√</td><td></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 教材 P83 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">Reading Plus<span>教材 P83</span></h4>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">1</span>
+              <div class="m-body"><div class="m-row">She is going to teach at Green Gables.</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">2</span>
+              <div class="m-body">
+                <ul class="m-parts">
+                  <li><b>1</b>Marilla gets sick.</li>
+                  <li><b>2</b>To be a good teacher and to help Marilla stay healthy.</li>
+                  <li><b>3</b>Because Marilla gets sick and she is going to sell Green Gables.</li>
+                  <li><b>4</b>Because she often finds Anne and Marilla sitting outside their home.</li>
+                  <li><b>5</b>Anne will stay at Green Gables. / …</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 教材 P85 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">Reading Plus<span>教材 P85</span></h4>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">1</span>
+              <div class="m-body">
+                <div class="ans-sub">四兄弟能力与救公主行动对照表</div>
+                <div class="table-scroll">
+                  <table class="m-table">
+                    <thead><tr><th>Character</th><th>First brother</th><th>Second brother</th><th>Third brother</th><th>Fourth brother</th></tr></thead>
+                    <tbody>
+                      <tr>
+                        <td>Ability</td>
+                        <td>see farther than anyone</td>
+                        <td>move faster than others</td>
+                        <td>shoot better than others</td>
+                        <td>sew anything together</td>
+                      </tr>
+                      <tr>
+                        <td>Action to save the princess</td>
+                        <td>saw the princess on a rock at sea with the dragon</td>
+                        <td>moved as quietly as a mouse and quickly freed the princess</td>
+                        <td>shot the dragon</td>
+                        <td>took his needle and sewed the ship together</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">2</span>
+              <div class="m-body">
+                <ul class="m-parts">
+                  <li><b>1</b>Each of them was as good as the others. No.</li>
+                  <li><b>2</b>The king gave half of the kingdom to them as a reward. It's reasonable.</li>
+                  <li><b>3</b>When we work together, nothing is impossible. / …</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 教材 P86 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">Reading Plus<span>教材 P86</span></h4>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">1</span>
+              <div class="m-body">
+                <ul class="m-parts">
+                  <li><b>1</b>The engine of the ship stopped working.</li>
+                  <li><b>2</b>Just ten hours after they left New York.</li>
+                  <li><b>3</b>He tied a note to the pigeon and the pigeon flew to Billy's building.</li>
+                  <li><b>4</b>Because the pigeon probably would let others know their trouble and then came to help them.</li>
+                  <li><b>5</b>Because it had flown in fog and over the sea, for more than four hours.</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 教材 P87 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">Reading Plus<span>教材 P87</span></h4>
+          <ul class="ans-grid">
+            <li><b>1</b>B</li>
+            <li><b>2</b>A</li>
+            <li><b>3</b>A</li>
+            <li><b>4</b>B</li>
+          </ul>
+        </section>
+
+        <!-- 教材 P89 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">Reading Plus<span>教材 P89</span></h4>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">1</span>
+              <div class="m-body">
+                <ul class="m-parts">
+                  <li><b>1</b>The ant took the corn home.</li>
+                  <li><b>2</b>The grasshopper just played his violin and danced around.</li>
+                  <li><b>3</b>The ant plans ahead. The grasshopper only focuses on immediate matters.</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 教材 P91 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">Reading Plus<span>教材 P91</span></h4>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">3a</span>
+              <div class="m-body"><div class="m-row">Mandy wants to be an artist.</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">1</span>
+              <div class="m-body">
+                <ul class="m-parts">
+                  <li><b>1</b>Science fiction gives us a chance to imagine what our future will be like. Sci-fi writers and their work can inspire us to create the future. It can make us think about our world in new ways.</li>
+                  <li><b>2</b>He wrote about a system of space stations.</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 教材 P92 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">Reading Plus<span>教材 P92</span></h4>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">1</span>
+              <div class="m-body">
+                <ul class="m-parts">
+                  <li><b>1</b>To give some tips on how to stay safe online.</li>
+                  <li><b>2</b>Connecting with friends, sharing experiences, and staying on trend.</li>
+                  <li><b>3</b>Your birthday or your pet's name.</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
       </div>
     </div>
 
     <!-- 学科：生物 -->
     <div class="apanel" id="p-sw" role="tabpanel" aria-label="生物答案">
       <div class="card">
-        <h3><span class="dot"></span>生物答案</h3>
-        <div class="ans-text empty">待整理</div>
+        <h3><span class="dot"></span>生物答案<em>试卷</em></h3>
+
+        <!-- 一、选择题 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">一、选择题<span>第 1–30 题</span></h4>
+          <ul class="ans-grid">
+            <li><b>1</b>B</li>
+            <li><b>2</b>A</li>
+            <li><b>3</b>D</li>
+            <li><b>4</b>B</li>
+            <li><b>5</b>C</li>
+            <li><b>6</b>C</li>
+            <li><b>7</b>B</li>
+            <li><b>8</b>C</li>
+            <li><b>9</b>C</li>
+            <li><b>10</b>D</li>
+            <li><b>11</b>C</li>
+            <li><b>12</b>B</li>
+            <li><b>13</b>B</li>
+            <li><b>14</b>A</li>
+            <li><b>15</b>C</li>
+            <li><b>16</b>C</li>
+            <li><b>17</b>B</li>
+            <li><b>18</b>D</li>
+            <li><b>19</b>D</li>
+            <li><b>20</b>A</li>
+            <li><b>21</b>A</li>
+            <li><b>22</b>D</li>
+            <li><b>23</b>D</li>
+            <li><b>24</b>A</li>
+            <li><b>25</b>D</li>
+            <li><b>26</b>A</li>
+            <li><b>27</b>B</li>
+            <li><b>28</b>C</li>
+            <li><b>29</b>B</li>
+            <li><b>30</b>B</li>
+          </ul>
+        </section>
+
+        <!-- 选择题解析 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">选择题解析<span>第 1–30 题</span></h4>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">1</span>
+              <div class="m-body"><div class="m-row">鸟卵结构中①卵壳、②卵壳膜起保护作用，故选 <span class="m-key">B</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">2</span>
+              <div class="m-body"><div class="m-row">免疫功能包括识别“自己”“非己”、清除外来侵害物质、清除体内异常细胞，消化食物不属于免疫功能，故选 <span class="m-key">A</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">3</span>
+              <div class="m-body"><div class="m-row">生态安全对策是合理开发利用自然资源，而非禁止开发利用任何动植物资源，故选 <span class="m-key">D</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">4</span>
+              <div class="m-body"><div class="m-row">碘是合成甲状腺激素的原料，缺碘易患地方性甲状腺肿，含碘丰富的食物可预防该病，故选 <span class="m-key">B</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">5</span>
+              <div class="m-body"><div class="m-row">黑猩猩堆叠木箱取香蕉是通过学习获得的后天性行为，属于学习行为，其余选项均为先天性行为，故选 <span class="m-key">C</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">6</span>
+              <div class="m-body"><div class="m-row">肺结核、艾滋病、蛔虫病属于传染病，高血压、糖尿病、近视不属于传染病，故选 <span class="m-key">C</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">7</span>
+              <div class="m-body"><div class="m-row">酵母菌没有叶绿体，营腐生生活而非寄生生活，该叙述错误，故选 <span class="m-key">B</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">8</span>
+              <div class="m-body"><div class="m-row">食物燃烧会有热量散失，测定出的热量值小于实际所含能量值，选项 C 分析错误，故选 <span class="m-key">C</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">9</span>
+              <div class="m-body"><div class="m-row">病毒结构需用电子显微镜观察，光学显微镜无法观察到病毒，匹配错误，故选 <span class="m-key">C</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">10</span>
+              <div class="m-body"><div class="m-row">雄性柑橘小实蝇的 Y 染色体只能来自雄性个体，该叙述正确，故选 <span class="m-key">D</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">11</span>
+              <div class="m-body"><div class="m-row">香菇、木耳属于真菌，故选 <span class="m-key">C</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">12</span>
+              <div class="m-body"><div class="m-row">上一代把遗传物质传给下一代是通过生殖细胞实现的，故选 <span class="m-key">B</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">13</span>
+              <div class="m-body"><div class="m-row">象群迁移会影响其他生物的生活，选项 B 说法错误，故选 <span class="m-key">B</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">14</span>
+              <div class="m-body"><div class="m-row">用尖锐器具掏挖耳屎易损伤鼓膜、外耳道，导致耳聋，故选 <span class="m-key">A</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">15</span>
+              <div class="m-body"><div class="m-row">射线照射月季属于诱变育种，可诱导产生可遗传的变异，故选 <span class="m-key">C</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">16</span>
+              <div class="m-body"><div class="m-row">“阅读文学作品潸然泪下”属于人类特有的条件反射，聋哑人打手势与之类型相同，故选 <span class="m-key">C</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">17</span>
+              <div class="m-body"><div class="m-row">显微胶囊会进入消化道，无法进入肝脏（⑤），不可用于诊断肝脏病变，故选 <span class="m-key">B</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">18</span>
+              <div class="m-body"><div class="m-row">图中下拉橡皮膜模拟的是吸气过程，而非呼气过程，选项 D 叙述错误，故选 <span class="m-key">D</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">19</span>
+              <div class="m-body"><div class="m-row">运动时大量出汗散失水分，需要及时补充水分，“尽量少喝水”的说法错误，故选 <span class="m-key">D</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">20</span>
+              <div class="m-body"><div class="m-row">形成痛觉的部位是大脑皮层，不是神经元的基本功能，选项 A 叙述错误，故选 <span class="m-key">A</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">21</span>
+              <div class="m-body"><div class="m-row">高海拔地区训练可使体内产生更多红细胞，提升氧气运输能力，比赛时有充足氧气供应，故选 <span class="m-key">A</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">22</span>
+              <div class="m-body"><div class="m-row">4 小时共分裂 <span class="f">4×2=8</span> 次，细菌总数为 <span class="f">10×2<sup>8</sup>=2560</span> 个，故选 <span class="m-key">D</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">23</span>
+              <div class="m-body"><div class="m-row">蚁群有明确分工，属于社会行为，其余选项均不属于社会行为，故选 <span class="m-key">D</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">24</span>
+              <div class="m-body"><div class="m-row">两组实验都变蓝，说明淀粉未被充分分解，最可能是馒头碎屑的量过多，唾液无法完全分解，故选 <span class="m-key">A</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">25</span>
+              <div class="m-body"><div class="m-row">食物丁糖类含量极低，不能作为主食满足机体能量需求，选项 D 分析错误，故选 <span class="m-key">D</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">26</span>
+              <div class="m-body"><div class="m-row">对于可再生自然资源，合理开发并促进其再生，可实现长期利用，符合可持续发展观点，故选 <span class="m-key">A</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">27</span>
+              <div class="m-body"><div class="m-row">人体抵抗抗原侵入的功能过强时，会发生过敏反应，故选 <span class="m-key">B</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">28</span>
+              <div class="m-body"><div class="m-row">血糖升高后，胰岛素分泌增加，调节血糖下降，C–D 过程中上升的激素是胰岛素，故选 <span class="m-key">C</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">29</span>
+              <div class="m-body"><div class="m-row">长绳代表 DNA，各色区段代表基因，短棒代表染色体，对应选项 B，故选 <span class="m-key">B</span>。</div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">30</span>
+              <div class="m-body"><div class="m-row">该肾单位模型中球的内部结构可以模拟肾小球的滤过作用，选项 B 叙述正确，故选 <span class="m-key">B</span>。</div></div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 二、非选择题 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">二、非选择题<span>第 31–34 题</span></h4>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">31</span>
+              <div class="m-body">
+                <div class="m-title">唾液对淀粉的消化实验</div>
+                <ul class="m-parts">
+                  <li><b>(1)</b><span class="m-key">1号和2号</span></li>
+                  <li><b>(2)</b><span class="m-key">不搅拌</span>；<span class="m-key">变蓝色（部分变蓝）</span></li>
+                  <li><b>(3)</b><span class="m-key">温度对唾液淀粉酶消化淀粉是否有影响（温度对唾液消化淀粉的作用有影响吗）</span></li>
+                  <li><b>(4)</b><span class="m-key">实验时间不足（或唾液量偏少、搅拌不充分等，合理即可）</span></li>
+                </ul>
+                <div class="m-row m-sol">要探究“唾液对淀粉的消化作用”，变量为唾液，应选用 1 号和 2 号试管进行对照；探究牙齿的咀嚼、舌的搅拌作用时，变量为是否搅拌，A 处处理是不搅拌；3 号试管馒头块未被充分搅拌，唾液不能完全分解淀粉，部分变蓝；1、4、5 号试管变量是温度，探究温度对唾液淀粉酶消化淀粉的影响；1 号呈浅蓝色，可能是实验时间不足、唾液量偏少、搅拌不充分或馒头碎屑偏多等。</div>
+              </div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">32</span>
+              <div class="m-body">
+                <div class="m-title">生物的生殖和发育</div>
+                <ul class="m-parts">
+                  <li><b>(1)</b><span class="m-key">E</span>；<span class="m-key">F</span></li>
+                  <li><b>(2)</b><span class="m-key">②</span>；<span class="m-key">砧木</span></li>
+                  <li><b>(3)</b><span class="m-key">受精卵</span>；<span class="m-key">变态发育</span>；<span class="m-key">完全变态发育</span></li>
+                  <li><b>(4)</b><span class="m-key">胎生</span>；<span class="m-key">哺乳</span>；<span class="m-key">卵生</span></li>
+                </ul>
+                <div class="m-row m-sol">无性生殖不经过两性生殖细胞的结合，属于无性生殖的是 E 和 F；F 为嫁接，成功关键是①接穗与②砧木的形成层紧密结合；A、B、C 由受精卵发育成新个体，幼体与成体形态结构和生活习性差异很大，为变态发育，其中 B 经过卵、幼虫、蛹、成虫四个时期，为完全变态发育；哺乳动物主要特征是胎生和哺乳，图 A、B、C、D 的生殖方式为卵生。</div>
+              </div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">33</span>
+              <div class="m-body">
+                <div class="m-title">激素调节</div>
+                <ul class="m-parts">
+                  <li><b>(1)</b><span class="m-key">A</span>；<span class="m-key">促进生长（促进幼鼠生长发育）</span></li>
+                  <li><b>(2)</b><span class="m-key">不能</span>；<span class="m-key">生长激素是蛋白质，饲喂后会在消化道内被消化分解，失去生理作用</span></li>
+                  <li><b>(3)</b><span class="m-key">A</span></li>
+                  <li><b>(4)</b><span class="m-key">胰岛素</span></li>
+                  <li><b>(5)</b><span class="m-key">调节血糖浓度（降低血糖）</span></li>
+                  <li><b>(6)</b><span class="m-key">糖尿</span>；<span class="m-key">注射胰岛素</span></li>
+                  <li><b>(7)</b><span class="m-key">A</span></li>
+                </ul>
+                <div class="m-row m-sol">A 组和 B 组结果比较，说明生长激素有促进生长（促进幼鼠生长发育）的作用；C 组不能说明生长激素没有生理作用，因为生长激素成分为蛋白质，饲喂后会在消化道内被消化分解、失去活性；若改为甲状腺激素重复 A、B 组实验，A 组幼鼠会提前成熟；切除胰腺使胰岛素不能正常随血液运输，造成血糖失常；注射胰腺抽提液可恢复血糖，证明其有调节血糖浓度（降低血糖）的功能；胰岛素含量低、尿液含葡萄糖可能患糖尿病，可通过注射胰岛素治疗；缺碘地区婴幼儿甲状腺激素分泌不足，患呆小症的可能性较大，选 A。</div>
+              </div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">34</span>
+              <div class="m-body">
+                <div class="m-title">植被与生态环境</div>
+                <ul class="m-parts">
+                  <li><b>(1)</b><span class="m-key">1987年至1996年，我国北方地区森林和草地面积减少，荒漠面积增加</span></li>
+                  <li><b>(2)</b><span class="m-key">植被具有防风固沙、保持水土的作用，植被减少后，土壤裸露，沙尘易被大风扬起，加剧沙尘暴的形成</span></li>
+                  <li><b>(3)</b><span class="m-key">退耕还林还草、植树造林、营造防护林、保护现有植被等（合理即可）</span></li>
+                </ul>
+                <div class="m-row m-sol">1987 年到 1996 年，我国北方地区草地面积减少、森林面积减少、荒漠面积增加；植被可以固定土壤、防风固沙，植被减少后土壤裸露，沙尘容易被大风卷起形成沙尘暴，植被越少，沙尘暴频率和强度越高；治理沙尘暴可采取植树造林、退耕还林还草、保护植被、营造防护林等措施。</div>
+              </div>
+            </li>
+          </ul>
+        </section>
       </div>
     </div>
 
@@ -1239,6 +1751,73 @@
     });
   }
   document.querySelectorAll('.task, .seg-btn, .btn-tonal').forEach(addRipple);
+
+  /* ===== 作文横滑：监听滚动同步页码圆点与计数，支持左右按钮、圆点跳篇与触摸滑动 ===== */
+  const essayStage = document.getElementById('essayStage');
+  if (essayStage) {
+    const slides = Array.from(essayStage.querySelectorAll('.essay-slide'));
+    const dotsBox = document.getElementById('essayDots');
+    const countEl = document.getElementById('essayCount');
+    const prevBtn = document.getElementById('essayPrev');
+    const nextBtn = document.getElementById('essayNext');
+    const total = slides.length;
+    let current = -1;
+
+    /* 为每一篇生成圆点，点击直接滚到对应范文 */
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'essay-dot' + (i === 0 ? ' on' : '');
+      dot.setAttribute('aria-label', '第 ' + (i + 1) + ' 篇');
+      dot.addEventListener('click', () => scrollEssay(i));
+      dotsBox.appendChild(dot);
+    });
+    const dots = Array.from(dotsBox.querySelectorAll('.essay-dot'));
+
+    function slideIndexFromScroll() {
+      const stage = essayStage;
+      const slideW = slides[0] ? slides[0].clientWidth : stage.clientWidth;
+      if (!slideW) return 0;
+      return Math.max(0, Math.min(total - 1, Math.round(stage.scrollLeft / slideW)));
+    }
+
+    function renderEssay(idx) {
+      current = Math.max(0, Math.min(total - 1, idx));
+      dots.forEach((d, i) => d.classList.toggle('on', i === current));
+      if (countEl) countEl.textContent = (current + 1) + ' / ' + total;
+      if (prevBtn) prevBtn.disabled = current === 0;
+      if (nextBtn) nextBtn.disabled = current === total - 1;
+    }
+
+    function scrollEssay(idx) {
+      const target = Math.max(0, Math.min(total - 1, idx));
+      const slideW = slides[0] ? slides[0].clientWidth : essayStage.clientWidth;
+      essayStage.scrollTo({ left: target * slideW, behavior: 'smooth' });
+    }
+
+    let scrollTimer = 0;
+    essayStage.addEventListener('scroll', () => {
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => renderEssay(slideIndexFromScroll()), 60);
+    }, { passive: true });
+
+    /* 触摸滑动结束后吸附到最近一篇，避免停在两篇之间 */
+    essayStage.addEventListener('touchend', () => {
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => scrollEssay(slideIndexFromScroll()), 80);
+    }, { passive: true });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => scrollEssay(current - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => scrollEssay(current + 1));
+
+    /* 视图或学科面板切换、窗口尺寸变化后重新对齐当前篇 */
+    requestMindMapDraw();
+    window.addEventListener('resize', () => {
+      if (current >= 0) essayStage.scrollLeft = current * (slides[0] ? slides[0].clientWidth : essayStage.clientWidth);
+    });
+
+    renderEssay(0);
+  }
 })();
 </script>
 </body>
