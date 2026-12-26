@@ -2,1131 +2,1069 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第16周周末作业答案</title>
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
+<title>第17周周末作业</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
 <style>
-  /* ===== 基础版式：集中定义配色变量、页面背景、全局字体及行高 ===== */
+  /* ===== 设计令牌：以中性灰白为底、单一蓝色作强调的现代浅色 / 深色配色 ===== */
   :root{
-    --paper:#f7f6f2;
-    --card:#ffffff;
-    --ink:#1a2230;
-    --ink-2:#525d72;
-    --ink-3:#8b94a6;
-    --line:#e6e3da;
-    --accent:#2c4a6e;
-    --accent-soft:#e7edf4;
-    --ok:#2f7a52;
-    --ok-soft:#eaf6ee;
-    --ok-line:#bfe0cd;
+    color-scheme: light dark;
+    --bg:#F6F7F9;
+    --card:#FFFFFF;
+    --card-2:#F7F8FA;
+    --card-3:#F1F3F6;
+    --ink:#111318;
+    --ink-2:#5B6270;
+    --ink-3:#8A92A0;
+    --line:#E7E9EE;
+    --line-2:#D9DDE5;
+    --accent:#2F6FED;
+    --accent-soft:#EBF1FF;
+    --accent-ink:#1E50C8;
+    --track:#ECEEF3;
+    --seg-track:#EFF0F4;
+    --seg-active:#FFFFFF;
+    --shadow-sm:0 1px 2px rgba(17,19,24,.06);
+    --shadow-tab:0 1px 2px rgba(17,19,24,.08), 0 2px 6px -2px rgba(17,19,24,.10);
+    --ease:cubic-bezier(.2,0,0,1);
+    --ease-out:cubic-bezier(.22,1,.36,1);
+    --spring:cubic-bezier(.34,1.56,.64,1);
+    --r-full:999px;
   }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0B0C0F;
+      --card:#14161A;
+      --card-2:#1A1D23;
+      --card-3:#20242B;
+      --ink:#ECEEF2;
+      --ink-2:#A7AEBB;
+      --ink-3:#767E8C;
+      --line:#23262D;
+      --line-2:#2F333C;
+      --accent:#6E9BFF;
+      --accent-soft:#192744;
+      --accent-ink:#A9C3FF;
+      --track:#22252C;
+      --seg-track:#1A1D23;
+      --seg-active:#2A2E37;
+      --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+      --shadow-tab:0 1px 2px rgba(0,0,0,.55);
+    }
+  }
+
+  /* ===== 基础版式：无衬线字族、字号基准与焦点环 ===== */
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
   body{
-    margin:0;
-    background:
-      linear-gradient(0deg, rgba(255,255,255,.62), rgba(255,255,255,.62)),
-      repeating-linear-gradient(90deg, transparent 0 31px, rgba(44,74,110,.05) 31px 32px),
-      var(--paper);
-    color:var(--ink);
-    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-    font-size:16px;
-    line-height:1.75;
-    -webkit-font-smoothing:antialiased;
+    margin:0;min-height:100vh;background:var(--bg);color:var(--ink);
+    font-family:"Manrope",-apple-system,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    font-size:14.5px;line-height:1.65;letter-spacing:-.002em;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
   }
+  ::selection{background:color-mix(in srgb,var(--accent) 20%, transparent);}
+  .wrap{width:100%;max-width:780px;margin:0 auto;padding:0 20px;}
+  button{font:inherit;color:inherit;letter-spacing:inherit;}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .ripple-host{position:relative;overflow:hidden;isolation:isolate;}
+  .ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.12;pointer-events:none;transform:scale(0);animation:ripple .5s var(--ease) forwards;}
+  @keyframes ripple{to{transform:scale(1);opacity:0;}}
+  .pop{animation:pop .32s var(--spring);}
+  @keyframes pop{0%{transform:scale(.9);}60%{transform:scale(1.06);}100%{transform:scale(1);}}
 
-  /* ===== 页首标题区域：用于呈现周次、提交日期及页面主标题 ===== */
-  .hero{max-width:900px;margin:0 auto;padding:52px 26px 24px;}
-  .kicker{
-    display:inline-flex;align-items:center;gap:9px;
-    font-size:12.5px;letter-spacing:.16em;color:var(--accent);
-  }
-  .kicker::before{content:"";width:26px;height:2px;background:var(--accent);}
-  h1{
-    font-family:"Noto Serif SC","Songti SC",serif;
-    font-size:clamp(27px,4.6vw,42px);
-    font-weight:900;line-height:1.28;letter-spacing:.01em;
-    margin:14px 0 10px;
-  }
-  h1 small{
-    display:block;margin-top:12px;
-    font-family:"Noto Sans SC",sans-serif;
-    font-size:15px;font-weight:400;color:var(--ink-3);letter-spacing:.03em;
-  }
+  /* ===== 页首：紧凑标题 ===== */
+  .hero{padding:36px 0 16px;}
+  h1{margin:0;font-size:clamp(24px,4.4vw,30px);font-weight:700;line-height:1.25;letter-spacing:-.03em;}
 
-  /* ===== 学习进度面板：用于展示已完成任务数、完成比例及进度条状态 ===== */
-  .panel-progress{
-    margin-top:24px;background:var(--card);border:1px solid var(--line);
-    border-radius:16px;padding:18px 20px;
-    box-shadow:0 1px 2px rgba(26,34,48,.04),0 14px 30px -24px rgba(26,34,48,.4);
+  /* ===== 进度卡：一行数字 + 细进度条，留白紧凑 ===== */
+  .progress{
+    margin-top:16px;padding:16px 18px 18px;border-radius:16px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);
   }
-  .pg-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
-  .pg-top .t{font-size:14px;color:var(--ink-2);}
-  .pg-top .num{
-    font-family:"Noto Serif SC",serif;font-size:22px;font-weight:700;
-    color:var(--accent);letter-spacing:.02em;
-  }
-  .pg-top .pct{margin-left:auto;font-size:13px;color:var(--ink-3);letter-spacing:.04em;}
-  .bar{height:8px;background:#ebe8df;border-radius:99px;overflow:hidden;}
-  .bar i{
-    display:block;height:100%;width:0;border-radius:99px;
-    background:linear-gradient(90deg,#4c9a6d,#2c4a6e);
-    transition:width .35s ease;
-  }
-  .pg-hint{margin:10px 0 0;font-size:13px;color:var(--ink-3);}
-  .pg-hint.all{color:var(--ok);font-weight:600;}
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
-  .meta span{
-    background:rgba(255,255,255,.8);border:1px solid var(--line);
-    border-radius:999px;padding:4px 13px;font-size:12.5px;color:var(--ink-2);
-  }
-  .meta span b{color:var(--accent);font-weight:600;}
+  .p-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .p-label{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink-3);}
+  .p-pct{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;transform-origin:right center;}
+  .p-main{display:flex;align-items:baseline;gap:10px;margin-top:4px;}
+  .p-num{display:inline-block;font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;transform-origin:left center;}
+  .p-hint{font-size:12px;color:var(--ink-3);}
+  .p-hint.all{color:var(--accent);font-weight:600;}
+  .p-track{margin-top:10px;height:6px;border-radius:var(--r-full);overflow:hidden;background:var(--track);}
+  .p-track i{display:block;height:100%;width:0;border-radius:var(--r-full);background:var(--accent);transition:width .55s var(--spring);}
 
-  /* ===== 视图导航栏：提供视图切换入口，并在页面滚动时固定于视口顶部 ===== */
-  .navwrap{
-    position:sticky;top:0;z-index:20;
-    background:rgba(247,246,242,.93);
-    backdrop-filter:blur(10px);
+  /* ===== 吸顶切换栏：胶囊分段按钮，白色滑块随选中项平移 ===== */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:color-mix(in srgb,var(--bg) 86%, transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);
   }
-  .nav{max-width:900px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:6px;}
-  .tab{
-    appearance:none;border:1px solid transparent;background:transparent;
-    font-family:inherit;font-size:14.5px;color:var(--ink-2);
-    padding:8px 16px;border-radius:999px;cursor:pointer;transition:.18s;
+  .topbar .wrap{display:flex;justify-content:center;padding-top:10px;padding-bottom:10px;}
+  .seg{position:relative;display:flex;width:100%;max-width:340px;padding:3px;border-radius:var(--r-full);background:var(--seg-track);}
+  .seg-ind{
+    position:absolute;top:3px;bottom:3px;left:0;width:calc(50% - 6px);margin-left:3px;
+    border-radius:var(--r-full);background:var(--seg-active);box-shadow:var(--shadow-tab);
+    transition:transform .4s var(--spring);will-change:transform;pointer-events:none;
   }
-  .tab:hover{background:rgba(44,74,110,.08);color:var(--accent);}
-  .tab.on{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 2px 8px rgba(44,74,110,.24);}
+  .seg-ind[data-pos="1"]{transform:translateX(calc(100% + 2px));}
+  .seg-btn{
+    position:relative;z-index:1;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    height:34px;padding:0 12px;border:0;border-radius:var(--r-full);background:transparent;
+    color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;transition:color .2s var(--ease);
+  }
+  .seg-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .seg-btn.on{color:var(--ink);}
+  .seg-btn:not(.on):hover{color:var(--ink);}
 
-  main{max-width:900px;margin:0 auto;padding:26px 26px 40px;}
+  /* ===== 视图切换与内容区 ===== */
+  main{padding:18px 0 48px;}
   .view{display:none;}
-  .view.on{display:block;animation:fade .26s ease;}
-  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .view.on{display:block;animation:viewIn .28s var(--ease-out);}
+  @keyframes viewIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
 
-  .sec-head{margin:4px 0 18px;}
-  .sec-head h2{
-    font-family:"Noto Serif SC","Songti SC",serif;
-    font-size:21px;font-weight:700;margin:0 0 4px;letter-spacing:.02em;
-  }
-  .sec-head p{margin:0;font-size:13.5px;color:var(--ink-3);}
-
-  /* ===== 作业清单区域：以列表条目呈现各项作业，并支持逐项勾选与状态更新 ===== */
-  .tasks{display:flex;flex-direction:column;gap:10px;}
+  /* ===== 作业清单：细描边白卡、紧凑行高、勾选与完成态动效 ===== */
+  .task-card{padding:4px 0;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);overflow:hidden;}
   .task{
-    position:relative;display:flex;align-items:center;gap:14px;
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:14px 16px;cursor:pointer;
-    transition:border-color .18s,box-shadow .18s,transform .18s;
+    position:relative;display:flex;align-items:center;gap:12px;padding:12px 16px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s var(--ease);
   }
-  .task:hover{border-color:var(--c);box-shadow:0 6px 20px -16px rgba(26,34,48,.55);}
-  .task input{position:absolute;opacity:0;width:0;height:0;}
-  .box{
-    flex:none;width:22px;height:22px;border-radius:7px;
-    border:1.5px solid #ccd3e0;background:#fff;
-    display:grid;place-items:center;transition:.18s;
+  .task + .task::before{content:"";position:absolute;left:64px;right:16px;top:0;height:1px;background:var(--line);}
+  .task:hover{background:var(--card-2);}
+  .task:active{background:var(--card-3);}
+  .task input{position:absolute;width:0;height:0;opacity:0;pointer-events:none;}
+  .cbox{
+    flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;
+    border:1.5px solid var(--line-2);background:var(--card);
+    transition:background .16s var(--ease),border-color .16s var(--ease),transform .2s var(--spring);
   }
-  .box::after{
-    content:"";width:6px;height:11px;margin-top:-2px;
-    border-right:2px solid #fff;border-bottom:2px solid #fff;
-    transform:rotate(40deg) scale(.4);opacity:0;transition:.18s;
+  .task:active .cbox{transform:scale(.88);}
+  .cbox svg{width:13px;height:13px;fill:none;stroke:#FFFFFF;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+  .cbox svg path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .24s var(--ease) .03s;}
+  .task input:checked + .cbox{background:var(--accent);border-color:var(--accent);}
+  .task input:checked + .cbox svg path{stroke-dashoffset:0;}
+  .task input:focus-visible + .cbox{outline:2px solid var(--accent);outline-offset:2px;}
+  .avatar{
+    flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+    background:var(--card-3);color:var(--ink-2);font-size:13px;font-weight:700;line-height:1;
+    transition:transform .25s var(--spring),opacity .2s var(--ease);
   }
-  .task input:checked + .box{background:var(--c);border-color:var(--c);}
-  .task input:checked + .box::after{opacity:1;transform:rotate(40deg) scale(1);}
-  .task input:focus-visible + .box{outline:2px solid var(--accent);outline-offset:2px;}
-  .subj{
-    flex:none;font-size:12.5px;font-weight:600;letter-spacing:.04em;
-    color:var(--c);background:var(--cl);
-    border-radius:6px;padding:2px 9px;
-  }
-  .desc{font-size:15.5px;color:var(--ink);line-height:1.6;}
+  .task.done .avatar{opacity:.5;}
+  .t-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .t-subj{font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--ink-3);}
+  .t-desc{font-size:14px;font-weight:500;line-height:1.55;color:var(--ink);word-break:break-word;transition:color .18s var(--ease);}
   .tag{
-    margin-left:auto;flex:none;font-size:12px;letter-spacing:.02em;
-    color:var(--ink-3);border:1px solid var(--line);
-    padding:2px 10px;border-radius:999px;background:#fcfbf8;
+    flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;
+    color:var(--ink-3);white-space:nowrap;transition:color .18s var(--ease);
   }
-  .task.done{background:#fbfdfb;border-color:var(--ok-line);}
-  .task.done .desc{color:var(--ink-3);text-decoration:line-through;text-decoration-color:#b9c6bd;}
-  .task.done .subj{opacity:.55;}
-  .task.done .tag{color:var(--ok);border-color:var(--ok-line);background:var(--ok-soft);}
+  .tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--line-2);transition:background .18s var(--ease);}
+  .task.done .t-desc{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line-2);}
+  .task.done .tag{color:var(--accent);}
+  .task.done .tag::before{background:var(--accent);}
 
-  .tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;}
-  .reset{
-    appearance:none;font-family:inherit;font-size:13px;cursor:pointer;
-    color:var(--ink-2);background:#fff;border:1px solid var(--line);
-    padding:7px 14px;border-radius:8px;transition:.18s;
+  /* ===== 清单底部：轻量按钮 ===== */
+  .task-foot{display:flex;align-items:center;margin-top:12px;}
+  .btn-tonal{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;
+    border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink-2);
+    font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease),transform .14s var(--ease);
   }
-  .reset:hover{color:var(--accent);border-color:var(--accent);}
-  .tools .note-s{font-size:12.5px;color:var(--ink-3);}
+  .btn-tonal svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .btn-tonal:hover{background:var(--card-2);color:var(--ink);}
+  .btn-tonal:active{transform:scale(.97);}
 
-  /* ===== 作业答案区域：设置学科切换控件，并为各学科分别配置独立答案面板 ===== */
-  /* 学科切换按钮的 data-panel 属性与答案面板的 id 属性保持一一对应关系。 */
-  .subjbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
-  .sbtn{
-    appearance:none;font-family:inherit;cursor:pointer;
-    font-size:13.5px;color:var(--ink-2);background:#fff;
-    border:1px solid var(--line);border-radius:999px;
-    padding:6px 15px;transition:.18s;display:inline-flex;align-items:center;gap:7px;
+  /* ===== 学科分类栏：下划线式标签页，左右与卡片边缘对齐 ===== */
+  .chips{
+    display:flex;gap:22px;overflow-x:auto;margin:0 0 12px;padding:0;
+    border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch;
   }
-  .sbtn::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);}
-  .sbtn:hover{border-color:var(--c);color:var(--c);}
-  .sbtn.on{background:var(--c);border-color:var(--c);color:#fff;}
-  .sbtn.on::before{background:rgba(255,255,255,.85);}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{
+    position:relative;flex:none;display:inline-flex;align-items:center;height:38px;padding:0;
+    border:0;border-radius:0;background:transparent;color:var(--ink-3);
+    font-size:14px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:color .18s var(--ease);
+  }
+  .chip::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:center;
+    transition:transform .28s var(--spring);
+  }
+  .chip:hover{color:var(--ink);}
+  .chip:active{opacity:.65;}
+  .chip.on{color:var(--ink);}
+  .chip.on::after{transform:scaleX(1);}
 
+  /* ===== 答案面板与答案卡片：白卡细边，嵌套内容浅灰底 ===== */
   .apanel{display:none;}
-  .apanel.on{display:block;animation:fade .24s ease;}
-
+  .apanel.on{display:block;animation:panelIn .28s var(--ease-out);}
+  @keyframes panelIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
   .card{
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:20px 22px;margin:0 0 16px;
-    box-shadow:0 1px 2px rgba(26,34,48,.04),0 12px 28px -24px rgba(26,34,48,.35);
+    margin:0 0 12px;padding:20px;border-radius:16px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);
   }
+  .card:last-child{margin-bottom:0;}
   .card h3{
-    font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;
-    margin:0 0 12px;letter-spacing:.02em;
-    display:flex;align-items:center;gap:9px;
+    display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 14px;
+    font-size:16px;font-weight:700;line-height:1.4;letter-spacing:-.015em;color:var(--ink);
   }
-  .card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--accent));flex:none;}
-  .card h3 em{
-    font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.1em;
-    color:var(--ink-3);margin-left:auto;
-  }
+  .card h3 .dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .card h3 em{margin-left:auto;font-style:normal;font-size:12px;font-weight:500;color:var(--ink-3);}
 
-  /* ===== 生物思维导图区域：以中心主题和左右分支呈现《消化与吸收》知识体系 ===== */
-  /* 导图采用三列网格布局：左右两列承载知识分支，中间一列放置中心主题。 */
-  .mm-board{
-    position:relative;
-    display:grid;
-    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-    grid-template-areas:"l c r";
-    align-items:center;
-    column-gap:44px;
-    padding:12px 4px 8px;
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
-  }
-  /* 连线图层：由脚本根据中心主题与各分支卡片的实际位置绘制连接曲线。 */
-  .mm-links{
-    position:absolute;inset:0;width:100%;height:100%;
-    pointer-events:none;z-index:0;overflow:visible;
-  }
-  .mm-col{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;min-width:0;}
-  .mm-l{grid-area:l;}
-  .mm-r{grid-area:r;}
-  /* 中心主题节点：位于左右分支之间，作为整幅思维导图的视觉起点。 */
-  .mm-core{
-    grid-area:c;position:relative;z-index:2;
-    width:136px;height:136px;border-radius:50%;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-    text-align:center;color:#fff;
-    background:radial-gradient(circle at 32% 28%,#4c9a6d,#2c6a48 74%);
-    box-shadow:0 0 0 7px rgba(63,138,90,.12),0 16px 28px -18px rgba(44,106,72,.95);
-    font-family:"Noto Serif SC","Songti SC",serif;
-  }
-  .mm-core b{font-size:20px;font-weight:900;letter-spacing:.08em;line-height:1.3;}
-  .mm-core span{font-size:10.5px;font-weight:400;letter-spacing:.14em;opacity:.85;line-height:1.4;}
-  /* 一级分支卡片：边框颜色与标记颜色由自定义属性 --bc 和 --bl 控制。 */
-  .mm-branch{
-    position:relative;background:#fff;
-    border:1px solid var(--bl,#cfe2d6);border-radius:14px;
-    padding:11px 14px 12px 17px;
-    box-shadow:0 1px 2px rgba(26,34,48,.03),0 12px 24px -22px rgba(26,34,48,.45);
-    text-align:left;
-  }
-  .mm-branch::before{
-    content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:4px;
-    border-radius:0 4px 4px 0;background:var(--bc,#3f8a5a);
-  }
-  .mm-l .mm-branch::before{left:auto;right:-1px;border-radius:4px 0 0 4px;}
-  .mm-branch h4{
-    margin:0 0 7px;font-size:14.5px;font-weight:700;letter-spacing:.02em;line-height:1.4;
-    color:var(--bc,#2f5f45);display:flex;align-items:center;gap:8px;
-  }
-  .mm-branch h4 i{
-    flex:none;width:20px;height:20px;border-radius:50%;
-    display:grid;place-items:center;
-    font-style:normal;font-family:"Times New Roman",serif;font-size:11.5px;font-weight:700;
-    color:#fff;background:var(--bc,#3f8a5a);
-  }
-  .mm-branch ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;}
-  .mm-branch li{
-    position:relative;padding-left:12px;
-    font-size:13.6px;line-height:1.72;color:var(--ink-2);
-  }
-  .mm-branch li::before{
-    content:"";position:absolute;left:0;top:.74em;width:5px;height:5px;border-radius:50%;
-    background:var(--bc,#3f8a5a);opacity:.6;
-  }
-  .mm-branch li b{color:var(--ink);font-weight:600;}
-
-  /* ===== 答案正文排版：统一规范分节标题、客观题标签及主观题答案列表的样式 ===== */
-  .ans-h{
-    font-size:14.5px;font-weight:700;color:var(--ink);
-    margin:20px 0 10px;letter-spacing:.02em;
-    display:flex;align-items:baseline;gap:8px;
-  }
+  /* ===== 答案分节、客观题胶囊与主观题列表 ===== */
+  .ans-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:20px 0 8px;font-size:14px;font-weight:700;color:var(--ink);}
   .ans-h:first-child{margin-top:0;}
-  .ans-h span{
-    font-size:12px;font-weight:500;color:var(--ink-3);letter-spacing:.06em;
-  }
-  .ans-grid{
-    display:flex;flex-wrap:wrap;gap:7px;
-    margin:0 0 2px;padding:0;list-style:none;
-  }
-  .ans-grid li{
-    display:inline-flex;align-items:center;gap:7px;
-    background:#f8f8f5;border:1px solid var(--line);border-radius:8px;
-    padding:4px 11px;font-size:13.8px;color:var(--ink-2);
-  }
-  .ans-grid li b{
-    font-family:"Times New Roman",serif;font-size:12.5px;font-weight:700;
-    color:var(--c,var(--accent));
-  }
-  .ans-list{margin:0;padding:0;list-style:none;counter-reset:none;}
-  .ans-list li{
-    position:relative;padding-left:34px;margin:0 0 9px;
-    font-size:14.6px;color:var(--ink-2);line-height:1.8;
-  }
+  .ans-h span{font-size:11.5px;font-weight:500;color:var(--ink-3);}
+  .ans-sub{margin:12px 0 6px;font-size:12px;font-weight:600;color:var(--ink-3);}
+  .ans-sub:first-child{margin-top:0;}
+  .ans-grid{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2px;padding:0;list-style:none;}
+  .ans-grid li{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:var(--card-2);font-size:13px;line-height:1.6;color:var(--ink);}
+  .ans-grid li b{font-size:11.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;}
+  .ans-list{margin:0;padding:0;list-style:none;}
+  .ans-list li{position:relative;margin:0 0 8px;padding-left:28px;font-size:14px;line-height:1.85;color:var(--ink);word-break:break-word;}
   .ans-list li:last-child{margin-bottom:0;}
-  .ans-list li b{
-    position:absolute;left:0;top:0;
-    font-family:"Times New Roman",serif;font-size:13px;font-weight:700;
-    color:var(--c,var(--accent));
-  }
-  .ans-note{
-    margin:10px 0 0;font-size:14.2px;color:var(--ink-2);line-height:1.85;
-  }
-  .ans-note b{color:var(--ink);font-weight:600;}
+  .ans-list li b{position:absolute;left:0;top:2px;min-width:20px;font-size:13px;font-weight:700;color:var(--accent);line-height:1.75;}
+  .ans-text{white-space:pre-wrap;padding:14px 16px;border-radius:12px;background:var(--card-2);font-size:14px;line-height:1.85;color:var(--ink);word-break:break-word;}
+  .ans-text.empty{padding:28px 16px;text-align:center;color:var(--ink-3);font-size:13.5px;font-weight:500;}
 
-  /* ===== 答案文本块：以连续文本形式展示答案内容，并保留原始换行与空格 ===== */
-  .ans-text{
-    white-space:pre-wrap;font-size:14.5px;line-height:1.9;color:var(--ink-2);
-    background:#fdfdfb;border:1px solid var(--line);border-radius:10px;
-    padding:14px 16px;
-  }
-  .ans-text.empty{color:var(--ink-3);font-size:14px;}
-
-
-  /* ===== 数学答案排版：规范题号、答案结论、解析过程及数学公式的显示样式 ===== */
-  .m-sec{margin:0 0 22px;}
+  /* ===== 数学答案：卷别标题、题号、答案标签与公式排版 ===== */
+  .m-sec{margin:0 0 20px;}
   .m-sec:last-child{margin-bottom:0;}
-  .m-sec-title{
-    display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;
-    margin:0 0 14px;padding:0 0 9px;border-bottom:1px solid var(--line);
-    font-family:"Noto Serif SC",serif;font-size:18px;font-weight:700;
-    color:var(--ink);letter-spacing:.02em;
-  }
-  .m-sec-title span{font-family:"Noto Sans SC",sans-serif;font-size:12.5px;font-weight:400;color:var(--ink-3);letter-spacing:.02em;}
-  .m-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;}
-  .m-item{
-    display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:11px;
-    padding:10px 13px;background:#fbfcfe;border:1px solid #e3e9f1;border-radius:10px;
-  }
-  .m-no{
-    display:flex;align-items:center;justify-content:center;
-    width:26px;height:26px;margin-top:2px;border-radius:8px;
-    background:#e8f0fa;color:var(--c,#2f6db5);
-    font:700 13.5px/1 "Times New Roman",serif;
-  }
+  .m-sec-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700;color:var(--ink);}
+  .m-sec-title span{font-size:11.5px;font-weight:500;color:var(--ink-3);}
+  .m-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;}
+  .m-item{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:10px;padding:10px 12px;border-radius:10px;background:var(--card-2);}
+  .m-no{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;}
   .m-body{min-width:0;}
-  .m-row{margin:0;font-size:14.3px;line-height:1.88;color:var(--ink-2);}
-  .m-row + .m-row{margin-top:3px;}
-  .m-lab{
-    display:inline-block;margin-right:6px;padding:0 6px;border-radius:5px;
-    font-size:11.5px;font-weight:600;line-height:1.7;letter-spacing:.04em;
-    color:var(--c,#2f6db5);background:#e8f0fa;vertical-align:.08em;
-  }
-  .m-key{font-size:15px;font-weight:700;color:var(--ink);}
-  .m-sol b{color:var(--ink);font-weight:600;}
-  .m-title{font-size:14.6px;font-weight:700;color:var(--ink);}
+  .m-row{margin:0;font-size:13.5px;line-height:1.85;color:var(--ink);}
+  .m-row + .m-row{margin-top:2px;}
+  .m-lab{display:inline-block;margin-right:5px;padding:0 6px;border-radius:5px;background:var(--accent-soft);color:var(--accent-ink);font-size:11px;font-weight:600;line-height:1.7;vertical-align:.06em;}
+  .m-key{font-size:14px;font-weight:700;color:var(--ink);}
+  .m-sol b{font-weight:600;color:var(--ink);}
+  .m-title{font-size:13.5px;font-weight:700;color:var(--ink);}
+  .m-essay-title{margin:0 0 8px;font-size:15px;line-height:1.6;}
   .m-parts{margin:2px 0 0;padding:0;list-style:none;}
-  .m-parts li{position:relative;padding-left:34px;margin:0 0 4px;font-size:14.3px;line-height:1.88;color:var(--ink-2);}
+  .m-parts li{position:relative;margin:0 0 5px;padding-left:34px;font-size:13.5px;line-height:1.85;color:var(--ink);}
+  .ans-grid + .m-list,.m-list + .ans-grid{margin-top:8px;}
+  .m-table{width:100%;margin:8px 0 4px;border-collapse:collapse;font-size:13px;line-height:1.6;color:var(--ink);}
+  .m-table th,.m-table td{padding:5px 8px;border:1px solid var(--line-2);text-align:center;}
+  .m-table th{font-weight:600;color:var(--ink-2);background:var(--card-3);}
   .m-parts li:last-child{margin-bottom:0;}
-  .m-parts li > b{
-    position:absolute;left:0;top:0;
-    font-family:"Times New Roman",serif;font-size:13.5px;font-weight:700;
-    color:var(--c,#2f6db5);
-  }
-  /* 数学表达式样式：用于呈现分式、根式、方程组及上下标。 */
-  .f{font-family:"Times New Roman","Noto Serif SC",serif;color:var(--ink);letter-spacing:.005em;white-space:nowrap;}
+  .m-parts li > b{position:absolute;left:0;top:1px;font-size:12px;font-weight:700;line-height:1.8;color:var(--accent);}
+  /* 数学表达式：分式、根式、方程组与上下标 */
+  .f{font-family:"Times New Roman","Noto Sans SC",serif;color:var(--ink);letter-spacing:.005em;white-space:nowrap;}
   .f.fw{white-space:normal;}
   .f sup{font-size:.7em;line-height:.5;vertical-align:.58em;}
   .f sub{font-size:.7em;line-height:.5;vertical-align:-.22em;}
-  .frac{
-    display:inline-flex;flex-direction:column;align-items:center;
-    margin:-.38em .12em;vertical-align:middle;
-    font-size:.92em;line-height:1.14;white-space:nowrap;
-  }
+  .frac{display:inline-flex;flex-direction:column;align-items:center;margin:-.38em .12em;vertical-align:middle;font-size:.92em;line-height:1.14;white-space:nowrap;}
   .frac > span:first-child{padding:0 .22em .04em;border-bottom:1px solid currentColor;}
-  .frac > span:last-child{padding:.04em .22em 0;}
+  .frac > span:last-child{padding:.12em .22em 0;}
   .ov{border-top:1px solid currentColor;padding:0 .12em 0 .04em;margin-left:-.03em;white-space:nowrap;}
   .nw{white-space:nowrap;}
   .sys{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .18em;line-height:1.45;}
   .sys::before{content:"{";font:400 2.4em/1 "Times New Roman",serif;margin-right:2px;transform:translateY(-.04em);}
   .sys-rows{display:inline-flex;flex-direction:column;gap:1px;font-size:.96em;line-height:1.55;}
   .sys-rows span{white-space:nowrap;}
+  @media (max-width:340px){.sys-rows span{white-space:normal;}.sys{max-width:100%;}}
 
-  /* ===== 页脚区域：说明页面用途、打印方式及版本信息 ===== */
-  /* 页脚宽度与主体内容保持一致，并在页面底部预留适当留白。 */
-  footer{
-    max-width:900px;margin:0 auto;padding:20px 26px 64px;
-    border-top:1px solid var(--line);
-    color:var(--ink-3);font-size:13px;line-height:1.9;
+  /* ===== 生物思维导图：中心主题 + 两侧分支卡片，脚本按位置绘制连接曲线 ===== */
+  .mm-board{
+    position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    grid-template-areas:"l c r";align-items:center;column-gap:40px;padding:8px 2px 4px;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
-  footer b{color:var(--ink-2);font-weight:600;}
+  .mm-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible;}
+  .mm-col{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;min-width:0;}
+  .mm-l{grid-area:l;}
+  .mm-r{grid-area:r;}
+  .mm-core{
+    grid-area:c;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    width:112px;height:112px;border-radius:50%;text-align:center;color:#FFFFFF;background:var(--accent);
+    box-shadow:0 0 0 6px var(--accent-soft);
+  }
+  .mm-core b{font-size:16px;font-weight:700;letter-spacing:.04em;line-height:1.35;}
+  .mm-core span{font-size:10px;font-weight:500;letter-spacing:.08em;opacity:.8;line-height:1.4;}
+  .mm-branch{position:relative;padding:10px 12px 11px;border-radius:12px;background:var(--card-2);text-align:left;}
+  .mm-branch h4{margin:0 0 6px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:0;line-height:1.45;color:var(--ink);}
+  .mm-branch h4 i{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:5px;background:var(--accent-soft);color:var(--accent-ink);font-style:normal;font-size:11px;font-weight:700;}
+  .mm-branch ul{display:flex;flex-direction:column;gap:3px;margin:0;padding:0;list-style:none;}
+  .mm-branch li{position:relative;padding-left:11px;font-size:12.5px;line-height:1.7;color:var(--ink-2);}
+  .mm-branch li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--line-2);}
+  .mm-branch li b{color:var(--ink);font-weight:600;}
 
-  /* ===== 打印样式：打印时隐藏导航与交互控件，并按照纸质页面重新排版 ===== */
+  /* ===== 响应式、打印与减弱动效适配 ===== */
+  @media (max-width:760px){
+    .mm-board{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "r" "l";row-gap:10px;column-gap:0;padding:2px 0;}
+    .mm-core{justify-self:center;width:auto;height:auto;flex-direction:row;gap:8px;padding:8px 20px;border-radius:12px;}
+    .mm-core b{font-size:15px;}
+    .mm-core span{font-size:10px;}
+    .mm-links{display:none;}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px;}
+    .hero{padding:28px 0 12px;}
+    .progress{padding:14px 16px 16px;border-radius:14px;}
+    .p-num{font-size:26px;}
+    main{padding:14px 0 40px;}
+    .task{padding:11px 14px;gap:11px;}
+    .task + .task::before{left:59px;right:14px;}
+    .avatar{width:30px;height:30px;border-radius:8px;font-size:12.5px;}
+    .t-desc{font-size:13.5px;}
+    .card{padding:16px 14px;border-radius:14px;}
+    .card h3{font-size:15px;}
+    .ans-text{padding:12px 14px;}
+    .m-item{padding:9px 10px;}
+  }
   @media print{
-    body{background:#fff;font-size:11.5pt;}
-    .navwrap,.tools,.subjbar,.panel-progress .bar{display:none;}
-    .hero{padding:0 0 10px;}
-    main{padding:0;max-width:none;}
+    body{background:#FFFFFF;}
+    .topbar,.task-foot,.chips{display:none !important;}
+    .hero{padding:0 0 8px;}
+    main{padding:0;}
+    .wrap{max-width:none;padding:0;}
     .task,.card,.mm-board,.mm-branch,.m-item{break-inside:avoid;box-shadow:none;}
   }
-  /* ===== 导图窄屏适配：将中心主题移至顶部，并将各分支调整为纵向排列 ===== */
-  @media (max-width:760px){
-    .mm-board{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "r" "l";row-gap:14px;column-gap:0;padding:4px 0 2px;}
-    .mm-core{
-      justify-self:center;width:auto;height:auto;border-radius:14px;padding:10px 26px;
-      flex-direction:row;gap:9px;
-      box-shadow:0 0 0 5px rgba(63,138,90,.12),0 12px 22px -18px rgba(44,106,72,.95);
-    }
-    .mm-core b{font-size:18px;}
-    .mm-core span{font-size:10.5px;letter-spacing:.08em;}
-    .mm-links{display:none;}
-    .mm-branch{padding:11px 13px 11px 16px;border-radius:12px;}
-    .mm-l .mm-branch::before{left:-1px;right:auto;border-radius:0 4px 4px 0;}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+    .ripple{display:none;}
   }
-  /* ===== 窄屏适配：缩减页面留白，并同步调整字号与间距 ===== */
-  @media (max-width:640px){
-    .hero{padding:36px 18px 18px;}
-    main{padding:20px 16px 34px;}
-    .task{padding:12px 13px;gap:11px;}
-    .desc{font-size:14.8px;}
-    .tag{display:none;}
-    .card{padding:16px 16px;border-radius:14px;}
-    .card h3{font-size:16px;}
-    .tab{padding:7px 13px;font-size:14px;}
-  }
-  /* ===== 窄屏防溢出处理：限制元素最大宽度，使长内容能够自动换行 ===== */
-  html{overflow-x:hidden;}
-  *,*::before,*::after{box-sizing:border-box;max-width:100%;}
-  .ans-text,.ans-list li,.ans-note,.desc{word-break:break-word;}
 </style>
 </head>
 <body>
 
-<!-- ===== 页首区域：展示周次、截止日期、完成进度及页面基本信息 ===== -->
+<!-- ===== 页首：周次、标题说明与完成进度卡片 ===== -->
 <header class="hero">
-  <div class="kicker">第16周周末作业答案</div>
-  <h1>本周作业清单与答案
-    <small>八科作业逐项列出，各科答案分栏存放</small>
-  </h1>
+  <div class="wrap">
+    <h1>第17周周末作业</h1>
 
-  <div class="panel-progress">
-    <div class="pg-top">
-      <span class="t">完成进度</span>
-      <span class="num" id="pgCount">0 / 8</span>
-      <span class="pct" id="pgPct">0%</span>
-    </div>
-    <div class="bar"><i id="pgBar"></i></div>
-    <p class="pg-hint" id="pgHint">本周共 8 科作业，逐项勾选即可记录进度。</p>
-  </div>
-
-  <div class="meta">
-    <span>截止时间 <b>周日 12.21</b></span>
-    <span>科目 <b>8 科</b></span>
-    <span>答案 <b>按学科分栏</b></span>
-    <span>版本 <b>12.19 最新版</b></span>
+    <section class="progress" aria-label="完成进度">
+      <div class="p-top">
+        <span class="p-label">进度</span>
+        <span class="p-pct" id="pgPct">0%</span>
+      </div>
+      <div class="p-main">
+        <span class="p-num" id="pgCount">0 / 8</span>
+        <span class="p-hint" id="pgHint"></span>
+      </div>
+      <div class="p-track" id="pgTrack" role="progressbar" aria-label="作业完成百分比" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pgBar"></i></div>
+    </section>
   </div>
 </header>
 
-<!-- ===== 视图切换导航：用于在作业清单视图与作业答案视图之间切换 ===== -->
-<div class="navwrap">
-  <nav class="nav">
-    <button class="tab on" data-view="v1" aria-controls="v1">作业清单</button>
-    <button class="tab" data-view="v2" aria-controls="v2">作业答案</button>
-  </nav>
+<!-- ===== 吸顶切换栏：作业清单 / 作业答案 ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="seg" role="tablist" aria-label="视图切换">
+      <span class="seg-ind" id="segInd" data-pos="0" aria-hidden="true"></span>
+      <button class="seg-btn on" role="tab" aria-selected="true" aria-controls="v1" data-view="v1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>作业清单
+      </button>
+      <button class="seg-btn" role="tab" aria-selected="false" aria-controls="v2" data-view="v2">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5zM5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5"/></svg>作业答案
+      </button>
+    </div>
+  </div>
 </div>
 
-<main>
+<main class="wrap">
 
-<!-- ================= 视图一：第 16 周作业清单及完成进度展示 ================= -->
-<section class="view on" id="v1">
-  <div class="sec-head">
-    <h2>第16周作业清单</h2>
-    <p>点击条目即可勾选完成，勾选状态保存在本机浏览器中。</p>
-  </div>
-
-  <div class="tasks">
-    <label class="task" style="--c:#b5483c;--cl:#f9e9e6">
+<!-- ===== 视图一：第 17 周作业清单 ===== -->
+<section class="view on" id="v1" role="tabpanel" aria-label="作业清单">
+  <div class="task-card">
+    <label class="task">
       <input type="checkbox" data-id="yuwen">
-      <span class="box"></span>
-      <span class="subj">语文</span>
-      <span class="desc">1.完成一张试卷</span>
-      <span class="desc">2.完成练习册109-110页</span>
+      <span class="cbox" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.2"/></svg></span>
+      <span class="avatar" aria-hidden="true">语</span>
+      <span class="t-body">
+        <span class="t-subj">语文</span>
+        <span class="t-desc">1.完成写作《有志者事竟成》</span>
+        <span class="t-desc">2.完成试卷18-20题</span>
+      </span>
       <span class="tag">未完成</span>
     </label>
-
-    <label class="task" style="--c:#2f6db5;--cl:#e8f0fa">
+    <label class="task">
       <input type="checkbox" data-id="shuxue">
-      <span class="box"></span>
-      <span class="subj">数学</span>
-      <span class="desc">完成一份试卷</span>
+      <span class="cbox" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.2"/></svg></span>
+      <span class="avatar" aria-hidden="true">数</span>
+      <span class="t-body">
+        <span class="t-subj">数学</span>
+        <span class="t-desc">完成练习册103-104页</span>
+      </span>
       <span class="tag">未完成</span>
     </label>
-
-    <label class="task" style="--c:#6b4fa8;--cl:#efeaf8">
+    <label class="task">
       <input type="checkbox" data-id="yingyu">
-      <span class="box"></span>
-      <span class="subj">英语</span>
-      <span class="desc">1.完成一张试卷</span>
-      <span class="desc">2.新单词背诵抄写</span>
+      <span class="cbox" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.2"/></svg></span>
+      <span class="avatar" aria-hidden="true">英</span>
+      <span class="t-body">
+        <span class="t-subj">英语</span>
+        <span class="t-desc">完成书本81、82、83页</span>
+      </span>
       <span class="tag">未完成</span>
     </label>
-
-    <label class="task" style="--c:#3f8a5a;--cl:#e9f4ed">
+    <label class="task">
       <input type="checkbox" data-id="shengwu">
-      <span class="box"></span>
-      <span class="subj">生物</span>
-      <span class="desc">完成《消化与吸收》思维导图</span>
+      <span class="cbox" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.2"/></svg></span>
+      <span class="avatar" aria-hidden="true">生</span>
+      <span class="t-body">
+        <span class="t-subj">生物</span>
+        <span class="t-desc">完成一份试卷</span>
+      </span>
       <span class="tag">未完成</span>
     </label>
-
-    <label class="task" style="--c:#a8742c;--cl:#f8efe1">
+    <label class="task">
       <input type="checkbox" data-id="daofa">
-      <span class="box"></span>
-      <span class="subj">道法</span>
-      <span class="desc">完成一张试卷</span>
+      <span class="cbox" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.2"/></svg></span>
+      <span class="avatar" aria-hidden="true">道</span>
+      <span class="t-body">
+        <span class="t-subj">道法</span>
+        <span class="t-desc">默认11课知识点</span>
+      </span>
       <span class="tag">未完成</span>
     </label>
-
-    <label class="task" style="--c:#21618c;--cl:#e6eef4">
-      <input type="checkbox" data-id="wuli">
-      <span class="box"></span>
-      <span class="subj">物理</span>
-      <span class="desc">无</span>
-      <span class="tag">已完成</span>
+    <label class="task">
+      <input type="checkbox" data-id="wuli" data-default="1">
+      <span class="cbox" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.2"/></svg></span>
+      <span class="avatar" aria-hidden="true">物</span>
+      <span class="t-body">
+        <span class="t-subj">物理</span>
+        <span class="t-desc">本周无物理作业</span>
+      </span>
+      <span class="tag">未完成</span>
     </label>
-
-    <label class="task" style="--c:#7d5a50;--cl:#f4ede9">
-      <input type="checkbox" data-id="lishi">
-      <span class="box"></span>
-      <span class="subj">历史</span>
-      <span class="desc">无</span>
-      <span class="tag">已完成</span>
+    <label class="task">
+      <input type="checkbox" data-id="lishi" data-default="1">
+      <span class="cbox" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.2"/></svg></span>
+      <span class="avatar" aria-hidden="true">历</span>
+      <span class="t-body">
+        <span class="t-subj">历史</span>
+        <span class="t-desc">本周无历史作业</span>
+      </span>
+      <span class="tag">未完成</span>
     </label>
-
-    <label class="task" style="--c:#2f8089;--cl:#e5f2f3">
+    <label class="task">
       <input type="checkbox" data-id="dili">
-      <span class="box"></span>
-      <span class="subj">地理</span>
-      <span class="desc">完成一张试卷</span>
+      <span class="cbox" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.2"/></svg></span>
+      <span class="avatar" aria-hidden="true">地</span>
+      <span class="t-body">
+        <span class="t-subj">地理</span>
+        <span class="t-desc">完成练习册78-80</span>
+      </span>
       <span class="tag">未完成</span>
     </label>
   </div>
 
-  <div class="tools">
-    <button class="reset" id="resetBtn">清除全部勾选</button>
-    <span class="note-s">进度只保存在本机，更换设备或清除浏览器数据后会重置。</span>
+  <div class="task-foot">
+    <button class="btn-tonal" id="resetBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6"/><path d="M5.5 15a7.5 7.5 0 1 0 1.3-7.7L4 10"/></svg>清除全部勾选
+    </button>
   </div>
 </section>
 
-<!-- ================= 视图二：第 16 周各学科作业答案（按语文、数学、英语、生物、地理、道法、物理、历史排序） ================= -->
-<section class="view" id="v2">
-  <div class="sec-head">
-    <h2>第 16 周作业答案</h2>
-    <p>按学科切换查看，各科答案独立存放。</p>
+<!-- ===== 视图二：第 17 周各学科作业答案 ===== -->
+<section class="view" id="v2" role="tabpanel" aria-label="作业答案">
+  <div class="chips" role="tablist" aria-label="学科切换">
+      <button class="chip on" role="tab" aria-selected="true" aria-controls="p-yw" data-panel="p-yw">语文</button>
+      <button class="chip" role="tab" aria-selected="false" aria-controls="p-sx" data-panel="p-sx">数学</button>
+      <button class="chip" role="tab" aria-selected="false" aria-controls="p-yy" data-panel="p-yy">英语</button>
+      <button class="chip" role="tab" aria-selected="false" aria-controls="p-sw" data-panel="p-sw">生物</button>
+      <button class="chip" role="tab" aria-selected="false" aria-controls="p-dl" data-panel="p-dl">地理</button>
+      <button class="chip" role="tab" aria-selected="false" aria-controls="p-df" data-panel="p-df">道法</button>
+      <button class="chip" role="tab" aria-selected="false" aria-controls="p-wl" data-panel="p-wl">物理</button>
+      <button class="chip" role="tab" aria-selected="false" aria-controls="p-ls" data-panel="p-ls">历史</button>
   </div>
 
-  <div class="subjbar">
-    <button class="sbtn on" data-panel="p-yw" style="--c:#b5483c">语文</button>
-    <button class="sbtn" data-panel="p-sx" style="--c:#2f6db5">数学</button>
-    <button class="sbtn" data-panel="p-yy" style="--c:#6b4fa8">英语</button>
-    <button class="sbtn" data-panel="p-sw" style="--c:#3f8a5a">生物</button>
-    <button class="sbtn" data-panel="p-dl" style="--c:#2f8089">地理</button>
-    <button class="sbtn" data-panel="p-df" style="--c:#a8742c">道法</button>
-    <button class="sbtn" data-panel="p-wl" style="--c:#21618c">物理</button>
-    <button class="sbtn" data-panel="p-ls" style="--c:#7d5a50">历史</button>
-  </div>
+  <div class="apanels">
+    <!-- 学科：语文 -->
+    <div class="apanel on" id="p-yw" role="tabpanel" aria-label="语文答案">
+      <div class="card">
+        <h3><span class="dot"></span>语文答案<em>试卷 · 作文</em></h3>
 
-  <!-- ===== 语文答案：收录语文练习册答案与语文试卷答案 ===== -->
-  <div class="apanel on" id="p-yw">
-    <!-- 语文练习册答案：按照课前预习、课堂探究、课后提升三个板块依次编排 -->
-    <div class="card" style="--c:#b5483c">
-      <h3><span class="dot"></span>语文练习册答案<em>《生于忧患，死于安乐》</em></h3>
+        <!-- 试卷答案 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">试卷<span>第 1–4 题</span></h4>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">1</span>
+              <div class="m-body">
+                <ul class="m-parts">
+                  <li><b>①</b>毕淑敏到江南去看梅花</li>
+                  <li><b>②</b>自初冬绵延春初</li>
+                  <li><b>③</b>“我”与朋友在河谷两岸寻白梅</li>
+                  <li><b>④</b>“我”雪后寻老梅</li>
+                </ul>
+              </div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">2</span>
+              <div class="m-body">
+                <div class="m-row">“顶”是动词，本义为用力支撑；生动形象地写出了梅花承受着比自身体积还大的雪丝、雪块的重量，依旧用力向上生长的状态，凸显了梅花凌霜傲雪、顽强坚韧的生命力，表达了作者看到梅花在风雪中绽放时的惊艳、欣喜之情，以及对梅花高洁品格的赞美。</div>
+              </div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">3</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-key">①</span>；“轻衣稳马梅林下”既点明了寻梅访梅的核心事件，也暗含了寻梅时从容闲适的心境，契合文章“慢生活的大境界”“暂离俗世”的主旨，传递出作者对恬淡超脱生活的向往；同时标题富有诗意与画面感，能激发读者阅读兴趣，与文章典雅的文风、梅花承载的文人情怀高度契合。“寻梅”仅能概括核心事件，无法体现文章主旨与寻梅的心境，表达效果远不如原标题。（若选②，言之成理即可）</div>
+              </div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">4</span>
+              <div class="m-body">
+                <div class="m-row">示例：①不必急于求成、刻意强求，要懂得放慢生活节奏，在从容等待中收获不期而遇的美好，体会生活的禅意；②在繁忙的俗世生活中，要懂得抽离功利心态，给自己留出暂离喧嚣的空间，涵养内心的宁静与超脱；③面对逆境要如梅花一般坚韧，保有凌霜傲雪的高洁气质，在磨砺中绽放自身的光彩；④想要收获美好，需要保持志而弥坚的执着，不断寻觅、持续探索，才能等到属于自己的“梅花”。（答出任意 2 点，言之成理即可）</div>
+              </div>
+            </li>
+          </ul>
+        </section>
 
-      <div class="ans-h">课前预习<span>1—2</span></div>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 8px">1.</div>
-      <ul class="ans-grid">
-        <li><b>（1）</b>兴起，指被任用</li>
-        <li><b>（2）</b>选拔，任用</li>
-        <li><b>（3）</b>使他经受饥饿之苦</li>
-        <li><b>（4）</b>使他身处贫困之中</li>
-        <li><b>（5）</b>违背</li>
-        <li><b>（6）</b>扰乱</li>
-        <li><b>（7）</b>使他的心灵受到震撼，使他的性格坚忍起来</li>
-        <li><b>（8）</b>同“增”</li>
-        <li><b>（9）</b>常常犯错误</li>
-        <li><b>（10）</b>同“横”，梗塞、不顺</li>
-        <li><b>（11）</b>奋起。这里指有所作为</li>
-        <li><b>（12）</b>了解，明白</li>
-        <li><b>（13）</b>指在国内</li>
-        <li><b>（14）</b>同“弼”，辅佐</li>
-        <li><b>（15）</b>指在国外</li>
-        <li><b>（16）</b>匹敌，相当</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">2.</div>
-      <ul class="ans-grid">
-        <li><b>（1）</b>摆事实</li>
-        <li><b>（2）</b>传说</li>
-        <li><b>（3）</b>管夷吾</li>
-        <li><b>（4）</b>百里奚</li>
-        <li><b>（5）</b>人恒过，改、作、喻</li>
-        <li><b>（6）</b>入则无法家拂士</li>
-      </ul>
+        <!-- 作文 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">作文<span>《有志者事竟成——读〈愚公移山〉有感》</span></h4>
+          <div class="m-title m-essay-title">有志者事竟成——读《愚公移山》有感</div>
+          <div class="ans-text">太行、王屋两座大山横在门前，年近九十的愚公扛起锄头，“叩石垦壤”。小时候读到这里只觉得可笑：一个老人，一把铁锄，怎么搬得动大山？重读之后才明白，那把锄头里藏着两个字：有志。
 
-      <div class="ans-h">课堂探究<span>（1）—（9）</span></div>
-      <ul class="ans-list">
-        <li><b>（1）</b>天时、地利、人和，哪个更为重要</li>
-        <li><b>（2）</b>何为大丈夫</li>
-        <li><b>（3）</b>得道者、失道者、君子</li>
-        <li><b>（4）</b>舜、傅说、胶鬲、管夷吾、孙叔敖、百里奚</li>
-        <li><b>（5）</b>无原则顺从</li>
-        <li><b>（6）</b>出身卑微，经历磨难，最终成就大业</li>
-        <li><b>（7）</b>描述得道者、失道者、君子是为了从治国层面上说明“人和”的重要性，是由前面对战争的分析类比而得出的</li>
-        <li><b>（8）</b>孟子认为公孙衍、张仪之流曲意顺从君意，没有仁义道德原则谈不上是大丈夫，从而明确大丈夫的本质是对内心的仁、义、礼的坚守</li>
-        <li><b>（9）</b>类比、排比、对比、比喻</li>
-      </ul>
+愚公的志，不是一时豪言。他“惩山北之塞”，出门要绕远路，这是切身的痛；他“聚室而谋”，想清楚了才动手。他把目标拆成日子，今日一筐，明日一筐；又把行动传给后代，“子子孙孙无穷匮也，而山不加增”。他始终相信山挖得完，也一直挖下去；他的志向，也就到了这个地步。
 
-      <div class="ans-h">课后提升<span>1—4</span></div>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 8px">1.</div>
-      <ul class="ans-grid">
-        <li><b>（1）</b>增　增加</li>
-        <li><b>（2）</b>横　梗塞、不顺</li>
-        <li><b>（3）</b>弼　辅佐</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">2.</div>
-      <ul class="ans-grid">
-        <li><b>（1）</b>用这些来……</li>
-        <li><b>（2）</b>征验、表现</li>
-        <li><b>（3）</b>势力、地位相当的国家</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">3.</div>
-      <ul class="ans-grid">
-        <li><b>（1）</b>兴起，指被任用　显露、流露　从……出发</li>
-        <li><b>（2）</b>增加　益处，好处　更加</li>
-        <li><b>（3）</b>违背　同“弼”，辅佐</li>
-        <li><b>（4）</b>犯错误　经过</li>
-        <li><b>（5）</b>征验、表现　出征</li>
-        <li><b>（6）</b>匹敌、相当　攻击</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">4.</div>
-      <ul class="ans-grid">
-        <li><b>（1）</b>指在国内</li>
-        <li><b>（2）</b>指在国外</li>
-        <li><b>（3）</b>犯错误</li>
-        <li><b>（4）</b>使……痛苦</li>
-        <li><b>（5）</b>使……劳累</li>
-        <li><b>（6）</b>使……饥饿</li>
-        <li><b>（7）</b>使……贫困</li>
-        <li><b>（8）</b>扰乱，使……不顺</li>
-        <li><b>（9）</b>使……受到震撼　使……坚忍</li>
-      </ul>
-    </div>
+智叟笑他“不惠”，算的是一个人一生的账；愚公算的是几代人的账。愚公只答一句“汝心之固，固不可彻”，便低头继续挖。有志者不与人争辩，手上的活已替他把话说完。
 
-    <!-- 语文试卷答案：按照基础运用、阅读探究、名著阅读三个板块整理 -->
-    <div class="card" style="--c:#b5483c">
-      <h3><span class="dot"></span>语文试卷答案<em>基础 · 阅读 · 名著</em></h3>
-      <!-- 试卷答案正文依照原卷题号顺序排列，换行与空格由样式统一保留。 -->
-      <div class="ans-text">一、
-1.（1）去年天气旧亭台　夕阳西下几时回　（2）晴川历历汉阳树　日暮乡关何处是　（3）天时不如地利　地利不如人和
-（4）大漠孤烟直　长河落日圆　甲光向日金鳞开　回清倒影　绝巘多生怪柏　山随平野尽
-2. A　【解析】A.有误。晏殊的《浣溪沙》并未运用典故，而是通过对常见意象，如“落花”“归燕”等的细腻描绘，抒发作者伤春怀旧之情，主要采用的是借景抒情、情景交融的手法，而非运用典故和白描手法，语言也非平实直白，而是清丽含蓄。故选A。
-3.（1）记载　（2）自出心裁　（3）斟酌
-4. C　【解析】第一空，渗透：比喻一种事物或势力逐渐进入到其他方面（多用于抽象事物）。浸透：比喻饱含（某种思想感情等）。语段中“诗词”与“血液”搭配，应用“渗透”。第二空，耳濡目染：形容听得多见得多了之后，无形之中受到影响。潜移默化：人的思想或性格受其他方面的感染而不知不觉地起了变化。语段中指诗词在不知不觉中对中华儿女产生了影响，应用“潜移默化”。第三空，依附：附着；依赖。依托：依靠；为达到一定目的而假借某种名义。语境中指成为心灵的依靠，应用“依托”。故选C。
-5. 应将“由于……所以”改为“虽然……但是”，在“重要”后加上“地位”（或“性”）。
-6. 示例：今年的“行通济”打造了一系列特色活动，实现传统民俗与现代生活的深度融合，这样的举措对传承与弘扬佛山传统民俗文化有怎样的意义呢？（围绕活动创新点，1分；围绕文化传承意义，1分）
-7. 示例：仿写：挂艾草，消疫邪。
-解释：在端午节，人们有挂艾草的习俗。艾草有特殊香气，能驱蚊除虫，在传统观念里还可辟邪驱疫。“挂艾草，消疫邪”寓意通过悬挂艾草，能消除疫病和邪气，保佑家人身体健康，表达了人们对健康平安生活的期盼。（仿写1分，解释1分）
+我不禁想起自己。去年练长跑，起初每天四圈，遇着降温便歇一天，歇着歇着就再没起来；背单词的本子，前面工整，后面空了一半。我也常说“立志”，立的却是风一吹就灭的火苗。
 
-二、
-1. D　【解析】A.有误，“一天要接待1000多人”是列数字的说明方法；“比如用户需要一个退货的地址，机器人提供的速度远远要快于人工”是举例子、作比较的说明方法。没有使用打比方。B.有误，“秒回”写出了机器人回复快速高效，体现说明文语言的准确性，与“做到精准无误”无关。C.有误，结合第③段“消费者几乎发现不了和自己聊天的竟然是一个机器人”，第⑩段“通过不断训练，机器人更加像一个真人”可知，机器人只是“更加像一个真人”，但仍然不能做到跟真人一样。“消费者发现不了和自己聊天的是一个机器人”表述与内容不符。D.正确。
-2. 本文标题运用比喻、拟物（拟人）的修辞，（1分）生动形象地把给机器人输入数据这一工作比作喂养宠物，赋予机器人以生物的情态，（1分）激发读者的阅读兴趣，也交代了本文的说明内容。（1分）
-3. 示例一：选A，通过“喂养”“买家的心理和情绪”，来使“店小蜜”了解买家的内心需求和情绪变化，（2分）从而准确判断出需要推荐给顾客的产品等。（2分，言之有理即可）
-示例二：选B，通过“喂养”“买家的性别和年龄”，来使“店小蜜”了解买家购物的倾向，（2分）从而更准确地推荐适合其年龄和性别的商品。（2分，言之有理即可）
+当然，有志者事竟成，并非咬牙硬干就能天上掉下神来帮忙。愚公看准了“山不加增”，用时间换空间，目标清楚，办法实在。神话结尾天帝派人背走两山，可决定结局的其实是那一声声锄头响——它一直响，山才让了路。
 
-三、
-1. B　【解析】A.“鹰愁涧”是《西游记》第十五回中小白龙被观音菩萨所救之后等待唐僧的地方；在“乌鸡国”的妖怪是青狮精；“盘丝洞”的妖精是七个蜘蛛精；由此可知“鹰愁涧”和“乌鸡国”并没有暗示这些地方妖怪的原形。C.《骆驼祥子》中刘四车厂名“人和”，但刘四为人苛刻、残忍、自私，并非本性善良，希望人心归向、上下团结。D.《红岩》中宋振中在狱中长期营养不良，因身体瘦弱、头大身细而得名“小萝卜头”，并非因生命力顽强而得名。故选B。
-2. 示例一：我选彭德怀。（选择，1分）彭德怀带领红军突破重重封锁，在长征途中始终保持着昂扬斗志。面对国民党军队的围追堵截和恶劣的自然环境，他指挥部队灵活作战，展现出卓越的军事才能和坚定的革命信念。即便在物资极度匮乏的情况下，彭德怀依然与战士们同甘共苦，用自己的实际行动诠释了革命者的坚韧品格。（结合名著内容分析，2分）彭德怀以顽强的意志经受住了革命征程中的种种考验，他经受住了生命的风暴，是当之无愧的革命战士。（结论，1分）
-示例二：我选江姐。（选择，1分）江姐在狱中遭受了敌人的残酷迫害，包括被钉竹签等极端刑罚，但她展现出了惊人的坚韧和勇气，反而更加坚定了自己的信仰和追求。她用自己的行动和言语激励着身边的同志们，让他们看到了希望和力量。江姐从未放弃过对革命胜利的追求，最终，她在烈火中得到了永生，成了一个永恒的革命者。（结合名著内容分析，2分）因此，江姐不仅经受住了生命的风暴，还成了一个激励后人的英雄人物。（结论，1分）</div>
-    </div>
-  </div>
-
-  <!-- ===== 数学答案：收录数学试卷选择题、填空题及解答题参考答案与解析 ===== -->
-  <div class="apanel" id="p-sx">
-    <div class="card" style="--c:#2f6db5">
-      <h3><span class="dot"></span>数学试卷答案<em>选择题 · 填空题 · 解答题</em></h3>
-
-      <!-- 第Ⅰ卷：收录单选题第 1 至 10 题的答案与解析 -->
-      <div class="m-sec">
-        <div class="m-sec-title">第Ⅰ卷（选择题）<span>一、单选题 · 第 1—10 题 · 每题 3 分 · 共 30 分</span></div>
-        <ul class="m-list">
-          <li class="m-item">
-            <span class="m-no">1</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">B</b></p>
-              <p class="m-row"><span class="m-lab">解析</span><span class="f">√<span class="ov">12</span></span> 可化简为 <span class="f">2√<span class="ov">3</span></span>，<span class="f">√<span class="ov">4</span></span> = 2，<span class="f">√<span class="ov"><span class="frac"><span>5</span><span>2</span></span></span></span> 的分母含根号，只有 <span class="f">√<span class="ov">2</span></span> 是最简二次根式。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">2</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">D</b></p>
-              <p class="m-row"><span class="m-lab">解析</span>第四象限内点的横坐标为正、纵坐标为负。该点到 <span class="f">x</span> 轴的距离为纵坐标的绝对值 4，到 <span class="f">y</span> 轴的距离为横坐标的绝对值 5，故该点坐标为 <span class="f">(5, −4)</span>。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">3</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">B</b></p>
-              <p class="m-row"><span class="m-lab">解析</span>一次函数 <span class="f nw">y = −4x + 1</span> 中，<span class="f nw">k = −4 &lt; 0</span>，<span class="f nw">b = 1 &gt; 0</span>，图象经过第一、二、四象限，不经过第三象限；<span class="f">y</span> 随 <span class="f">x</span> 增大而减小，代入验证可知其余选项错误。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">4</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">C</b></p>
-              <p class="m-row"><span class="m-lab">解析</span><span class="f">将 x = 2 代入 y = −2x + 2 得 y = −2</span>，故交点为 <span class="f">(2, −2)</span>。代入 <span class="f">y = kx − 1</span> 得 <span class="f">−2 = 2k − 1</span>，解得 <span class="f">k = −<span class="frac"><span>1</span><span>2</span></span></span>。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">5</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">A</b></p>
-              <p class="m-row"><span class="m-lab">解析</span><span class="f">k &lt; 0</span> 时 <span class="f">y</span> 随 <span class="f">x</span> 增大而减小。又 <span class="f">−3 &lt; 4</span>，故 <span class="f">y<sub>1</sub> &gt; y<sub>2</sub></span>。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">6</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">B</b></p>
-              <p class="m-row"><span class="m-lab">解析</span>结合一次函数和正比例函数的斜率、截距符号一致性判断，只有 B 选项符合逻辑。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">7</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">A</b></p>
-              <p class="m-row"><span class="m-lab">解析</span>根据题意直接列方程组 <span class="f"><span class="sys"><span class="sys-rows"><span>3x + 2y = 280</span><span>x + 4y = 260</span></span></span></span>。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">8</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">D</b></p>
-              <p class="m-row"><span class="m-lab">解析</span>平方后比较：<span class="f">a<sup>2</sup> = 10</span>，<span class="f">b<sup>2</sup> = 7 + 2√<span class="ov">10</span> ≈ 13.32</span>，<span class="f">c<sup>2</sup> = 16</span>，故 <span class="f">c &gt; b &gt; a</span>。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">9</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">B</b></p>
-              <p class="m-row"><span class="m-lab">解析</span>解方程组得 <span class="f">x = <span class="frac"><span>9 − k</span><span>3</span></span></span>，<span class="f">y = <span class="frac"><span>9 − k</span><span>3</span></span></span>。正整数解要求 <span class="f">9 − k</span> 是 3 的正倍数，故正整数 <span class="f">k</span> 可取 3、6，共 2 个。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">10</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">A</b></p>
-              <p class="m-row"><span class="m-lab">解析</span>先由勾股定理得 <span class="f">AC = 10</span>，<span class="f">AP + CP = AC = 10</span>。当 <span class="f">BP ⊥ AC</span> 时 <span class="f">BP</span> 最小，最小值为 <span class="f"><span class="frac"><span>6 × 8</span><span>10</span></span> = 4.8</span>，故 <span class="f">AP + BP + CP</span> 的最小值为 <span class="f">10 + 4.8 = 14.8</span>。</p>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <!-- 第Ⅱ卷：收录填空题第 11 至 15 题及解答题第 16 至 23 题的答案与解析 -->
-      <div class="m-sec">
-        <div class="m-sec-title">第Ⅱ卷（非选择题）<span>填空题与解答题 · 共 90 分</span></div>
-
-        <div class="ans-h">二、填空题<span>第 11—15 题 · 每题 3 分 · 共 15 分</span></div>
-        <ul class="m-list">
-          <li class="m-item">
-            <span class="m-no">11</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">2√3</b></p>
-              <p class="m-row"><span class="m-lab">解析</span><span class="f">√<span class="ov">27</span> − √<span class="ov">3</span> = 3√<span class="ov">3</span> − √<span class="ov">3</span> = 2√<span class="ov">3</span></span>。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">12</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">a ≠ 1</b></p>
-              <p class="m-row"><span class="m-lab">解析</span>一次函数要求一次项系数不为 0，即 <span class="f">a − 1 ≠ 0</span>，解得 <span class="f">a ≠ 1</span>。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">13</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">3</b></p>
-              <p class="m-row"><span class="m-lab">解析</span>由二次根式有意义的条件，当 <span class="f">m = −6</span> 时，<span class="f">n = √<span class="ov">9</span> = 3</span>；当 <span class="f">m = 6</span> 时，二次根式无意义，故取 <span class="f">n = 3</span>。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">14</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">13</b></p>
-              <p class="m-row"><span class="m-lab">解析</span>构造直角三角形，两直角边分别为 12 和 <span class="f">2 + 3 = 5</span>，斜边为 <span class="f">√<span class="ov">12<sup>2</sup> + 5<sup>2</sup></span> = 13</span>。</p>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">15</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-lab">答案</span><b class="m-key">①②④</b></p>
-              <p class="m-row"><span class="m-lab">解析</span>由图 2 得 <span class="f">AB = 8 cm</span>；运动 5 秒时面积为 40，此时速度为 <span class="f">2 cm/s</span>，<span class="f">BC = 3 cm</span>。经计算验证，①②④正确，③错误。</p>
-            </div>
-          </li>
-        </ul>
-
-        <div class="ans-h">三、解答题一<span>第 16—18 题 · 每题 8 分 · 共 24 分</span></div>
-        <ul class="m-list">
-          <li class="m-item">
-            <span class="m-no">16</span>
-            <div class="m-body">
-              <p class="m-row"><span class="m-title">解方程组</span></p>
-              <ul class="m-parts">
-                <li><b>（1）</b><span class="f"><span class="sys"><span class="sys-rows"><span>x + 2y = 7　①</span><span>3x − 4y = 1　②</span></span></span></span><br>由 ① × 2 + ②，得 <span class="f">5x = 15</span>，所以 <span class="f">x = 3</span>。将 <span class="f">x = 3</span> 代入 ①，得 <span class="f">y = 2</span>。故原方程组的解为 <span class="f"><span class="sys"><span class="sys-rows"><span>x = 3</span><span>y = 2</span></span></span></span>。</li>
-                <li><b>（2）</b><span class="f"><span class="sys"><span class="sys-rows"><span><span class="frac"><span>x</span><span>2</span></span> − <span class="frac"><span>y + 2</span><span>3</span></span> = −1　①</span><span>3x + 2y = 14　②</span></span></span></span><br>整理 ①，得 <span class="f">3x − 2y = −2</span>。将它与 ② 相加，得 <span class="f">6x = 12</span>，所以 <span class="f">x = 2</span>。将 <span class="f">x = 2</span> 代入 ②，得 <span class="f">y = 4</span>。故原方程组的解为 <span class="f"><span class="sys"><span class="sys-rows"><span>x = 2</span><span>y = 4</span></span></span></span>。</li>
-              </ul>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">17</span>
-            <div class="m-body">
-              <ul class="m-parts">
-                <li><b>（1）</b><span class="f">A<sub>1</sub>(−2, 4)</span>，<span class="f">B<sub>1</sub>(1, −2)</span>，<span class="f">C<sub>1</sub>(−4, −1)</span>。</li>
-                <li><b>（2）</b>按关于 <span class="f">x</span> 轴对称的坐标变换（横坐标不变，纵坐标取相反数）画出 <span class="f">△A<sub>2</sub>B<sub>2</sub>C<sub>2</sub></span> 即可。</li>
-              </ul>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">18</span>
-            <div class="m-body">
-              <ul class="m-parts">
-                <li><b>（1）</b>正比例函数要求常数项为 0，即 <span class="f">−m + 1 = 0</span>，解得 <span class="f">m = 1</span>，故该函数的解析式为 <span class="f">y = −2x</span>。</li>
-                <li><b>（2）</b>当 <span class="f">x = 2</span> 时，<span class="f">y = −4 ≠ −3</span>，故点 <span class="f">(2, −3)</span> 不在这个函数的图象上。</li>
-              </ul>
-            </div>
-          </li>
-        </ul>
-
-        <div class="ans-h">四、解答题二<span>第 19—21 题 · 每题 9 分 · 共 27 分</span></div>
-        <ul class="m-list">
-          <li class="m-item">
-            <span class="m-no">19</span>
-            <div class="m-body">
-              <ul class="m-parts">
-                <li><b>（1）</b>将 <span class="f">A(−5, 0)</span> 代入 <span class="f">y = kx + <span class="frac"><span>5</span><span>2</span></span></span>，得 <span class="f">0 = −5k + <span class="frac"><span>5</span><span>2</span></span></span>，解得 <span class="f">k = <span class="frac"><span>1</span><span>2</span></span></span>。</li>
-                <li><b>（2）</b>联立 <span class="f"><span class="sys"><span class="sys-rows"><span>y = <span class="frac"><span>1</span><span>2</span></span>x + <span class="frac"><span>5</span><span>2</span></span></span><span>y = −x + 1</span></span></span></span>，得 <span class="f">C(−1, 2)</span>；由 <span class="f">y = −x + 1</span> 得 <span class="f">B(1, 0)</span>。由两点间距离公式得 <span class="f nw">BC = √<span class="ov">(1 + 1)<sup>2</sup> + (0 − 2)<sup>2</sup></span> = 2√<span class="ov">2</span></span>。</li>
-              </ul>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">20</span>
-            <div class="m-body">
-              <ul class="m-parts">
-                <li><b>（1）</b>设 A 型号的单价为 <span class="f">a</span> 元，B 型号的单价为 <span class="f">b</span> 元。依题意得 <span class="f"><span class="sys"><span class="sys-rows"><span>4a + 5b = 955</span><span>2a + 6b = 810</span></span></span></span>，解得 <span class="f">a = 120</span>，<span class="f">b = 95</span>。即 A 型号单价 120 元，B 型号单价 95 元。</li>
-                <li><b>（2）</b>设采购 A 型号 <span class="f">m</span> 件，则采购 B 型号 <span class="f">(20 − m)</span> 件。由 <span class="f">80m + 60(20 − m) = 1400</span>，得 <span class="f">m = 10</span>。此时利润为 <span class="f fw">(120 − 80) × 10 + (95 − 60) × 10 = 750</span>（元），且 <span class="f">750 &gt; 700</span>，故能超过 700 元。</li>
-              </ul>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">21</span>
-            <div class="m-body">
-              <ul class="m-parts">
-                <li><b>（1）</b>由翻折得 <span class="f">∠EBD = ∠DBC = ∠EDB</span>，故 <span class="f">EB = ED</span>。设 <span class="f">CE = x</span>，则 <span class="f">EB = ED = 5 − x</span>。在 <span class="f">Rt△BCE</span> 中，<span class="f">x<sup>2</sup> + 3<sup>2</sup> = (5 − x)<sup>2</sup></span>，解得 <span class="f">x = <span class="frac"><span>8</span><span>5</span></span></span>，即 <span class="f">CE = <span class="frac"><span>8</span><span>5</span></span></span>。</li>
-                <li><b>（2）</b>由 <span class="f">DF = A′F</span>，<span class="f">∠A′ = ∠D = 90°</span>，<span class="f">∠A′FE = ∠DFP</span>，得 <span class="f">△A′EF ≌ △DPF</span>。设 <span class="f">CE = x</span>，通过勾股定理推导得 <span class="f">CE = <span class="frac"><span>5</span><span>2</span></span></span>。</li>
-              </ul>
-            </div>
-          </li>
-        </ul>
-
-        <div class="ans-h">五、解答题三<span>第 22—23 题 · 第 22 题 11 分，第 23 题 13 分 · 共 24 分</span></div>
-        <ul class="m-list">
-          <li class="m-item">
-            <span class="m-no">22</span>
-            <div class="m-body">
-              <ul class="m-parts">
-                <li><b>（1）</b>对偶式为 <span class="f">n = √<span class="ov">5</span> + √<span class="ov">3</span></span>，<span class="f">m × n = (√<span class="ov">5</span>)<sup>2</sup> − (√<span class="ov">3</span>)<sup>2</sup> = 2</span>。</li>
-                <li><b>（2）</b><span class="f fw"><span class="nw">(√<span class="ov">x + 32</span> + √<span class="ov">x + 12</span>)</span><span class="nw">(√<span class="ov">x + 32</span> − √<span class="ov">x + 12</span>)</span> = 20</span>。已知两式之和为 10，得两式之差为 2，联立解得 <span class="f">x = 4</span>。</li>
-                <li><b>（3）</b><span class="f fw"><span class="nw">(√<span class="ov">x<sup>2</sup> + 9</span> + √<span class="ov">x<sup>2</sup> + 2</span>)</span><span class="nw">(√<span class="ov">x<sup>2</sup> + 9</span> − √<span class="ov">x<sup>2</sup> + 2</span>)</span> = 7</span>。已知两式之和为 7，得两式之差为 1，联立得 <span class="f">√<span class="ov">x<sup>2</sup> + 9</span> = 4</span>，解得 <span class="f">x = ±√<span class="ov">7</span></span>。经检验，<span class="f">x = ±√<span class="ov">7</span></span> 为原方程的解。</li>
-              </ul>
-            </div>
-          </li>
-          <li class="m-item">
-            <span class="m-no">23</span>
-            <div class="m-body">
-              <ul class="m-parts">
-                <li><b>（1）</b>由 <span class="f">A(3, 0)</span>，<span class="f">B(0, 4)</span>，折叠得 <span class="f">AD = AB = 5</span>，故 <span class="f">D(8, 0)</span>。设 <span class="f">C(0, c)</span>，由 <span class="f">CD = BC</span> 得 <span class="f">8<sup>2</sup> + c<sup>2</sup> = (4 − c)<sup>2</sup></span>，解得 <span class="f nw">c = −6</span>，故 <span class="f nw">C(0, −6)</span>。</li>
-                <li><b>（2）</b><span class="f">S<sub>△OCD</sub> = <span class="frac"><span>1</span><span>2</span></span> × 8 × 6 = 24</span>，<span class="f">S<sub>△MAB</sub> = <span class="frac"><span>1</span><span>3</span></span> × 24 = 8</span>。设 <span class="f">M(0, m)</span>，则 <span class="f"><span class="frac"><span>1</span><span>2</span></span> × |4 − m| × 3 = 8</span>，解得 <span class="f nw">m = −<span class="frac"><span>4</span><span>3</span></span></span> 或 <span class="f nw">m = <span class="frac"><span>28</span><span>3</span></span></span>，故 <span class="f nw">M(0, −<span class="frac"><span>4</span><span>3</span></span>)</span> 或 <span class="f nw">M(0, <span class="frac"><span>28</span><span>3</span></span>)</span>。</li>
-                <li><b>（3）</b>存在，符合条件的 <span class="f">P</span> 点坐标为 <span class="f">(7, 3)</span>、<span class="f">(4, 7)</span>、<span class="f">(<span class="frac"><span>7</span><span>2</span></span>, <span class="frac"><span>7</span><span>2</span></span>)</span>。</li>
-              </ul>
-            </div>
-          </li>
-        </ul>
+我们面前也各有两座山：怯懦与懈怠。山不会自己挪开，锄头握在自己手里。</div>
+        </section>
       </div>
     </div>
-  </div>
 
-  <!-- ===== 英语答案：收录 Unit 7 When Tomorrow Comes 英语试卷答案 ===== -->
-  <div class="apanel" id="p-yy">
-    <!-- 英语试卷答案：包含 Section A Period 1、Section A Period 2 与单元语法专练三部分 -->
-    <div class="card" style="--c:#6b4fa8">
-      <h3><span class="dot"></span>英语试卷答案<em>Unit 7 When Tomorrow Comes</em></h3>
+    <!-- 学科：数学 -->
+    <div class="apanel" id="p-sx" role="tabpanel" aria-label="数学答案">
+      <div class="card">
+        <h3><span class="dot"></span>数学答案<em>第六章 数据的分析</em></h3>
 
-      <div class="ans-h">Section A Period 1</div>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 8px">一、1~5</div>
-      <ul class="ans-grid">
-        <li><b>1</b>C</li><li><b>2</b>D</li><li><b>3</b>D</li><li><b>4</b>C</li><li><b>5</b>D</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">二、6~10</div>
-      <ul class="ans-grid">
-        <li><b>6</b>B</li><li><b>7</b>B</li><li><b>8</b>D</li><li><b>9</b>D</li><li><b>10</b>A</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">三、11~15</div>
-      <ul class="ans-grid">
-        <li><b>11</b>come out</li>
-        <li><b>12</b>was able to/could</li>
-        <li><b>13</b>took over</li>
-        <li><b>14</b>be positive about</li>
-        <li><b>15</b>Will we be able to live on earth in 100 years?</li>
-      </ul>
+        <!-- 第 1 课时：平均数与方差 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">1　平均数与方差（第1课时）<span>第 24–25 页</span></h4>
 
-      <div class="ans-h">Section A Period 2</div>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 8px">一、1~5</div>
-      <ul class="ans-grid">
-        <li><b>1</b>traffic</li>
-        <li><b>2</b>technology</li>
-        <li><b>3</b>education</li>
-        <li><b>4</b>partner（s）</li>
-        <li><b>5</b>video</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">二、6~10</div>
-      <ul class="ans-grid">
-        <li><b>6</b>C</li><li><b>7</b>B</li><li><b>8</b>C</li><li><b>9</b>A</li><li><b>10</b>D</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">三、11~15</div>
-      <ul class="ans-grid">
-        <li><b>11</b>live to be</li>
-        <li><b>12</b>anything else</li>
-        <li><b>13</b>sounds great</li>
-        <li><b>14</b>was interested in</li>
-        <li><b>15</b>There will be fewer traffic accidents in the future.</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">四、16~20</div>
-      <ul class="ans-grid">
-        <li><b>16</b>F</li><li><b>17</b>D</li><li><b>18</b>B</li><li><b>19</b>C</li><li><b>20</b>A</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">五、21~30</div>
-      <ul class="ans-grid">
-        <li><b>21</b>agree</li>
-        <li><b>22</b>important</li>
-        <li><b>23</b>Everything</li>
-        <li><b>24</b>Education</li>
-        <li><b>25</b>teachers</li>
-        <li><b>26</b>less</li>
-        <li><b>27</b>special</li>
-        <li><b>28</b>after</li>
-        <li><b>29</b>be</li>
-        <li><b>30</b>or</li>
-      </ul>
+          <div class="ans-sub">课堂精要 · 梳理内容</div>
+          <div class="ans-text">1. 平均值　3. 最多</div>
 
-      <div class="ans-h">单元语法专练</div>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:0 0 8px">一、1~5</div>
-      <ul class="ans-grid">
-        <li><b>1</b>B</li><li><b>2</b>C</li><li><b>3</b>C</li><li><b>4</b>A</li><li><b>5</b>B</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">二、6~10</div>
-      <ul class="ans-grid">
-        <li><b>6</b>won’t；any</li>
-        <li><b>7</b>there will</li>
-        <li><b>8</b>What will；do</li>
-        <li><b>9</b>How soon will</li>
-        <li><b>10</b>Where will；live</li>
-      </ul>
-      <div class="ans-h" style="font-size:13.6px;color:var(--ink-2);margin:16px 0 8px">三、11~15</div>
-      <ul class="ans-grid">
-        <li><b>11</b>C</li><li><b>12</b>A</li><li><b>13</b>B</li><li><b>14</b>B</li><li><b>15</b>C</li>
-      </ul>
-    </div>
-  </div>
+          <div class="ans-sub">课堂精练 · 发展能力</div>
+          <ul class="ans-grid">
+            <li><b>1</b>C</li>
+            <li><b>2</b>A</li>
+            <li><b>3</b>9 ℃</li>
+            <li><b>4</b>13</li>
+            <li><b>5</b>14 岁</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">6</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b><span class="f fw"><span class="ov">x</span> = <span class="frac"><span>9.5+9.3+9.1+9.5+9.4+9.3</span><span>6</span></span> = <span class="nw">9.35（分）</span></span>，所以这六个分数的平均数是 9.35 分。</li>
+                  <li><b>(2)</b><span class="f fw"><span class="ov">x</span> = <span class="frac"><span>9.3+9.5+9.4+9.3</span><span>4</span></span> = <span class="nw">9.375（分）</span></span>，所以该选手的最后得分是 9.375 分。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+          <ul class="ans-grid">
+            <li><b>7</b>C</li>
+            <li><b>8</b>B</li>
+            <li><b>9</b>D</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">10</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>这 5 期的集训共有 <span class="f">5+7+10+14+20=56</span>（天），小聪 5 次测试的平均成绩是 <span class="f fw">(11.88 + 11.76 + 11.61 + 11.53 + 11.62) ÷ 5 = 11.68（s）</span>，所以这 5 期的集训共有 56 天，小聪 5 次测试的平均成绩是 <span class="f">11.68 s</span>。</li>
+                  <li><b>(2)</b>（答案不唯一，合理即可）从集训时间看，集训时间不是越多越好，集训时间过长，可能造成劳累，导致成绩下滑；从测试成绩看，两人的最好成绩都是在第三期或第四期出现，建议集训时间定为 10 天或 14 天。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
 
-  <!-- ===== 生物答案：以《消化与吸收》为中心主题绘制思维导图 ===== -->
-  <div class="apanel" id="p-sw">
-    <div class="card" style="--c:#3f8a5a">
-      <h3><span class="dot"></span>《消化与吸收》思维导图<em>可直接照此绘制</em></h3>
-      <!-- 思维导图：中心主题向左右两侧展开六个一级分支，各分支以列表形式呈现知识要点。 -->
-      <div class="mm-board">
-        <svg class="mm-links" aria-hidden="true"></svg>
+          <div class="ans-sub">课堂延伸 · 提升素养</div>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">11</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span>他的平均速度不是 <span class="f"><span class="frac"><span>5+8</span><span>2</span></span> km/h</span>。</div>
+                <div class="m-row">理由：设小明家到学校的路程是 <span class="f">s km</span>，则小明从家到学校的时间是 <span class="f"><span class="frac"><span>s</span><span>5</span></span> h</span>，小明从学校到家的时间是 <span class="f"><span class="frac"><span>s</span><span>8</span></span> h</span>。</div>
+                <div class="m-row">那么来回总的时间是 <span class="f fw">(<span class="frac"><span>s</span><span>5</span></span> + <span class="frac"><span>s</span><span>8</span></span>) h</span>。</div>
+                <div class="m-row">平均速度是 <span class="f fw">2s ÷ (<span class="frac"><span>s</span><span>5</span></span> + <span class="frac"><span>s</span><span>8</span></span>) = <span class="frac"><span>80</span><span>13</span></span>（km/h）≠ <span class="frac"><span>5+8</span><span>2</span></span>（km/h）</span>。</div>
+              </div>
+            </li>
+          </ul>
+        </section>
 
-        <div class="mm-col mm-l">
-          <div class="mm-branch" style="--bc:#6b4fa8;--bl:#e2dbf0">
-            <h4><i>四</i>营养物质的吸收</h4>
-            <ul>
-              <li><b>胃</b>：吸收少量水、无机盐和酒精</li>
-              <li><b>小肠</b>：吸收葡萄糖、氨基酸、甘油、脂肪酸、水、无机盐和维生素，是吸收的主要场所</li>
-              <li><b>大肠</b>：吸收少量水、无机盐和部分维生素</li>
-              <li>水、无机盐、维生素等小分子物质可不经消化直接被吸收</li>
-            </ul>
-          </div>
-          <div class="mm-branch" style="--bc:#a8742c;--bl:#eee0c9">
-            <h4><i>五</i>小肠适于消化吸收的特点</h4>
-            <ul>
-              <li><b>长</b>：成人小肠长 5～6 米</li>
-              <li><b>大</b>：内表面有许多环形皱襞和小肠绒毛，大大增加消化吸收的表面积</li>
-              <li><b>薄</b>：小肠绒毛壁和毛细血管壁都很薄，只由一层上皮细胞构成</li>
-              <li><b>多</b>：小肠内有肠液、胰液、胆汁等多种消化液，绒毛内有丰富的毛细血管</li>
-            </ul>
-          </div>
-          <div class="mm-branch" style="--bc:#9e3d52;--bl:#f0d5dc">
-            <h4><i>六</i>易错辨析</h4>
-            <ul>
-              <li>肝脏是人体最大的消化腺，分泌的胆汁<b>不含消化酶</b>，只能乳化脂肪</li>
-              <li>淀粉在<b>口腔</b>开始消化，蛋白质在<b>胃</b>开始消化，脂肪在<b>小肠</b>开始消化</li>
-              <li>胆囊只储存胆汁，并不分泌胆汁</li>
-              <li>咽和食道基本没有消化、吸收功能</li>
-            </ul>
-          </div>
-        </div>
+        <!-- 第 2 课时：平均数与方差 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">2　平均数与方差（第2课时）<span>第 25 页</span></h4>
 
-        <div class="mm-core"><b>消化与吸收</b><span>七年级下册</span></div>
+          <div class="ans-sub">课堂精要 · 梳理内容</div>
+          <div class="ans-text">1. <span class="f"><span class="frac"><span>1</span><span>n</span></span>(x<sub>1</sub>f<sub>1</sub> + x<sub>2</sub>f<sub>2</sub> + … + x<sub>k</sub>f<sub>k</sub>)</span>　权<br>2. <span class="f">k<sub>1</sub>%　k<sub>2</sub>%　…　k<sub>n</sub>%</span></div>
 
-        <div class="mm-col mm-r">
-          <div class="mm-branch" style="--bc:#2f7a52;--bl:#cfe4d6">
-            <h4><i>一</i>消化系统的组成</h4>
-            <ul>
-              <li><b>消化道</b>：口腔→咽→食道→胃→小肠→大肠→肛门</li>
-              <li><b>消化道外的消化腺</b>：唾液腺、肝脏、胰腺，经导管开口于消化道</li>
-              <li><b>消化道壁内的消化腺</b>：胃腺、肠腺，直接开口于消化道</li>
-            </ul>
-          </div>
-          <div class="mm-branch" style="--bc:#c0562f;--bl:#f3d9cf">
-            <h4><i>二</i>食物的消化</h4>
-            <ul>
-              <li><b>物理性消化</b>：牙齿的咀嚼、舌的搅拌、胃肠的蠕动</li>
-              <li><b>化学性消化</b>：消化液中的酶把大分子有机物分解为小分子物质</li>
-              <li><b>淀粉</b>：口腔（唾液）→麦芽糖 → 小肠（胰液、肠液）→葡萄糖</li>
-              <li><b>蛋白质</b>：胃（胃液）→多肽 → 小肠（胰液、肠液）→氨基酸</li>
-              <li><b>脂肪</b>：小肠（胆汁乳化）→脂肪微粒 → 小肠（胰液、肠液）→甘油和脂肪酸</li>
-            </ul>
-          </div>
-          <div class="mm-branch" style="--bc:#2a6f97;--bl:#d3e4ee">
-            <h4><i>三</i>消化腺与消化液</h4>
-            <ul>
-              <li><b>唾液腺→唾液</b>：含唾液淀粉酶，能把淀粉初步分解为麦芽糖</li>
-              <li><b>胃腺→胃液</b>：含胃蛋白酶，能初步消化蛋白质</li>
-              <li><b>肝脏→胆汁</b>：人体最大的消化腺，胆汁不含消化酶，能乳化脂肪</li>
-              <li><b>胰腺→胰液</b>：含消化糖类、蛋白质和脂肪的多种酶</li>
-              <li><b>肠腺→肠液</b>：含消化糖类、蛋白质和脂肪的多种酶</li>
-            </ul>
-          </div>
-        </div>
+          <div class="ans-sub">课堂精练 · 发展能力</div>
+          <ul class="ans-grid">
+            <li><b>1</b>B</li>
+            <li><b>2</b>D</li>
+            <li><b>3</b>C</li>
+            <li><b>4</b>9.1</li>
+          </ul>
+          <ul class="ans-grid">
+            <li><b>5</b>C</li>
+            <li><b>6</b>D</li>
+            <li><b>7</b>C</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">8</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>甲演讲答辩的得分为 <span class="f fw"><span class="frac"><span>90+92+94</span><span>3</span></span> = <span class="nw">92（分）</span></span>，乙演讲答辩的得分为 <span class="f fw"><span class="frac"><span>89+87+91</span><span>3</span></span> = <span class="nw">89（分）</span></span>。</li>
+                  <li><b>(2)</b>由题意知“较好”票数中，甲有 <span class="f">50−40−3=7</span>（票），乙有 <span class="f">50−42−4=4</span>（票），所以甲民主测评的得分为 <span class="f">40×2+7=87</span>（分），乙民主测评的得分为 <span class="f">42×2+4=88</span>（分）。</li>
+                  <li><b>(3)</b>根据 (1)(2) 可得：甲的综合得分为 <span class="f fw"><span class="frac"><span>92×2+87×3</span><span>2+3</span></span> = <span class="nw">89（分）</span></span>，乙的综合得分为 <span class="f fw"><span class="frac"><span>89×2+88×3</span><span>2+3</span></span> = <span class="nw">88.4（分）</span></span>。<span class="f">89 &gt; 88.4</span>，所以应选择甲当班长。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+
+          <div class="ans-sub">课堂延伸 · 提升素养</div>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">9</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>根据加权平均数的计算来求甲、乙、丙三人成绩的加权平均数，录用最高者。<br>甲：<span class="f fw"><span class="frac"><span>70×2+50×3+80×5</span><span>2+3+5</span></span> = <span class="nw">69（分）</span></span>；<br>乙：<span class="f fw"><span class="frac"><span>90×2+75×3+45×5</span><span>2+3+5</span></span> = <span class="nw">63（分）</span></span>；<br>丙：<span class="f fw"><span class="frac"><span>50×2+60×3+85×5</span><span>2+3+5</span></span> = <span class="nw">70.5（分）</span></span>。<br>可见丙的成绩最高，丙将被录用。</li>
+                  <li><b>(2)</b>（答案不唯一，合理即可）招收电脑收银员，应侧重计算机；招收营业员，应侧重语言，按比例赋予“权”的值。招收电脑收银员，“权”值可调整为：计算机、语言、商品知识分别为 5, 3, 2，则乙将被录用；招收营业员，“权”值可调整为：语言、商品知识、计算机分别为 5, 3, 2，则乙将被录用。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 第 3 课时：平均数与方差 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">3　平均数与方差（第3课时）<span>第 25–26 页</span></h4>
+
+          <div class="ans-sub">课堂精要 · 梳理内容</div>
+          <div class="ans-text">1. 平均数　S<sup>2</sup>　S<sup>2</sup>　<span class="f fw">(x<sub>1</sub>−<span class="ov">x</span>)<sup>2</sup> + (x<sub>2</sub>−<span class="ov">x</span>)<sup>2</sup> + … + (x<sub>n</sub>−<span class="ov">x</span>)<sup>2</sup></span>　离散程度<br>2. 平均数　s<sup>2</sup>　<span class="f fw">s<sup>2</sup> = <span class="frac"><span>1</span><span>n</span></span>[(x<sub>1</sub>−<span class="ov">x</span>)<sup>2</sup> + (x<sub>2</sub>−<span class="ov">x</span>)<sup>2</sup> + … + (x<sub>n</sub>−<span class="ov">x</span>)<sup>2</sup>]</span>　算术平方根　<span class="f fw">s = √{<span class="frac"><span>1</span><span>n</span></span>[(x<sub>1</sub>−<span class="ov">x</span>)<sup>2</sup> + (x<sub>2</sub>−<span class="ov">x</span>)<sup>2</sup> + … + (x<sub>n</sub>−<span class="ov">x</span>)<sup>2</sup>]}</span>　小</div>
+
+          <div class="ans-sub">课堂精练 · 发展能力</div>
+          <ul class="ans-grid">
+            <li><b>1</b>C</li>
+            <li><b>2</b>D</li>
+            <li><b>3</b>D</li>
+            <li><b>4</b>B</li>
+            <li><b>5</b>C</li>
+            <li><b>6</b>4</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">7</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b><span class="f fw"><span class="nw"><span class="ov">x</span><sub>甲</sub></span> = <span class="frac"><span>1</span><span>10</span></span>×(25 + 41 + 40 + 37 + 22 + 14 + 19 + 39 + 21 + 42) = <span class="frac"><span>1</span><span>10</span></span>×300 = 30（cm）</span>。<br><span class="f fw"><span class="nw"><span class="ov">x</span><sub>乙</sub></span> = <span class="frac"><span>1</span><span>10</span></span>×(27 + 16 + 44 + 27 + 44 + 16 + 40 + 40 + 16 + 40) = <span class="frac"><span>1</span><span>10</span></span>×310 = 31（cm）</span>。<br>因为 <span class="f"><span class="nw"><span class="ov">x</span><sub>甲</sub></span> &lt; <span class="nw"><span class="ov">x</span><sub>乙</sub></span></span>，所以乙种玉米苗长得高。</li>
+                  <li><b>(2)</b><span class="f fw"><span class="nw">s<sup>2</sup><sub>甲</sub></span> = <span class="frac"><span>1</span><span>10</span></span>×[(25−30)<sup>2</sup> + (41−30)<sup>2</sup> + … + (42−30)<sup>2</sup>] = <span class="frac"><span>1</span><span>10</span></span>×1042 = 104.2</span>。<br><span class="f fw"><span class="nw">s<sup>2</sup><sub>乙</sub></span> = <span class="frac"><span>1</span><span>10</span></span>×[(27−31)<sup>2</sup> + (16−31)<sup>2</sup> + … + (40−31)<sup>2</sup>] = <span class="frac"><span>1</span><span>10</span></span>×1288 = 128.8</span>。<br>因为 <span class="f"><span class="nw">s<sup>2</sup><sub>甲</sub></span> &lt; <span class="nw">s<sup>2</sup><sub>乙</sub></span></span>，所以甲种玉米苗长得齐。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+          <ul class="ans-grid">
+            <li><b>8</b>6　1.2</li>
+            <li><b>9</b>30</li>
+            <li><b>10</b>13　16</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">11</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>这 5 天的日最高气温和日最低气温的平均数分别是<br><span class="f fw"><span class="nw"><span class="ov">x</span><sub>高</sub></span> = <span class="frac"><span>23+25+23+25+24</span><span>5</span></span> = 24（℃）</span>，<span class="f fw"><span class="nw"><span class="ov">x</span><sub>低</sub></span> = <span class="frac"><span>21+22+15+15+17</span><span>5</span></span> = 18（℃）</span>。<br>方差分别是<br><span class="f fw"><span class="nw">s<sup>2</sup><sub>高</sub></span> = <span class="frac"><span>1</span><span>5</span></span>×[(23−24)<sup>2</sup> + (25−24)<sup>2</sup> + (23−24)<sup>2</sup> + (25−24)<sup>2</sup> + (24−24)<sup>2</sup>] = 0.8</span>，<br><span class="f fw"><span class="nw">s<sup>2</sup><sub>低</sub></span> = <span class="frac"><span>1</span><span>5</span></span>×[(21−18)<sup>2</sup> + (22−18)<sup>2</sup> + (15−18)<sup>2</sup> + (15−18)<sup>2</sup> + (17−18)<sup>2</sup>] = 8.8</span>。<br>由 <span class="f"><span class="nw">s<sup>2</sup><sub>高</sub></span> &lt; <span class="nw">s<sup>2</sup><sub>低</sub></span></span> 可知，这 5 天的日最低气温波动大。</li>
+                  <li><b>(2)</b>（答案不唯一，合理即可）① 25 日、26 日、27 日、28 日、29 日的天气现象依次是大雨、中雨、晴、晴、多云，日温差依次是 2 ℃，3 ℃，8 ℃，10 ℃，7 ℃，可以看出雨天的日温差较小。② 25 日、26 日、27 日的天气现象依次是大雨、中雨、晴，空气质量依次是良、优、优，说明下雨后空气质量改善了。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+
+          <div class="ans-sub">课堂延伸 · 提升素养</div>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">12</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b><span class="f">60　68　70</span></li>
+                  <li><b>(2)</b><span class="f fw"><span class="nw">s<sup>2</sup><sub>乙</sub></span> = <span class="frac"><span>1</span><span>10</span></span>×[(50−68)<sup>2</sup> + (60−68)<sup>2</sup>×3 + (70−68)<sup>2</sup>×4 + (80−68)<sup>2</sup> + (90−68)<sup>2</sup>] = 116</span>，优秀率为 <span class="f">10%</span>。<br>（答案不唯一，合理即可）选择乙组，因为是选一组同学代表学校参加复赛，甲、乙两组学生成绩的平均数一样，但乙组学生成绩的方差较小，成绩比较稳定，所以选择乙组。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 第 4 课时：平均数与方差 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">4　平均数与方差（第4课时）<span>第 26 页</span></h4>
+
+          <div class="ans-sub">课堂精要 · 梳理内容</div>
+          <div class="ans-text">波动大小　较大　较小</div>
+
+          <div class="ans-sub">课堂精练 · 发展能力</div>
+          <ul class="ans-grid">
+            <li><b>1</b>D</li>
+            <li><b>2</b>B</li>
+            <li><b>3</b>D</li>
+            <li><b>4</b>小李</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">5</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>
+                    <table class="m-table">
+                      <thead><tr><th></th><th>平均成绩/分</th><th>方差</th></tr></thead>
+                      <tbody>
+                        <tr><td>甲队</td><td>90</td><td>28.4</td></tr>
+                        <tr><td>乙队</td><td>90</td><td>70.8</td></tr>
+                      </tbody>
+                    </table>
+                  </li>
+                  <li><b>(2)</b>从平均成绩看，两队均为 90 分；从方差看，甲队的方差小于乙队的方差，说明甲队成绩比较稳定；从获胜场次来看，甲队获胜后 3 场，乙队获胜前 2 场，说明甲队越来越稳定。综合以上因素，选派甲队参赛更能取得好成绩。</li>
+                </ul>
+              </div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">6</span>
+              <div class="m-body"><div class="m-row"><span class="m-key">B</span></div></div>
+            </li>
+            <li class="m-item">
+              <span class="m-no">7</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b><span class="f">4　6 环</span></li>
+                  <li><b>(2)</b>如图。</li>
+                  <li><b>(3)</b>① 乙<br><span class="f fw"><span class="nw">s<sup>2</sup><sub>乙</sub></span> = <span class="frac"><span>1</span><span>5</span></span>×[(7−6)<sup>2</sup> + (5−6)<sup>2</sup> + (7−6)<sup>2</sup> + (4−6)<sup>2</sup> + (7−6)<sup>2</sup>] = 1.6</span>。<br>因为 <span class="f"><span class="nw">s<sup>2</sup><sub>乙</sub></span> &lt; <span class="nw">s<sup>2</sup><sub>甲</sub></span></span>，所以上述判断正确。<br>② 因为两人成绩的平均数相同，根据方差得出乙的成绩比甲的稳定，所以乙将被选中。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+
+          <div class="ans-sub">课堂延伸 · 提升素养</div>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">8</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span><span class="f fw"><span class="nw"><span class="ov">x</span><sub>甲</sub></span> = 9 环，<span class="nw"><span class="ov">x</span><sub>乙</sub></span> = 9 环，<span class="nw">s<sup>2</sup><sub>甲</sub></span> = <span class="frac"><span>2</span><span>3</span></span>，<span class="nw">s<sup>2</sup><sub>乙</sub></span> = <span class="nw">1</span></span>，</div>
+                <div class="m-row">因为 <span class="f"><span class="nw"><span class="ov">x</span><sub>甲</sub></span> = <span class="nw"><span class="ov">x</span><sub>乙</sub></span>，<span class="nw">s<sup>2</sup><sub>甲</sub></span> &lt; <span class="nw">s<sup>2</sup><sub>乙</sub></span></span>，所以甲与乙的平均成绩相同，但甲发挥得比乙稳定。</div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 第 5 课时：中位数与箱线图 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">5　中位数与箱线图（第1课时）<span>第 27 页</span></h4>
+
+          <div class="ans-sub">课堂精要 · 梳理内容</div>
+          <div class="ans-text">1. 中间　一个数据　平均数<br>2. 集中趋势</div>
+
+          <div class="ans-sub">课堂精练 · 发展能力</div>
+          <ul class="ans-grid">
+            <li><b>1</b>D</li>
+            <li><b>2</b>C</li>
+            <li><b>3</b>D</li>
+            <li><b>4</b>D</li>
+            <li><b>5</b>25　26　26</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">6</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>平均数：<span class="f fw"><span class="frac"><span>1</span><span>15</span></span>×(1800×1 + 510×1 + 250×3 + 210×5 + 150×3 + 120×2) = <span class="nw">320（件）</span></span>，<br>将这组数据从小到大排列得：<span class="f fw">120, 120, 150, 150, 150, 210, 210, 210, 210, 210, 250, 250, 250, 510, 1800</span>，<br>故中位数为 210 件，210 出现次数最多，故众数为 210 件。</li>
+                  <li><b>(2)</b>不合理。理由：因为 15 人中有 13 人的月销售额不足 320 件，320 件虽为平均数，但它不能反映营销人员的一般水平。月销售额定为 210 件合适一些，因为 210 件既是中位数，又是众数，是大部分人能达到的定额。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+          <ul class="ans-grid">
+            <li><b>7</b>B</li>
+            <li><b>8</b>B</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">9</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>观察题表，可知这组样本数据的平均数是<br><span class="f fw"><span class="ov">x</span> = <span class="frac"><span>0×3+1×13+2×16+3×17+4×1</span><span>50</span></span> = <span class="nw">2（册）</span></span>，<br>所以这组样本数据的平均数是 2 册。<br>因为在这组样本数据中，3 出现了 17 次，出现的次数最多，所以这组样本数据的众数是 3 册。<br>因为将这组样本数据按从小到大的顺序排列，其中处于中间的两个数都是 2，有 <span class="f"><span class="frac"><span>2+2</span><span>2</span></span> = <span class="nw">2（册）</span></span>，所以这组样本数据的中位数是 2 册。</li>
+                  <li><b>(2)</b>因为在 50 名学生中，读书多于 2 册的学生有 18 名，所以 <span class="f fw">300×<span class="frac"><span>18</span><span>50</span></span> = <span class="nw">108（名）</span></span>。所以根据样本数据，可以估计该校八年级 300 名学生在本次活动中读书多于 2 册的有 108 名。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+
+          <div class="ans-sub">课堂延伸 · 提升素养</div>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">10</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b><span class="f">60</span></li>
+                  <li><b>(2)</b><span class="f">60×20% = 12</span>，即 40~50 min 时间段的人数为 12。（图略）</li>
+                  <li><b>(3)</b><span class="f">ABC</span></li>
+                  <li><b>(4)</b><span class="f fw"><span class="frac"><span>6+12+18</span><span>60</span></span>×100% = 60%</span>，<span class="f fw">560×60% = <span class="nw">336（名）</span></span>。<br>故估计该校八年级 560 名学生中，课业负担适中的学生有 336 名。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 第 6 课时：中位数与箱线图 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">6　中位数与箱线图（第2课时）<span>第 27–28 页</span></h4>
+
+          <div class="ans-sub">课堂精要 · 梳理内容</div>
+          <div class="ans-text">1. 个数相等　下四分位数<br>2. 最小值　最大值　整体分布情况</div>
+
+          <div class="ans-sub">课堂精练 · 发展能力</div>
+          <ul class="ans-grid">
+            <li><b>1</b>C</li>
+            <li><b>2</b>A</li>
+            <li><b>3</b>B</li>
+            <li><b>4</b>B</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">5</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>上四分位数是 4 h，中位数是 3 h，下四分位数是 2.5 h，箱线图如图所示。</li>
+                  <li><b>(2)</b>平均数为 <span class="f fw"><span class="frac"><span>1</span><span>14</span></span>×(2 + 2.5×3 + 3×5 + 4×2 + 5×2 + 9) = <span class="frac"><span>103</span><span>28</span></span>（h）</span>，众数为 3 h。</li>
+                  <li><b>(3)</b>（答案合理即可）用中位数或众数来代表这 14 名志愿者每周参加志愿活动的时间的一般水平较为合适。理由：虽然平均数为 <span class="f"><span class="frac"><span>103</span><span>28</span></span> h</span>，但每周参加志愿活动超过 <span class="f"><span class="frac"><span>103</span><span>28</span></span> h</span> 的志愿者只有 5 名。大部分志愿者每周参加志愿活动的时间未达到这一水平，而 3 h 是大部分志愿者可以达到的水平，因此用中位数或众数来代表这 14 名志愿者每周参加志愿活动的时间的一般水平较为合适。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+          <ul class="ans-grid">
+            <li><b>6</b>D</li>
+            <li><b>7</b>A</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">8</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>B 班学生的素质最高，因为观察各百分位数发现，B 班分数都远高于其他班。</li>
+                  <li><b>(2)</b>派 B 班和 C 班去，因为观察各百分位数发现，C 班的分数仅次于 B 班的分数，所以派 B 班和 C 班去更为合适。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+
+          <div class="ans-sub">课堂延伸 · 提升素养</div>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">9</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>乙校参赛人数为 <span class="f">5÷25% = 20</span>，“7 分”所在扇形的圆心角度数为 <span class="f fw"><span class="frac"><span>8</span><span>20</span></span>×360° = 144°</span>，得 8 分的人数为 <span class="f">20−8−4−5 = 3</span>。（图略）</li>
+                  <li><b>(2)</b>由题意得甲校得 9 分的人数为 <span class="f">20−11−8 = 1</span>。<br>甲校成绩的平均数：<span class="f fw"><span class="frac"><span>1</span><span>20</span></span>×(7×11 + 9×1 + 10×8) = <span class="nw">8.3（分）</span></span>。<br>将甲校的成绩由小到大排序：<span class="f fw">7　7　7　7　7　7　7　7　7　7　7　9　10　10　10　10　10　10　10　10</span><br>下四分位数为 <span class="f"><span class="frac"><span>7+7</span><span>2</span></span> = <span class="nw">7（分）</span></span>，中位数为 <span class="f"><span class="frac"><span>7+7</span><span>2</span></span> = <span class="nw">7（分）</span></span>，上四分位数为 <span class="f"><span class="frac"><span>10+10</span><span>2</span></span> = <span class="nw">10（分）</span></span>。<br>乙校成绩的平均数：<span class="f fw"><span class="frac"><span>1</span><span>20</span></span>×(7×8 + 8×3 + 9×4 + 10×5) = <span class="nw">8.3（分）</span></span>。<br>将乙校的成绩由小到大排序：<span class="f fw">7　7　7　7　7　7　7　7　8　8　8　9　9　9　9　10　10　10　10　10</span><br>下四分位数为 <span class="f"><span class="frac"><span>7+7</span><span>2</span></span> = <span class="nw">7（分）</span></span>，中位数为 <span class="f"><span class="frac"><span>8+8</span><span>2</span></span> = <span class="nw">8（分）</span></span>，上四分位数为 <span class="f"><span class="frac"><span>9+10</span><span>2</span></span> = <span class="nw">9.5（分）</span></span>。</li>
+                  <li><b>(3)</b>因为甲校得 10 分的有 8 人，而乙校得 10 分的只有 5 人，所以应选甲校。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 第 7 节：哪个团队收益大 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">7　哪个团队收益大<span>第 28–29 页</span></h4>
+
+          <div class="ans-sub">课堂精要 · 梳理内容</div>
+          <div class="ans-text">平均数　方差　四分位数　箱线图</div>
+
+          <div class="ans-sub">课堂精练 · 发展能力</div>
+          <ul class="ans-grid">
+            <li><b>1</b>B</li>
+            <li><b>2</b>B</li>
+            <li><b>3</b>B</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">4</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>甲成绩的中位数为 8 环，众数为 7 环和 8 环；乙成绩的平均数为 8 环，众数为 9 环，方差为 3.2。据此填表。（表略）</li>
+                  <li><b>(2)</b>如果要夺冠，选择甲去；如果想打破纪录，选择乙去。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+          <ul class="ans-grid">
+            <li><b>5</b>C</li>
+            <li><b>6</b>B</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">7</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>A 组生产收益的平均数：<span class="f fw"><span class="frac"><span>1</span><span>8</span></span>×(95+82+88+81+93+79+84+78) = <span class="nw">85（万元）</span></span>，下四分位数：80 万元，中位数：83 万元，上四分位数：90.5 万元；<br>B 组生产收益的平均数：<span class="f fw"><span class="frac"><span>1</span><span>8</span></span>×(81+91+82+89+88+82+84+83) = <span class="nw">85（万元）</span></span>，下四分位数：82 万元，中位数：83.5 万元，上四分位数：88.5 万元。</li>
+                  <li><b>(2)</b>选派 B 组人员出去学习合适。理由：<br>① 利用平均数、方差进行说明：由 (1) 知 A 组月生产收益的平均数为 85 万元，B 组月生产收益的平均数为 85 万元，计算得 <span class="f"><span class="nw">s<sup>2</sup><sub>A</sub></span> = 35.5，<span class="nw">s<sup>2</sup><sub>B</sub></span> = 12.5</span>，所以 <span class="f"><span class="nw">s<sup>2</sup><sub>B</sub></span> &lt; <span class="nw">s<sup>2</sup><sub>A</sub></span></span>，所以 B 组的月生产收益较稳定，所以选派 B 组人员出去学习合适。<br>② 利用箱线图进行说明：由 (1) 中数据画出箱线图，如图所示。由箱线图可以发现 B 组的月生产收益较稳定，所以选派 B 组人员出去学习合适。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+
+          <div class="ans-sub">课堂延伸 · 提升素养</div>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">8</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b><span class="f">a=2，b=89，c=90，d=90</span>。</li>
+                  <li><b>(2)</b>从平均数来看，八年级成绩的平均数高于七年级成绩的平均数。从方差来看，七年级的成绩波动比八年级的成绩波动大，说明八年级学生的成绩稳定性好一些。总的来说，八年级的成绩比较好。</li>
+                  <li><b>(3)</b>两个年级参赛学生成绩的优秀率为 <span class="f fw"><span class="frac"><span>6+7</span><span>10+10</span></span>×100% = 65%</span>。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 第 8 节：整理与复习 -->
+        <section class="m-sec">
+          <h4 class="m-sec-title">8　整理与复习<span>第 29 页</span></h4>
+
+          <div class="ans-sub">知识梳理</div>
+          <div class="ans-text"><span class="f"><span class="frac"><span>1</span><span>n</span></span>(x<sub>1</sub> + x<sub>2</sub> + … + x<sub>n</sub>)</span><br><span class="f"><span class="frac"><span>1</span><span>n</span></span>(x<sub>1</sub>f<sub>1</sub> + x<sub>2</sub>f<sub>2</sub> + … + x<sub>n</sub>f<sub>n</sub>)</span><br>中间　中间　平均数　次数<br><span class="f fw"><span class="frac"><span>1</span><span>n</span></span>[(x<sub>1</sub>−<span class="ov">x</span>)<sup>2</sup> + (x<sub>2</sub>−<span class="ov">x</span>)<sup>2</sup> + … + (x<sub>n</sub>−<span class="ov">x</span>)<sup>2</sup>]</span></div>
+
+          <div class="ans-sub">专题探究</div>
+          <ul class="ans-grid">
+            <li><b>1</b>C</li>
+            <li><b>2</b>C</li>
+            <li><b>3</b>D</li>
+            <li><b>4</b>B</li>
+            <li><b>5</b>7</li>
+            <li><b>6</b>C</li>
+            <li><b>7</b>乙</li>
+          </ul>
+          <ul class="m-list">
+            <li class="m-item">
+              <span class="m-no">8</span>
+              <div class="m-body">
+                <div class="m-row"><span class="m-lab">解</span></div>
+                <ul class="m-parts">
+                  <li><b>(1)</b>由题意和题表中的数据，可得<br><span class="sys"><span class="sys-rows"><span>a+b = 10−1−1−1−1，</span><span><span class="frac"><span>3×1+6a+7×1+8×1+9×1+10b</span><span>10</span></span> = 6.7，</span></span></span><br>解得 <span class="f">a=5，b=1</span>，即 a 的值是 5，b 的值是 1。</li>
+                  <li><b>(2)</b><span class="f">6　20%</span></li>
+                  <li><b>(3)</b>（答案不唯一，合理即可）① 八年级代表队的平均分比七年级代表队的平均分高，说明八年级代表队的成绩比七年级代表队的成绩好；<br>② 七年级代表队成绩的中位数是 6 分，八年级代表队成绩的中位数是 7.5 分，说明八年级代表队半数以上的学生比七年级代表队半数以上的学生成绩好。</li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
       </div>
     </div>
-  </div>
 
-  <!-- ===== 地理答案：收录地理试卷选择题（第 1 至 30 题）及非选择题（第 31 至 32 题）参考答案 ===== -->
-  <div class="apanel" id="p-dl">
-    <div class="card" style="--c:#2f8089">
-      <h3><span class="dot"></span>地理试卷答案<em>选择题 · 非选择题</em></h3>
+    <!-- 学科：英语 -->
+    <div class="apanel" id="p-yy" role="tabpanel" aria-label="英语答案">
+      <div class="card">
+        <h3><span class="dot"></span>英语答案</h3>
+        <div class="ans-text empty">待整理</div>
+      </div>
+    </div>
 
-      <div class="ans-h">选择题<span>1—30</span></div>
-      <ul class="ans-grid">
-        <li><b>1</b>A</li><li><b>2</b>B</li><li><b>3</b>B</li><li><b>4</b>C</li><li><b>5</b>A</li>
-        <li><b>6</b>B</li><li><b>7</b>C</li><li><b>8</b>A</li><li><b>9</b>D</li><li><b>10</b>C</li>
-        <li><b>11</b>C</li><li><b>12</b>B</li><li><b>13</b>B</li><li><b>14</b>C</li><li><b>15</b>D</li>
-        <li><b>16</b>C</li><li><b>17</b>B</li><li><b>18</b>C</li><li><b>19</b>D</li><li><b>20</b>D</li>
-        <li><b>21</b>D</li><li><b>22</b>C</li><li><b>23</b>D</li><li><b>24</b>C</li><li><b>25</b>D</li>
-        <li><b>26</b>D</li><li><b>27</b>C</li><li><b>28</b>B</li><li><b>29</b>B</li><li><b>30</b>C</li>
-      </ul>
+    <!-- 学科：生物 -->
+    <div class="apanel" id="p-sw" role="tabpanel" aria-label="生物答案">
+      <div class="card">
+        <h3><span class="dot"></span>生物答案</h3>
+        <div class="ans-text empty">待整理</div>
+      </div>
+    </div>
 
-      <div class="ans-h">非选择题<span>31—32</span></div>
-      <ul class="ans-list">
-        <li><b>31</b>（1）沪。藏族。<br>（2）长江中下游平原、四川盆地、青藏高原。<br>（3）三峡水利枢纽位于我国地势第一、第二级阶梯的交界处，地势落差大，水流速度快，发电量大。<br>（4）沿线地形起伏大，跨越众多大江、大河，峡谷多，工程难度大；气候条件恶劣，途经高寒缺氧的青藏高原，冻土广布，施工和维护难度极大；地质灾害频繁，多地震、泥石流、滑坡等；生态环境脆弱。</li>
-        <li><b>32</b>（1）①山区地形，排水良好；②多云雾，湿度大，阴凉湿润；③环境洁净，污染少；④亚热带季风气候，水热充足等。（3点即可）<br>（2）①提高土地利用率，一地多收；②上层木本为下层遮阴，适配药材生长；③药蜂授粉，提高药材产量；④种养结合，生态与经济效益双赢；⑤出产多元，抗风险能力强等。（2点即可）<br>（3）主题一：探访林下药园，辨识道地药材；意图：了解药材生长习性，认识立体种养模式。主题二：体验药蜂养殖，探究种养协同；意图：理解授粉作用，感受林下经济多元价值。（其它回答合理亦可）<br>（4）①带动相关产业，促进经济增长；②增加就业，提高居民收入；③延长产业链，提升附加值；④打造特色品牌，助力乡村振兴等。（3点即可）</li>
-      </ul>
+    <!-- 学科：地理 -->
+    <div class="apanel" id="p-dl" role="tabpanel" aria-label="地理答案">
+      <div class="card">
+        <h3><span class="dot"></span>地理答案</h3>
+        <div class="ans-text empty">地理你自己抄练习册答案就好了</div>
+      </div>
+    </div>
+
+    <!-- 学科：道法 -->
+    <div class="apanel" id="p-df" role="tabpanel" aria-label="道法答案">
+      <div class="card">
+        <h3><span class="dot"></span>道法答案</h3>
+        <div class="ans-text empty">默写那几道题，难道还要答案吗？</div>
+      </div>
+    </div>
+
+    <!-- 学科：物理 -->
+    <div class="apanel" id="p-wl" role="tabpanel" aria-label="物理答案">
+        <div class="card">
+              <h3><span class="dot"></span>物理答案</h3>
+              <div class="ans-text empty">本周暂时没有物理作业</div>
+            </div>
+    </div>
+
+    <!-- 学科：历史 -->
+    <div class="apanel" id="p-ls" role="tabpanel" aria-label="历史答案">
+        <div class="card">
+              <h3><span class="dot"></span>历史答案</h3>
+              <div class="ans-text empty">本周暂时没有历史作业</div>
+            </div>
     </div>
   </div>
-
-  <!-- ===== 道法答案：收录道法试卷选择题（第 1 至 20 题）及非选择题（第 21 至 23 题）参考答案 ===== -->
-  <div class="apanel" id="p-df">
-    <div class="card" style="--c:#a8742c">
-      <h3><span class="dot"></span>道法试卷答案<em>选择题 · 非选择题</em></h3>
-
-      <div class="ans-h">选择题<span>1—20</span></div>
-      <ul class="ans-grid">
-        <li><b>1</b>B</li><li><b>2</b>B</li><li><b>3</b>A</li><li><b>4</b>D</li><li><b>5</b>C</li>
-        <li><b>6</b>B</li><li><b>7</b>B</li><li><b>8</b>D</li><li><b>9</b>D</li><li><b>10</b>C</li>
-        <li><b>11</b>A</li><li><b>12</b>A</li><li><b>13</b>A</li><li><b>14</b>C</li><li><b>15</b>C</li>
-        <li><b>16</b>B</li><li><b>17</b>D</li><li><b>18</b>D</li><li><b>19</b>B</li><li><b>20</b>B</li>
-      </ul>
-
-      <div class="ans-h">非选择题<span>21—23</span></div>
-      <ul class="ans-list">
-        <li><b>21</b>（1）①网络暴力、“开盒”、AI换脸诈骗等乱象，会侵犯公民的个人信息、人格尊严、财产权益，损害个人合法利益；②网络谣言、网络水军、低俗戾气内容，污染网络生态环境，扰乱正常的网络公共秩序，消解社会善意；③容易误导公众认知，败坏社会风气，不利于凝聚社会共识，危害社会和谐稳定。<br>（2）①提高媒介素养，培养独立思辨能力，学会辨别各类网络信息，自觉抵制谣言、低俗、网暴等不良信息；②恪守道德，遵守法律；网络无限，自由有界；网络不是法外之地，每个人都应该对自己的网络言论负责；我们要文明互动、理性表达，拒绝网络暴力和欺凌；③积极传播网络正能量，主动分享正向内容；发现网络违法和不良信息，及时向有关部门举报。</li>
-        <li><b>22</b>（1）法律、纪律。<br>（2）小东的观点是错误的。①社会规则划定了自由的边界。自由不是随心所欲，它受道德、纪律、法律等社会规则的约束。公民在行使自由和权利的时候，不得损害国家的、社会的、集体的利益和其他公民的合法的自由和权利。②社会规则是人们享有自由的保障。人们建立规则的目的不是限制自由，而是保证每个人不越过自由的边界，促进社会有序运行。③小东认为“带不带电话手表是个人自由，学校无权约束”，忽视了自由受规则约束的事实。学校制定管理办法，是为了维护正常的教学秩序，保障学生的学习环境，并非限制自由，而是保障学生更好地享有学习自由。</li>
-        <li><b>23</b>（1）①珍视自由，就要珍惜宪法和法律赋予我们的权利。②珍视自由，必须依法行使权利。<br>（2）①公平是个人生存和发展的重要保障，能让人感受到尊严，激发潜能；公平是社会稳定和进步的重要基础，有利于协调利益关系、营造良好环境。②正义是社会文明的尺度，是法治追求的基本价值目标，是社会制度的重要价值，是社会和谐的基本条件。③法律是维护公平正义的有力保障，《无障碍环境建设法》为保障残疾人、老年人平等参与社会生活，促进全体成员共享发展成果提供了坚实法治保障。<br>（3）①践行平等，就要敢于抵制不平等的行为。②面对不平等现象，我们不能听之任之，应据理力争，必要时依法维权。</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- ===== 物理答案：本周无物理作业，以文字说明形式呈现 ===== -->
-  <div class="apanel" id="p-wl">
-    <div class="card" style="--c:#21618c">
-      <h3><span class="dot"></span>物理答案</h3>
-      <div class="ans-text empty">本周暂时没有物理作业</div>
-    </div>
-  </div>
-
-  <!-- ===== 历史答案：本周无历史作业，以文字说明形式呈现 ===== -->
-  <div class="apanel" id="p-ls">
-    <div class="card" style="--c:#7d5a50">
-      <h3><span class="dot"></span>历史答案</h3>
-      <div class="ans-text empty">本周暂时没有历史作业</div>
-    </div>
-  </div>
-
 </section>
 
 </main>
 
-<footer>
-  <p><b>说明：</b>本页收录第 16 周作业清单与各科答案。</p>
-  <p>页面支持打印：浏览器「打印 / 另存为 PDF」时会隐藏导航与按钮，可直接印成清单。</p>
-  <p><b>版本：</b>12 月 19 日最新版，已新增数学试卷答案，涵盖选择题、填空题与解答题。</p>
-</footer>
-
 <script>
-  /* ===== 作业清单：负责读取与写入勾选状态，并将状态保存至本机存储 ===== */
-  const STORE_TASK = 'hw-w15-done';
-  const checks = Array.from(document.querySelectorAll('.task input'));
+(() => {
+  'use strict';
+
+  /* ===== 作业进度：读写 localStorage，沿用原页面键名以保留已有勾选记录 ===== */
+  const STORE_KEY = 'hw-w15-done';
+  const EMPTY_DEFAULT = { wuli: true, lishi: true };
+  const checks = Array.from(document.querySelectorAll('.task input[type="checkbox"]'));
   const pgCount = document.getElementById('pgCount');
   const pgPct = document.getElementById('pgPct');
   const pgBar = document.getElementById('pgBar');
+  const pgTrack = document.getElementById('pgTrack');
   const pgHint = document.getElementById('pgHint');
 
-  function readTaskState(){
-    try { return JSON.parse(localStorage.getItem(STORE_TASK)) || {}; }
-    catch (e) { return {}; }
+  function readState(){
+    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || null; }
+    catch (e) { return null; }
   }
 
-  function saveTaskState(){
+  function saveState(){
     const data = {};
     checks.forEach(cb => { data[cb.dataset.id] = cb.checked; });
-    try { localStorage.setItem(STORE_TASK, JSON.stringify(data)); } catch (e) {}
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {}
   }
 
-  /* 根据勾选结果同步更新条目样式、状态标签以及进度面板数值。 */
-  /* 进度面板数值包括已完成项数、完成百分比与进度条宽度。 */
+  /* 同步条目样式、状态标签与进度面板数值，并给出全部完成提示 */
+  let lastPct = -1;
+
   function renderProgress(){
     const total = checks.length;
     let done = 0;
@@ -1143,42 +1081,57 @@
     pgCount.textContent = done + ' / ' + total;
     pgPct.textContent = pct + '%';
     pgBar.style.width = pct + '%';
+    pgTrack.setAttribute('aria-valuenow', String(pct));
+
+    /* 数值变化时给数字一个弹性放大反馈 */
+    if (lastPct >= 0 && pct !== lastPct) {
+      [pgCount, pgPct].forEach(el => {
+        el.classList.remove('pop');
+        void el.offsetWidth;
+        el.classList.add('pop');
+      });
+    }
+    lastPct = pct;
 
     if (done === total) {
-      pgHint.textContent = '全部完成，本周作业可以交了。';
+      pgHint.textContent = '全部完成';
       pgHint.classList.add('all');
     } else {
-      pgHint.textContent = '还剩 ' + (total - done) + ' 项未完成，勾选条目即可记录进度。';
+      pgHint.textContent = '还剩 ' + (total - done) + ' 项';
       pgHint.classList.remove('all');
     }
   }
 
-  const initialState = readTaskState();
+  const stored = readState();
   checks.forEach(cb => {
-    cb.checked = !!initialState[cb.dataset.id];
-    cb.addEventListener('change', () => { saveTaskState(); renderProgress(); });
+    cb.checked = stored ? !!stored[cb.dataset.id] : !!EMPTY_DEFAULT[cb.dataset.id];
+    cb.addEventListener('change', () => { saveState(); renderProgress(); });
   });
   renderProgress();
 
   document.getElementById('resetBtn').addEventListener('click', () => {
     checks.forEach(cb => { cb.checked = false; });
-    saveTaskState();
+    saveState();
     renderProgress();
   });
 
-  /* ===== 视图切换：在作业清单与作业答案之间切换，并同步更新地址栏标识 ===== */
-  const tabs = Array.from(document.querySelectorAll('.tab'));
+  /* ===== 视图切换：在作业清单与作业答案之间切换，并同步地址栏标识 ===== */
+  const tabs = Array.from(document.querySelectorAll('.seg-btn'));
   const views = Array.from(document.querySelectorAll('.view'));
+
+  const segInd = document.getElementById('segInd');
 
   function goView(id, remember){
     views.forEach(v => v.classList.toggle('on', v.id === id));
-    tabs.forEach(t => {
+    tabs.forEach((t, i) => {
       const on = t.dataset.view === id;
       t.classList.toggle('on', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on && segInd) segInd.dataset.pos = String(i);
     });
     if (remember && history.replaceState) history.replaceState(null, '', '#' + id);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (remember) window.scrollTo({ top: 0, behavior: 'auto' });
+    requestMindMapDraw();
   }
 
   tabs.forEach(t => t.addEventListener('click', () => goView(t.dataset.view, true)));
@@ -1186,75 +1139,82 @@
   const hash = (location.hash || '').replace('#', '');
   if (hash && document.getElementById(hash)) goView(hash, false);
 
-  /* ===== 学科切换：将各学科按钮绑定至对应答案面板，并处理切换交互 ===== */
-  const sbtns = Array.from(document.querySelectorAll('.sbtn'));
-  const apanels = Array.from(document.querySelectorAll('.apanel'));
+  /* ===== 学科切换：将筛选胶囊与答案面板一一对应，并把选中胶囊滚动到可视区域 ===== */
+  const chips = Array.from(document.querySelectorAll('.chip'));
+  const panels = Array.from(document.querySelectorAll('.apanel'));
 
-  sbtns.forEach(btn => btn.addEventListener('click', () => {
-    sbtns.forEach(b => b.classList.toggle('on', b === btn));
-    apanels.forEach(p => p.classList.toggle('on', p.id === btn.dataset.panel));
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => {
+      const on = c === chip;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(p => p.classList.toggle('on', p.id === chip.dataset.panel));
+    if (chip.scrollIntoView) chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    requestMindMapDraw();
   }));
 
-  /* ===== 生物思维导图：测量中心主题与各分支卡片的版面位置并绘制连接线 ===== */
-  const mmBoard = document.querySelector('.mm-board');
+  /* ===== 生物思维导图：测量中心主题与分支卡片位置，绘制连接曲线与端点圆点 ===== */
+  var mmBoard = document.querySelector('.mm-board');
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  var mmFrame = 0;
 
-  if (mmBoard) {
+  function drawMindMap(){
+    if (!mmBoard) return;
     const mmSvg = mmBoard.querySelector('.mm-links');
     const mmCore = mmBoard.querySelector('.mm-core');
-    const SVG_NS = 'http://www.w3.org/2000/svg';
-    let mmFrame = 0;
+    if (!mmSvg || !mmCore) return;
 
-    /* 绘制中心主题至各一级分支的贝塞尔曲线与端点圆点；纵向排版时不绘制连线。 */
-    function drawMindMap(){
-      if (!mmSvg || !mmCore) return;
-      const board = mmBoard.getBoundingClientRect();
-      const core = mmCore.getBoundingClientRect();
-      if (!board.width || !core.width) return;
+    const board = mmBoard.getBoundingClientRect();
+    const core = mmCore.getBoundingClientRect();
+    if (!board.width || !core.width) return;
 
-      mmSvg.setAttribute('viewBox', '0 0 ' + board.width + ' ' + board.height);
-      while (mmSvg.firstChild) mmSvg.removeChild(mmSvg.firstChild);
-      if (window.matchMedia('(max-width: 760px)').matches) return;
+    mmSvg.setAttribute('viewBox', '0 0 ' + board.width + ' ' + board.height);
+    while (mmSvg.firstChild) mmSvg.removeChild(mmSvg.firstChild);
+    if (window.matchMedia('(max-width: 760px)').matches) return;
 
-      const cx = core.left - board.left + core.width / 2;
-      const cy = core.top - board.top + core.height / 2;
-      const radius = core.width / 2 + 3;
+    const cx = core.left - board.left + core.width / 2;
+    const cy = core.top - board.top + core.height / 2;
+    const radius = core.width / 2 + 3;
 
-      mmBoard.querySelectorAll('.mm-col').forEach(col => {
-        const isLeft = col.classList.contains('mm-l');
-        const startX = cx + (isLeft ? -radius : radius);
+    mmBoard.querySelectorAll('.mm-col').forEach(col => {
+      const isLeft = col.classList.contains('mm-l');
+      const startX = cx + (isLeft ? -radius : radius);
 
-        col.querySelectorAll('.mm-branch').forEach(card => {
-          const rect = card.getBoundingClientRect();
-          const endX = (isLeft ? rect.right : rect.left) - board.left;
-          const endY = rect.top - board.top + rect.height / 2;
-          const midX = (startX + endX) / 2;
-          const color = getComputedStyle(card).getPropertyValue('--bc').trim() || '#3f8a5a';
+      col.querySelectorAll('.mm-branch').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const endX = (isLeft ? rect.right : rect.left) - board.left;
+        const endY = rect.top - board.top + rect.height / 2;
+        const midX = (startX + endX) / 2;
+        const color = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#2F6FED';
 
-          const path = document.createElementNS(SVG_NS, 'path');
-          path.setAttribute('d', 'M' + startX + ' ' + cy + ' C' + midX + ' ' + cy + ' ' + midX + ' ' + endY + ' ' + endX + ' ' + endY);
-          path.setAttribute('fill', 'none');
-          path.setAttribute('stroke', color);
-          path.setAttribute('stroke-width', '2.6');
-          path.setAttribute('stroke-linecap', 'round');
-          path.setAttribute('opacity', '.55');
-          mmSvg.appendChild(path);
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', 'M' + startX + ' ' + cy + ' C' + midX + ' ' + cy + ' ' + midX + ' ' + endY + ' ' + endX + ' ' + endY);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', color);
+        path.setAttribute('stroke-width', '2.6');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('opacity', '.55');
+        mmSvg.appendChild(path);
 
-          const dot = document.createElementNS(SVG_NS, 'circle');
-          dot.setAttribute('cx', endX);
-          dot.setAttribute('cy', endY);
-          dot.setAttribute('r', '3.2');
-          dot.setAttribute('fill', color);
-          mmSvg.appendChild(dot);
-        });
+        const dot = document.createElementNS(SVG_NS, 'circle');
+        dot.setAttribute('cx', endX);
+        dot.setAttribute('cy', endY);
+        dot.setAttribute('r', '3.2');
+        dot.setAttribute('fill', color);
+        mmSvg.appendChild(dot);
       });
-    }
+    });
+  }
 
-    /* 将同一帧内的多次重绘请求合并处理，以减少频繁重排。 */
-    function requestMindMapDraw(){
-      cancelAnimationFrame(mmFrame);
-      mmFrame = requestAnimationFrame(drawMindMap);
-    }
+  /* 合并同一帧内的多次重绘请求，避免频繁重排 */
+  function requestMindMapDraw(){
+    if (!mmBoard) return;
+    cancelAnimationFrame(mmFrame);
+    mmFrame = requestAnimationFrame(drawMindMap);
+  }
 
+  if (mmBoard) {
     if (window.ResizeObserver) new ResizeObserver(requestMindMapDraw).observe(mmBoard);
     window.addEventListener('resize', requestMindMapDraw);
     window.addEventListener('beforeprint', drawMindMap);
@@ -1262,6 +1222,24 @@
     requestMindMapDraw();
   }
 
+  /* ===== 按压水波纹：为清单条目、分段按钮、学科胶囊与清除按钮补充点击反馈 ===== */
+  function addRipple(el){
+    el.classList.add('ripple-host');
+    el.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 2;
+      const drop = document.createElement('span');
+      drop.className = 'ripple';
+      drop.style.width = drop.style.height = size + 'px';
+      drop.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      drop.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      el.appendChild(drop);
+      drop.addEventListener('animationend', () => drop.remove());
+    });
+  }
+  document.querySelectorAll('.task, .seg-btn, .btn-tonal').forEach(addRipple);
+})();
 </script>
 </body>
 </html>
